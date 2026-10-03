@@ -64,9 +64,8 @@ Lealtad por puntos, notificaciones (correo/WhatsApp API) al cambiar estado del p
 ```
 backend/src/
 ├── lib/storage/            index.js (elige driver) · local.js · s3.js
-├── middleware/upload.js    multer en memoria + límites
 └── modules/
-    ├── uploads/            POST /api/uploads (admin) → { url }
+    ├── uploads/            POST /api/uploads (admin, multer + sharp) → { url }
     ├── categories/         CRUD categorías
     ├── banners/            CRUD banners
     ├── settings/           GET público / PUT admin
@@ -75,8 +74,8 @@ backend/src/
 frontend/src/
 ├── components/layout/      AnnouncementBar · Header · Footer · PageLayout
 ├── features/
-│   ├── home/               HeroCarousel · FeaturedProducts · CategoryShowcase · Benefits · Newsletter
-│   ├── catalog/            CategoryPage · ProductCard · ProductGallery · RelatedProducts
+│   ├── home/               HeroCarousel · CategoryShowcase · Benefits · NewsletterForm · SectionTitle
+│   ├── catalog/            CategoryPage · ProductCard · ProductGrid · ProductGallery · PriceTag
 │   ├── store/              useStore (categorías + ajustes cargados una vez)
 │   └── admin/              Categorías · Banners · Ajustes · ImageUploader
 ```

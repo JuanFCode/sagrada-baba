@@ -1,16 +1,35 @@
-# React + Vite
+# Frontend — Sagrada Baba
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + Vite + Tailwind v4. Consume el API de `../backend`.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev      # http://localhost:5173 (requiere backend en :4000)
+npm run build    # genera dist/
+npm run lint
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estructura
 
-## React Compiler
+```
+src/
+├── App.jsx                 rutas (páginas secundarias con React.lazy)
+├── main.jsx                arranque + fuentes
+├── lib/                    api (axios), formato, useAsync
+├── components/
+│   ├── layout/             Navbar
+│   └── ui/                 Button, TextField, StatusMessage, LazyMount
+└── features/
+    ├── home/               Hero + escena 3D (three.js, carga diferida)
+    ├── catalog/            catálogo, tarjeta, detalle, API de productos
+    ├── auth/               login, registro, store (zustand), RequireAdmin
+    └── admin/              panel de productos (crear/editar/eliminar)
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Cada feature agrupa sus páginas, componentes y llamadas al API. Para agregar
+algo nuevo (ej. carrito) crea `features/cart/` con la misma forma.
 
-## Expanding the Oxlint configuration
+## Variables
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Ver `.env.example`. En producción define `VITE_API_URL`.
+Imágenes de productos: `public/images/` (el campo `image` del producto es el nombre del archivo).

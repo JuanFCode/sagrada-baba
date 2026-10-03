@@ -17,28 +17,81 @@ model User {
   orders    Order[]
 }
 
-model Product {
-  id          String      @id @default(cuid())
-  slug        String      @unique
+model Category {
+  slug        String    @id
   name        String
-  price       Int
-  emoji       String?
+  description String?
   image       String?
-  description String
-  category    String
-  tag         String?
-  specs       String? // JSON guardado como texto
-  has3dModel  Boolean     @default(false)
-  modelUrl    String?
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  products    Product[]
+}
+
+model Product {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  name           String
+  brand          String?
+  price          Int
+  /// Precio "antes" para mostrar oferta tachada. null = sin oferta.
+  compareAtPrice Int?
+  emoji          String?
+  /// Portada. La galería adicional está en ProductImage.
+  image          String?
+  description    String
+  category       String
+  categoryRef    Category       @relation(fields: [category], references: [slug], onUpdate: Cascade)
+  tag            String?
+  specs          String? // JSON guardado como texto
+  has3dModel     Boolean        @default(false)
+  modelUrl       String?
   /// null = sin control de inventario (siempre disponible)
-  stock       Int?
+  stock          Int?
   /// false = oculto del catálogo público (se usa en vez de borrar si tiene pedidos)
-  active      Boolean     @default(true)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-  orderItems  OrderItem[]
+  active         Boolean        @default(true)
+  /// Aparece en "Destacados" del inicio
+  featured       Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  images         ProductImage[]
+  orderItems     OrderItem[]
 
   @@index([category, active])
+  @@index([featured, active])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  sortOrder Int     @default(0)
+
+  @@index([productId, sortOrder])
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  image     String
+  ctaLabel  String?
+  ctaUrl    String?
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+/// Configuración editable desde el admin (clave → valor). Los valores por
+/// defecto viven en src/modules/settings/settings.defaults.js.
+model Setting {
+  key   String @id
+  value String
+}
+
+model Subscriber {
+  email     String   @id
+  createdAt DateTime @default(now())
 }
 
 enum OrderStatus {

@@ -50,10 +50,13 @@ async function cleanup() {
   const items = await prisma.orderItem.findMany({ where: { productId: { in: productIds } }, select: { orderId: true } });
   await prisma.order.deleteMany({ where: { id: { in: items.map((i) => i.orderId) } } });
   await prisma.product.deleteMany({ where: { id: { in: productIds } } });
+  await prisma.category.deleteMany({ where: { slug: { startsWith: RUN } } });
+  await prisma.banner.deleteMany({ where: { title: { startsWith: RUN } } });
+  await prisma.subscriber.deleteMany({ where: { email: { startsWith: RUN } } });
   await prisma.user.deleteMany({ where: { email: { startsWith: RUN } } });
   await prisma.$disconnect();
 }
 
 const auth = (token) => ({ Authorization: `Bearer ${token}` });
 
-module.exports = { api, prisma, createUser, createProduct, orderPayload, cleanup, auth };
+module.exports = { RUN, api, prisma, createUser, createProduct, orderPayload, cleanup, auth };

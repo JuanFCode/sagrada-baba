@@ -8,8 +8,21 @@ const schema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET debe tener al menos 32 caracteres'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('*'),
-  // Costo fijo de domicilio en pesos. 0 = se acuerda por WhatsApp.
-  SHIPPING_FEE: z.coerce.number().int().min(0).default(0),
+  // URL pública de este API (para armar URLs de imágenes con STORAGE_DRIVER=local)
+  PUBLIC_URL: z.string().url().default('http://localhost:4000'),
+  // Dónde se guardan las imágenes subidas: carpeta local o bucket S3 compatible
+  STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
+  S3_ENDPOINT: z.string().url().optional(),
+  S3_REGION: z.string().default('auto'),
+  S3_BUCKET: z.string().optional(),
+  S3_ACCESS_KEY_ID: z.string().optional(),
+  S3_SECRET_ACCESS_KEY: z.string().optional(),
+  S3_PUBLIC_URL: z.string().url().optional(),
+}).superRefine((value, ctx) => {
+  if (value.STORAGE_DRIVER !== 's3') return;
+  for (const key of ['S3_BUCKET', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY', 'S3_PUBLIC_URL']) {
+    if (!value[key]) ctx.addIssue({ code: 'custom', path: [key], message: 'obligatoria con STORAGE_DRIVER=s3' });
+  }
 });
 
 const parsed = schema.safeParse(process.env);

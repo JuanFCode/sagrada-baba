@@ -10,13 +10,6 @@ const { createProductSchema } = require('../src/modules/products/products.schema
 
 const IMAGES_DIR = path.join(__dirname, '..', '..', 'frontend', 'public', 'images');
 
-const CATEGORIES = [
-  { id: 'vape-nic', name: 'Vapes de nicotina', emoji: '💨' },
-  { id: 'vape-thc', name: 'Baterías / vape THC', emoji: '🔌' },
-  { id: 'dest-nic', name: 'Papeles y accesorios', emoji: '📄' },
-  { id: 'dest-thc', name: 'Destilados THC', emoji: '💊' },
-];
-
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const fmt = (n) => '$' + Number(n).toLocaleString('es-CO');
 
@@ -29,12 +22,13 @@ async function askRequired(question) {
 }
 
 async function askCategory() {
+  const categories = await prisma.category.findMany({ orderBy: { sortOrder: 'asc' } });
   console.log('Categorías:');
-  CATEGORIES.forEach((c, i) => console.log(`  ${i + 1}. ${c.name} (${c.id})`));
+  categories.forEach((c, i) => console.log(`  ${i + 1}. ${c.name} (${c.slug})`));
   for (;;) {
-    const category = CATEGORIES[parseInt(await rl.question('Elige la categoría (1-4): '), 10) - 1];
+    const category = categories[parseInt(await rl.question(`Elige la categoría (1-${categories.length}): `), 10) - 1];
     if (category) return category;
-    console.log('  Escribe un número del 1 al 4.');
+    console.log(`  Escribe un número del 1 al ${categories.length}.`);
   }
 }
 
@@ -54,14 +48,14 @@ async function main() {
   const price = await askPrice();
   const description = await askRequired('Descripción (1-3 frases): ');
   const tag = ((await rl.question('Etiqueta [Enter = NUEVO]: ')).trim() || 'NUEVO').toUpperCase();
-  const emoji = (await rl.question(`Emoji [Enter = ${category.emoji}]: `)).trim() || category.emoji;
+  const emoji = (await rl.question('Emoji [Enter = 🛍️]: ')).trim() || '🛍️';
   const image = (await rl.question('Archivo de foto [Enter = sin foto] (ej: product-geek-bar.jpeg): ')).trim() || null;
 
   if (image && !fs.existsSync(path.join(IMAGES_DIR, image))) {
     console.log(`  AVISO: no encontré "${image}" en frontend/public/images/. Cópiala ahí o saldrá el emoji.`);
   }
 
-  const data = createProductSchema.parse({ name, price, category: category.id, description, tag, emoji, image });
+  const data = createProductSchema.parse({ name, price, category: category.slug, description, tag, emoji, image });
 
   console.log('\n--- Revisa antes de guardar ---');
   console.log(`  Nombre:      ${data.name}`);

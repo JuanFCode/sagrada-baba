@@ -1,6 +1,6 @@
-const env = require('../../config/env');
 const prisma = require('../../lib/prisma');
 const HttpError = require('../../lib/http-error');
+const settingsService = require('../settings/settings.service');
 
 // A qué estados puede pasar un pedido desde cada estado.
 const TRANSITIONS = {
@@ -62,6 +62,7 @@ function mergeItems(items) {
 async function create(data, user) {
   const { items, ageConfirmed, ...customer } = data;
   const lines = mergeItems(items);
+  const { shippingFee } = await settingsService.getAll();
 
   const order = await prisma.$transaction(async (tx) => {
     const products = await tx.product.findMany({ where: { slug: { in: lines.map((l) => l.slug) } } });
@@ -98,7 +99,6 @@ async function create(data, user) {
     }
 
     const subtotal = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const shippingFee = env.SHIPPING_FEE;
 
     return tx.order.create({
       data: {

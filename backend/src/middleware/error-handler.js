@@ -21,7 +21,15 @@ function errorHandler(err, req, res, next) {
     return res.status(400).json({ error: 'JSON inválido.' });
   }
 
+  if (err.name === 'MulterError') {
+    const message = err.code === 'LIMIT_FILE_SIZE' ? 'La imagen supera el tamaño máximo (10 MB).' : 'Archivo inválido.';
+    return res.status(400).json({ error: message });
+  }
+
   // Errores conocidos de Prisma
+  if (err.code === 'P2003') {
+    return res.status(400).json({ error: 'Referencia inválida (por ejemplo, una categoría que no existe).' });
+  }
   if (err.code === 'P2002') {
     return res.status(409).json({ error: 'Ya existe un registro con esos datos.' });
   }

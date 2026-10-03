@@ -1,18 +1,28 @@
-// Carga el catálogo inicial. Es idempotente: si un producto ya existe
-// (mismo slug) NO se toca, así no se pierden cambios hechos desde el admin.
+// Carga el catálogo y los banners iniciales. Es idempotente: lo que ya existe
+// NO se toca, así no se pierden cambios hechos desde el admin.
+// Las categorías las crea la migración 20261003100000_storefront.
 const prisma = require('../src/lib/prisma');
 const { serializeSpecs } = require('../src/modules/products/products.service');
 const PRODUCTS = require('./data/products');
+const BANNERS = require('./data/banners');
 
 async function main() {
   let created = 0;
   for (const product of PRODUCTS) {
     const exists = await prisma.product.findUnique({ where: { slug: product.slug } });
     if (exists) continue;
-    await prisma.product.create({ data: { ...product, specs: serializeSpecs(product.specs) } });
+    await prisma.product.create({
+      data: { ...product, featured: Boolean(product.has3dModel), specs: serializeSpecs(product.specs) },
+    });
     created += 1;
   }
-  console.log(`Seed completo: ${created} creados, ${PRODUCTS.length - created} ya existían.`);
+  console.log(`Productos: ${created} creados, ${PRODUCTS.length - created} ya existían.`);
+
+  // Banners de ejemplo solo en una base sin banners.
+  if ((await prisma.banner.count()) === 0) {
+    await prisma.banner.createMany({ data: BANNERS });
+    console.log(`Banners: ${BANNERS.length} creados.`);
+  }
 }
 
 main()

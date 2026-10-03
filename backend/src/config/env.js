@@ -8,6 +8,8 @@ const schema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET debe tener al menos 32 caracteres'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('*'),
+  // Costo fijo de domicilio en pesos. 0 = se acuerda por WhatsApp.
+  SHIPPING_FEE: z.coerce.number().int().min(0).default(0),
 });
 
 const parsed = schema.safeParse(process.env);

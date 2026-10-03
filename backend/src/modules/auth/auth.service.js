@@ -12,6 +12,7 @@ function toPublicUser(user) {
     id: user.id,
     email: user.email,
     name: user.name,
+    phone: user.phone,
     isAdmin: user.isAdmin,
     createdAt: user.createdAt,
   };
@@ -44,4 +45,9 @@ async function login({ email, password }) {
   return { token: signToken(user), user: toPublicUser(user) };
 }
 
-module.exports = { register, login, hashPassword, toPublicUser };
+async function updateProfile(userId, data) {
+  const user = await prisma.user.update({ where: { id: userId }, data });
+  return toPublicUser(user);
+}
+
+module.exports = { register, login, updateProfile, hashPassword, toPublicUser };

@@ -11,14 +11,15 @@ model User {
   email     String   @unique
   password  String
   name      String
+  phone     String?
   isAdmin   Boolean  @default(false)
   createdAt DateTime @default(now())
   orders    Order[]
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  slug        String   @unique
+  id          String      @id @default(cuid())
+  slug        String      @unique
   name        String
   price       Int
   emoji       String?
@@ -27,29 +28,75 @@ model Product {
   category    String
   tag         String?
   specs       String? // JSON guardado como texto
-  has3dModel  Boolean  @default(false)
+  has3dModel  Boolean     @default(false)
   modelUrl    String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  /// null = sin control de inventario (siempre disponible)
+  stock       Int?
+  /// false = oculto del catálogo público (se usa en vez de borrar si tiene pedidos)
+  active      Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
   orderItems  OrderItem[]
+
+  @@index([category, active])
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  BANK_TRANSFER
 }
 
 model Order {
-  id        String      @id @default(cuid())
-  userId    String
-  user      User        @relation(fields: [userId], references: [id])
-  status    String      @default("pending")
-  total     Int
-  createdAt DateTime    @default(now())
-  items     OrderItem[]
+  id            String        @id @default(cuid())
+  /// Número visible para el cliente (#1001, #1002…)
+  number        Int           @unique @default(autoincrement())
+  /// null = pedido como invitado
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status        OrderStatus   @default(PENDING)
+  paymentMethod PaymentMethod
+
+  customerName  String
+  phone         String
+  email         String?
+  address       String
+  city          String
+  neighborhood  String?
+  notes         String?
+
+  subtotal      Int
+  shippingFee   Int           @default(0)
+  total         Int
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  items         OrderItem[]
+
+  @@index([status, createdAt])
+  @@index([userId])
+  @@index([phone])
 }
 
 model OrderItem {
-  id        String  @id @default(cuid())
-  orderId   String
-  order     Order   @relation(fields: [orderId], references: [id])
-  productId String
-  product   Product @relation(fields: [productId], references: [id])
-  quantity  Int
-  price     Int
+  id          String  @id @default(cuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  /// Copia del nombre al momento de comprar: el historial no cambia si se edita el producto.
+  productName String
+  /// Precio unitario al momento de comprar.
+  price       Int
+  quantity    Int
+
+  @@index([orderId])
+  @@index([productId])
 }

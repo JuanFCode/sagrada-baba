@@ -25,6 +25,12 @@ const productSchema = z.object({
   specs: z.record(z.string(), z.string()).nullish(),
   has3dModel: z.boolean().optional(),
   modelUrl: optionalText(500),
+  // null o vacío = sin control de inventario
+  stock: z
+    .union([z.literal(''), z.null(), z.coerce.number().int('El stock debe ser un número entero.').min(0, 'El stock no puede ser negativo.')])
+    .optional()
+    .transform((v) => (v === '' ? null : v)),
+  active: z.boolean().optional(),
 });
 
 const createProductSchema = productSchema;

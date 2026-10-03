@@ -14,4 +14,9 @@ function me(req, res) {
   res.json({ user: authService.toPublicUser(req.user) });
 }
 
-module.exports = { register, login, me };
+async function updateMe(req, res) {
+  const user = await authService.updateProfile(req.user.id, req.body);
+  res.json({ user });
+}
+
+module.exports = { register, login, me, updateMe };

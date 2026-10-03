@@ -35,16 +35,22 @@ async function uniqueSlug(name) {
   return slug;
 }
 
-async function list({ category } = {}) {
+// includeInactive solo para administradores.
+async function list({ category, includeInactive = false } = {}) {
   const products = await prisma.product.findMany({
-    where: category ? { category } : undefined,
+    where: {
+      ...(category && { category }),
+      ...(!includeInactive && { active: true }),
+    },
     orderBy: { createdAt: 'asc' },
   });
   return products.map(toPublicProduct);
 }
 
-async function getBySlug(slug) {
-  return toPublicProduct(await findBySlugOrFail(slug));
+async function getBySlug(slug, { includeInactive = false } = {}) {
+  const product = await findBySlugOrFail(slug);
+  if (!product.active && !includeInactive) throw HttpError.notFound('Producto no encontrado.');
+  return toPublicProduct(product);
 }
 
 async function create(data) {
@@ -71,7 +77,7 @@ async function remove(slug) {
   const product = await findBySlugOrFail(slug);
   const ordered = await prisma.orderItem.count({ where: { productId: product.id } });
   if (ordered > 0) {
-    throw HttpError.conflict('No se puede eliminar: el producto tiene pedidos asociados.');
+    throw HttpError.conflict('Este producto tiene pedidos: desactívalo en lugar de eliminarlo.');
   }
   await prisma.product.delete({ where: { slug } });
 }

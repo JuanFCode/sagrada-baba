@@ -1,0 +1,8 @@
+/*
+  Cache-Control: no-cache
+
+/images/logo-premium.jpeg
+  Cache-Control: public, max-age=604800
+
+/images/product-*.jpeg
+  Cache-Control: public, max-age=604800

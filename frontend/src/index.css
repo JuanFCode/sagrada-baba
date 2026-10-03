@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@theme {
+  --color-void: #05010c;
+  --color-ritual: #170036;
+  --color-glow: #8b3ffb;
+  --color-brasa: #ff7a1a;
+  --color-resina: #f2c14e;
+  --color-bruma: #a99cc4;
+  --color-paper: #efe9f7;
+
+  --font-display: "Cinzel Decorative", Georgia, serif;
+  --font-impact: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-body: "Rajdhani", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-glow);
+  color: var(--color-void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

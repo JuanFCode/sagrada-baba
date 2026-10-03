@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SAGRADA BABA — Panel Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #0d0020;
+    --purple-dark: #1a0040;
+    --purple-mid: #3b0090;
+    --purple-light: #7b2fff;
+    --purple-glow: #9d4dff;
+    --orange: #ff8c00;
+    --text: #f1e9ff;
+    --muted: #b9a6e0;
+    --danger: #ff5566;
+    --ok: #4dff9d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: radial-gradient(circle at 30% 0%, var(--purple-dark), var(--purple-deep) 70%);
+    min-height: 100vh; color: var(--text);
+  }
+  .hidden { display: none !important; }
+  h1, h2 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-weight: 400; }
+
+  /* ---- Login ---- */
+  #vista-login { max-width: 380px; margin: 10vh auto; padding: 24px; }
+  #vista-login h1 { text-align: center; font-size: 42px; margin-bottom: 4px;
+    background: linear-gradient(135deg, var(--orange), var(--purple-glow));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #vista-login p { text-align: center; color: var(--muted); margin-bottom: 28px; }
+  .tarjeta {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(157,77,255,0.35);
+    border-radius: 14px; padding: 22px; backdrop-filter: blur(6px);
+  }
+  label { display: block; font-weight: 600; color: var(--muted); margin: 12px 0 4px; font-size: 14px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 8px; font-family: inherit; font-size: 16px;
+    background: rgba(13,0,32,0.7); border: 1px solid rgba(157,77,255,0.4); color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--purple-light); }
+  textarea { resize: vertical; min-height: 74px; }
+  .btn {
+    display: inline-block; border: none; border-radius: 8px; cursor: pointer;
+    font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px;
+    padding: 10px 18px; color: #fff; transition: opacity .15s;
+  }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn-principal { background: linear-gradient(135deg, var(--orange), var(--purple-glow)); width: 100%; margin-top: 18px; }
+  .btn-secundario { background: rgba(157,77,255,0.25); border: 1px solid rgba(157,77,255,0.5); }
+  .btn-peligro { background: rgba(255,85,102,0.16); border: 1px solid var(--danger); color: var(--danger); }
+  .mensaje { margin-top: 14px; text-align: center; font-weight: 600; min-height: 22px; }
+  .mensaje.error { color: var(--danger); }
+  .mensaje.ok { color: var(--ok); }
+
+  /* ---- Panel ---- */
+  #vista-panel { max-width: 860px; margin: 0 auto; padding: 18px 14px 80px; }
+  .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0 18px; }
+  .cabecera h1 { font-size: 30px;
+    background: linear-gradient(135deg, var(--orange), var(--purple-glow));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .barra-acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  .barra-acciones input { flex: 1; min-width: 180px; }
+  .categoria-titulo { margin: 22px 0 10px; color: var(--purple-glow); font-size: 22px; }
+  .producto {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.045); border: 1px solid rgba(157,77,255,0.25);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .producto .visual { width: 46px; height: 46px; border-radius: 8px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 26px;
+    background: rgba(59,0,144,0.4); flex-shrink: 0; }
+  .producto .visual img { width: 100%; height: 100%; object-fit: cover; }
+  .producto .datos { flex: 1; min-width: 0; }
+  .producto .nombre { font-weight: 700; }
+  .producto .precio { color: var(--orange); font-weight: 700; }
+  .producto .tag { font-size: 12px; color: var(--muted); }
+  .producto .botones { display: flex; gap: 6px; flex-shrink: 0; }
+  .producto .btn { padding: 7px 12px; font-size: 14px; }
+
+  /* ---- Formulario (modal) ---- */
+  #fondo-modal {
+    position: fixed; inset: 0; background: rgba(5,0,15,0.8);
+    display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 30px 14px;
+  }
+  #fondo-modal .tarjeta { width: 100%; max-width: 520px; }
+  .fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ayuda { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .acciones-form { display: flex; gap: 10px; margin-top: 20px; }
+  .acciones-form .btn { flex: 1; }
+  #preview-imagen { max-width: 90px; max-height: 90px; border-radius: 8px; margin-top: 8px; display: none; }
+  @media (max-width: 560px) {
+    .fila-doble { grid-template-columns: 1fr; }
+    .producto .botones { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="vista-login">
+  <h1>SAGRADA BABA</h1>
+  <p>Panel de administración</p>
+  <div class="tarjeta">
+    <label>Correo</label>
+    <input id="login-email" type="email" autocomplete="username">
+    <label>Contraseña</label>
+    <input id="login-password" type="password" autocomplete="current-password">
+    <button id="btn-login" class="btn btn-principal">Entrar</button>
+    <div id="login-mensaje" class="mensaje"></div>
+  </div>
+</div>
+
+<!-- ============ PANEL ============ -->
+<div id="vista-panel" class="hidden">
+  <div class="cabecera">
+    <h1>PANEL ADMIN</h1>
+    <button id="btn-salir" class="btn btn-secundario">Salir</button>
+  </div>
+  <div class="barra-acciones">
+    <button id="btn-nuevo" class="btn btn-principal" style="width:auto;margin:0;">+ Agregar producto</button>
+    <input id="buscador" type="search" placeholder="Buscar producto...">
+  </div>
+  <div id="lista-productos"></div>
+  <div id="panel-mensaje" class="mensaje"></div>
+</div>
+
+<!-- ============ FORMULARIO ============ -->
+<div id="fondo-modal" class="hidden">
+  <div class="tarjeta">
+    <h2 id="form-titulo" style="font-size:24px;color:var(--purple-glow);">Agregar producto</h2>
+    <label>Nombre *</label>
+    <input id="f-nombre" maxlength="80" placeholder="GEEK BAR 15K PUFF">
+    <div class="fila-doble">
+      <div>
+        <label>Precio (solo números) *</label>
+        <input id="f-precio" type="number" min="1" placeholder="25000">
+      </div>
+      <div>
+        <label>Categoría *</label>
+        <select id="f-categoria">
+          <option value="vape-nic">Vapes de nicotina</option>
+          <option value="vape-thc">Baterías / vape THC</option>
+          <option value="dest-nic">Papeles y accesorios</option>
+          <option value="dest-thc">Destilados THC</option>
+        </select>
+      </div>
+    </div>
+    <div class="fila-doble">
+      <div>
+        <label>Etiqueta</label>
+        <input id="f-tag" maxlength="30" placeholder="NUEVO">
+      </div>
+      <div>
+        <label>Emoji</label>
+        <input id="f-emoji" maxlength="8" placeholder="💨">
+      </div>
+    </div>
+    <label>Imagen</label>
+    <input id="f-imagen" maxlength="300" placeholder="product-geek-bar.jpeg o https://...">
+    <div class="ayuda">Nombre de un archivo que esté en la carpeta del catálogo, o una URL https completa.</div>
+    <img id="preview-imagen" alt="vista previa">
+    <label>Descripción *</label>
+    <textarea id="f-descripcion" maxlength="600" placeholder="1 a 3 frases sobre el producto..."></textarea>
+    <label>Características (una por línea, formato Clave: Valor)</label>
+    <textarea id="f-specs" placeholder="Puffs: 15,000&#10;Tipo: Desechable&#10;Marca: Geek Bar"></textarea>
+    <div class="acciones-form">
+      <button id="btn-cancelar" class="btn btn-secundario">Cancelar</button>
+      <button id="btn-guardar" class="btn btn-principal" style="margin-top:0;">Guardar</button>
+    </div>
+    <div id="form-mensaje" class="mensaje"></div>
+  </div>
+</div>
+
+<script>
+const API = window.SAGRADA_API_URL || 'https://sagrada-baba-api.onrender.com';
+const CLAVE_TOKEN = 'sagrada-admin-token';
+
+let productos = [];
+let slugEnEdicion = null; // null = creando
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => '$' + Number(n).toLocaleString('es-CO');
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+const NOMBRES_CATEGORIA = {
+  'vape-nic': 'Vapes de nicotina',
+  'vape-thc': 'Baterías / vape THC',
+  'dest-nic': 'Papeles y accesorios',
+  'dest-thc': 'Destilados THC',
+};
+
+function token() { return localStorage.getItem(CLAVE_TOKEN); }
+
+async function api(ruta, opciones = {}) {
+  const cabeceras = { 'Content-Type': 'application/json', ...(opciones.headers || {}) };
+  if (token()) cabeceras.Authorization = 'Bearer ' + token();
+  const res = await fetch(API + ruta, { ...opciones, headers: cabeceras });
+  let data = {};
+  try { data = await res.json(); } catch { /* respuesta sin json */ }
+  if (res.status === 401 && !ruta.startsWith('/api/auth/login')) {
+    localStorage.removeItem(CLAVE_TOKEN);
+    mostrarLogin('La sesión expiró. Entra de nuevo.');
+    throw new Error(data.error || 'Sesión expirada');
+  }
+  if (!res.ok) throw new Error(data.error || ('Error ' + res.status));
+  return data;
+}
+
+// ---------- Vistas ----------
+function mostrarLogin(mensaje) {
+  $('vista-panel').classList.add('hidden');
+  $('fondo-modal').classList.add('hidden');
+  $('vista-login').classList.remove('hidden');
+  const m = $('login-mensaje');
+  m.textContent = mensaje || '';
+  m.className = 'mensaje error';
+}
+
+function mostrarPanel() {
+  $('vista-login').classList.add('hidden');
+  $('vista-panel').classList.remove('hidden');
+  cargarProductos();
+}
+
+// ---------- Login ----------
+async function entrar() {
+  const boton = $('btn-login');
+  const m = $('login-mensaje');
+  boton.disabled = true;
+  m.className = 'mensaje'; m.textContent = 'Conectando... (si el servidor dormía, puede tardar ~1 min)';
+  try {
+    const data = await api('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email: $('login-email').value.trim(), password: $('login-password').value }),
+    });
+    if (!data.user || !data.user.isAdmin) {
+      m.className = 'mensaje error';
+      m.textContent = 'Esa cuenta no es de administrador.';
+      return;
+    }
+    localStorage.setItem(CLAVE_TOKEN, data.token);
+    mostrarPanel();
+  } catch (err) {
+    m.className = 'mensaje error';
+    m.textContent = err.message === 'Failed to fetch'
+      ? 'No se pudo contactar el servidor. Espera 30 segundos e intenta de nuevo.'
+      : err.message;
+  } finally {
+    boton.disabled = false;
+  }
+}
+
+// ---------- Lista ----------
+async function cargarProductos() {
+  $('lista-productos').innerHTML = '<p style="color:var(--muted);">Cargando productos...</p>';
+  try {
+    const data = await api('/api/products');
+    productos = data.products || [];
+    pintarLista();
+  } catch (err) {
+    $('lista-productos').innerHTML = '<p style="color:var(--danger);">' + esc(err.message) + '</p>';
+  }
+}
+
+function pintarLista() {
+  const filtro = $('buscador').value.trim().toLowerCase();
+  const visibles = productos.filter((p) => !filtro || p.name.toLowerCase().includes(filtro));
+  if (visibles.length === 0) {
+    $('lista-productos').innerHTML = '<p style="color:var(--muted);">No hay productos que coincidan.</p>';
+    return;
+  }
+  let html = '';
+  for (const cat of Object.keys(NOMBRES_CATEGORIA)) {
+    const delGrupo = visibles.filter((p) => p.category === cat);
+    if (delGrupo.length === 0) continue;
+    html += `<h2 class="categoria-titulo">${NOMBRES_CATEGORIA[cat]} (${delGrupo.length})</h2>`;
+    for (const p of delGrupo) {
+      const visual = p.image
+        ? `<img src="${esc(p.image)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(p.emoji || '🛍️')}'))">`
+        : esc(p.emoji || '🛍️');
+      html += `
+        <div class="producto">
+          <div class="visual">${visual}</div>
+          <div class="datos">
+            <div class="nombre">${esc(p.name)}</div>
+            <div><span class="precio">${fmt(p.price)}</span> <span class="tag">· ${esc(p.tag || '')}</span></div>
+          </div>
+          <div class="botones">
+            <button class="btn btn-secundario" data-editar="${esc(p.slug)}">Editar</button>
+            <button class="btn btn-peligro" data-eliminar="${esc(p.slug)}">Eliminar</button>
+          </div>
+        </div>`;
+    }
+  }
+  $('lista-productos').innerHTML = html;
+}
+
+// ---------- Formulario ----------
+function abrirFormulario(producto) {
+  slugEnEdicion = producto ? producto.slug : null;
+  $('form-titulo').textContent = producto ? 'Editar: ' + producto.name : 'Agregar producto';
+  $('f-nombre').value = producto ? producto.name : '';
+  $('f-precio').value = producto ? producto.price : '';
+  $('f-categoria').value = producto ? producto.category : 'vape-nic';
+  $('f-tag').value = producto ? (producto.tag || '') : '';
+  $('f-emoji').value = producto ? (producto.emoji || '') : '';
+  $('f-imagen').value = producto ? (producto.image || '') : '';
+  $('f-descripcion').value = producto ? producto.description : '';
+  $('f-specs').value = producto && producto.specs
+    ? Object.entries(producto.specs).map(([k, v]) => `${k}: ${v}`).join('\n')
+    : '';
+  $('form-mensaje').textContent = '';
+  actualizarPreview();
+  $('fondo-modal').classList.remove('hidden');
+  $('f-nombre').focus();
+}
+
+function cerrarFormulario() {
+  $('fondo-modal').classList.add('hidden');
+  slugEnEdicion = null;
+}
+
+function actualizarPreview() {
+  const valor = $('f-imagen').value.trim();
+  const img = $('preview-imagen');
+  if (valor) { img.src = valor; img.style.display = 'block'; }
+  else { img.style.display = 'none'; }
+}
+
+function leerSpecs() {
+  const specs = {};
+  for (const linea of $('f-specs').value.split('\n')) {
+    const pos = linea.indexOf(':');
+    if (pos < 1) continue;
+    const clave = linea.slice(0, pos).trim();
+    const valor = linea.slice(pos + 1).trim();
+    if (clave && valor) specs[clave] = valor;
+  }
+  return specs;
+}
+
+async function guardar() {
+  const boton = $('btn-guardar');
+  const m = $('form-mensaje');
+  boton.disabled = true;
+  m.className = 'mensaje'; m.textContent = 'Guardando...';
+  const payload = {
+    name: $('f-nombre').value.trim(),
+    price: $('f-precio').value,
+    category: $('f-categoria').value,
+    tag: $('f-tag').value.trim() || null,
+    emoji: $('f-emoji').value.trim() || null,
+    image: $('f-imagen').value.trim() || null,
+    description: $('f-descripcion').value.trim(),
+    specs: leerSpecs(),
+  };
+  try {
+    if (slugEnEdicion) {
+      await api('/api/products/' + encodeURIComponent(slugEnEdicion), { method: 'PUT', body: JSON.stringify(payload) });
+    } else {
+      await api('/api/products', { method: 'POST', body: JSON.stringify(payload) });
+    }
+    cerrarFormulario();
+    avisar('Guardado. El catálogo ya muestra el cambio.', 'ok');
+    cargarProductos();
+  } catch (err) {
+    m.className = 'mensaje error';
+    m.textContent = err.message;
+  } finally {
+    boton.disabled = false;
+  }
+}
+
+async function eliminar(slug) {
+  const p = productos.find((x) => x.slug === slug);
+  if (!p) return;
+  if (!confirm(`¿Eliminar "${p.name}"?\n\nEsta acción no se puede deshacer.`)) return;
+  try {
+    await api('/api/products/' + encodeURIComponent(slug), { method: 'DELETE' });
+    avisar(`Eliminado: ${p.name}`, 'ok');
+    cargarProductos();
+  } catch (err) {
+    avisar(err.message, 'error');
+  }
+}
+
+function avisar(texto, tipo) {
+  const m = $('panel-mensaje');
+  m.className = 'mensaje ' + (tipo || '');
+  m.textContent = texto;
+  setTimeout(() => { if (m.textContent === texto) m.textContent = ''; }, 5000);
+}
+
+// ---------- Eventos ----------
+$('btn-login').addEventListener('click', entrar);
+$('login-password').addEventListener('keydown', (e) => { if (e.key === 'Enter') entrar(); });
+$('btn-salir').addEventListener('click', () => { localStorage.removeItem(CLAVE_TOKEN); mostrarLogin(); });
+$('btn-nuevo').addEventListener('click', () => abrirFormulario(null));
+$('btn-cancelar').addEventListener('click', cerrarFormulario);
+$('btn-guardar').addEventListener('click', guardar);
+$('buscador').addEventListener('input', pintarLista);
+$('f-imagen').addEventListener('input', actualizarPreview);
+$('lista-productos').addEventListener('click', (e) => {
+  const editar = e.target.closest('[data-editar]');
+  const borrar = e.target.closest('[data-eliminar]');
+  if (editar) abrirFormulario(productos.find((p) => p.slug === editar.dataset.editar));
+  if (borrar) eliminar(borrar.dataset.eliminar);
+});
+
+// ---------- Arranque: ¿ya hay sesión? ----------
+(async function () {
+  if (!token()) { mostrarLogin(); return; }
+  try {
+    const data = await api('/api/auth/me');
+    if (data.user && data.user.isAdmin) mostrarPanel();
+    else mostrarLogin();
+  } catch {
+    /* api() ya mostró el login si fue 401 */
+    if ($('vista-login').classList.contains('hidden')) mostrarLogin();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagrada Baba — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="products-data.js"></script>
+</head>
+<body class="admin-body">
+<div class="global-magic" aria-hidden="true">
+  <span class="space-vignette"></span>
+  <span class="space-depth space-depth-back"></span>
+  <span class="space-depth space-depth-mid"></span>
+  <span class="space-depth space-depth-front"></span>
+  <span class="space-stars space-stars-near"></span>
+  <span class="space-stars space-stars-far"></span>
+  <span class="space-warp"></span>
+</div>
+
+<main class="admin-shell">
+  <section class="admin-hero">
+    <div>
+      <div class="admin-kicker">Panel privado</div>
+      <h1>Administrador Sagrada Baba</h1>
+      <p>Edita productos, precios, imágenes, categorías y etiquetas sin tocar código.</p>
+    </div>
+    <div class="admin-actions-top">
+      <button class="admin-btn admin-btn-ghost" id="importBtn">Importar datos</button>
+      <button class="admin-btn admin-btn-ghost" id="saveDirectBtn">Guardar directo</button>
+      <button class="admin-btn admin-btn-primary" id="exportBtn">Exportar catálogo</button>
+      <input id="importFile" type="file" accept=".js,.json" hidden>
+    </div>
+  </section>
+
+  <section class="admin-grid">
+    <aside class="admin-panel product-browser">
+      <div class="admin-panel-head">
+        <div>
+          <span>Productos</span>
+          <strong id="productCount">0</strong>
+        </div>
+        <button class="admin-icon-btn" id="addProductBtn" title="Agregar producto">+</button>
+      </div>
+      <div class="admin-filters">
+        <input id="searchInput" type="search" placeholder="Buscar producto...">
+        <select id="categoryFilter">
+          <option value="all">Todas las categorías</option>
+          <option value="dest-thc">Destilados THC</option>
+          <option value="vape-nic">Vaporizadores</option>
+          <option value="vape-thc">Baterías</option>
+          <option value="dest-nic">Otros</option>
+        </select>
+      </div>
+      <div class="admin-product-list" id="productList"></div>
+    </aside>
+
+    <section class="admin-panel editor-panel">
+      <div class="admin-panel-head editor-head">
+        <div>
+          <span>Editando</span>
+          <strong id="editingLabel">Selecciona un producto</strong>
+        </div>
+        <div class="editor-actions-mini">
+          <button class="admin-btn admin-btn-ghost" id="duplicateBtn">Duplicar</button>
+          <button class="admin-btn admin-btn-danger" id="deleteBtn">Eliminar</button>
+        </div>
+      </div>
+
+      <form id="productForm" class="admin-form">
+        <label>ID interno<input id="productId" name="id" type="text" placeholder="dt9"></label>
+        <label>Nombre<input id="productName" name="name" type="text" placeholder="Nombre del producto"></label>
+        <label>Precio<input id="productPrice" name="price" type="text" placeholder="$120.000"></label>
+        <label>Categoría
+          <select id="productCategory" name="category">
+            <option value="dest-thc">Destilados THC</option>
+            <option value="vape-nic">Vaporizadores</option>
+            <option value="vape-thc">Baterías</option>
+            <option value="dest-nic">Otros</option>
+          </select>
+        </label>
+        <label>Etiqueta<input id="productTag" name="tag" type="text" placeholder="NUEVO, PREMIUM, TOP"></label>
+        <label>Emoji<input id="productEmoji" name="emoji" type="text" placeholder="🔥"></label>
+        <label>Imagen<input id="productImg" name="img" type="text" placeholder="images/product-kik.jpeg"></label>
+        <label class="admin-wide">Descripción<textarea id="productDesc" name="desc" rows="4" placeholder="Descripción del producto"></textarea></label>
+        <label class="admin-wide">Especificaciones<textarea id="productSpecs" name="specs" rows="5" placeholder="Una por línea: Volumen: 2ml"></textarea></label>
+      </form>
+
+      <div class="admin-preview-card" id="previewCard"></div>
+    </section>
+  </section>
+
+  <section class="admin-help">
+    <strong>Flujo recomendado:</strong>
+    <span>Edita aquí y guarda <code>products-data.js</code> desde la página. Si tu navegador no permite guardado directo, usa exportar catálogo.</span>
+  </section>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>

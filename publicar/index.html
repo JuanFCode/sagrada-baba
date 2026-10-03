@@ -1,0 +1,687 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SAGRADA BABA — El ritual de lo prohibido</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="global-magic" aria-hidden="true">
+  <span class="space-vignette"></span>
+  <span class="space-depth space-depth-back"></span>
+  <span class="space-depth space-depth-mid"></span>
+  <span class="space-depth space-depth-front"></span>
+  <span class="space-stars space-stars-near"></span>
+  <span class="space-stars space-stars-far"></span>
+  <span class="space-warp"></span>
+  <span class="space-nebula"></span>
+  <span class="magic-veil magic-veil-one"></span>
+  <span class="magic-veil magic-veil-two"></span>
+  <span class="magic-sigil magic-sigil-left">✦</span>
+  <span class="magic-sigil magic-sigil-right">✦</span>
+</div>
+
+<!-- ============ AGE GATE ============ -->
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+  <div class="age-portal" aria-hidden="true">
+    <span class="age-ring age-ring-one"></span>
+    <span class="age-ring age-ring-two"></span>
+    <span class="age-flare age-flare-one"></span>
+    <span class="age-flare age-flare-two"></span>
+  </div>
+  <div class="age-card">
+    <span class="age-card-glow"></span>
+    <img class="age-logo" src="logo-premium.jpeg" alt="Logo Sagrada Baba">
+    <div class="age-eyebrow">Portal de acceso</div>
+    <div class="age-title" id="ageGateTitle">Confirma que eres mayor de edad</div>
+    <div class="age-text">Este catálogo contiene productos exclusivos para adultos. Para continuar al ritual, confirma que cumples con la edad legal en tu país.</div>
+    <div class="age-actions">
+      <button class="age-btn age-btn-primary" data-action="confirm-age">Entrar</button>
+      <button class="age-btn age-btn-ghost" data-action="deny-age">No, salir</button>
+    </div>
+    <div class="age-note" id="ageGateMessage">Sagrada Baba - acceso privado y responsable.</div>
+  </div>
+</div>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="home">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="home-cinema" aria-hidden="true">
+    <span class="cinema-glow cinema-glow-gold"></span>
+    <span class="cinema-glow cinema-glow-violet"></span>
+    <span class="cinema-ring cinema-ring-one"></span>
+    <span class="cinema-ring cinema-ring-two"></span>
+    <span class="cinema-grain"></span>
+    <span class="cinema-scan"></span>
+  </div>
+  <div class="crosses"><span>✚</span><span>✚</span><span>✚</span><span>✚</span></div>
+  <div class="crosses-left"><span>✚</span><span>✚</span><span>✚</span></div>
+
+  <div class="top-bar">TOP QUALITY PRODUCTS — SAGRADA BABA</div>
+
+  <div class="hero">
+    <div class="hero-kicker">Premium ritual collection</div>
+    <div class="catalog-title">Catálogo 2026</div>
+
+    <div class="brand-stage">
+      <span class="stage-halo"></span>
+      <span class="stage-orbit stage-orbit-one"></span>
+      <span class="stage-orbit stage-orbit-two"></span>
+      <div class="brand-logo-hero">
+        <img src="logo-premium.jpeg" alt="Logo premium Sagrada Baba">
+      </div>
+    </div>
+
+    <div class="brand-name-home">SAGRADA<br>BABA</div>
+    <div class="slogan-home">El ritual de lo prohibido</div>
+
+    <button class="enter-btn" data-page-target="about">ENTRAR ›</button>
+
+    <div class="u-style-001">ACTUALIZACIÓN 2026</div>
+  </div>
+
+  <!-- particles -->
+  <div id="homeParticles"></div>
+</div>
+
+<!-- ============ MENU PAGE ============ -->
+<div class="page" id="menu">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="menu-cinema" aria-hidden="true">
+    <span class="menu-orb menu-orb-gold"></span>
+    <span class="menu-orb menu-orb-purple"></span>
+    <span class="menu-grid-light"></span>
+  </div>
+  <div class="crosses"><span>✚</span><span>✚</span><span>✚</span></div>
+
+  <div class="top-bar">SAGRADA BABA — EL RITUAL DE LO PROHIBIDO</div>
+
+  <div class="menu-content">
+    <div class="menu-header">
+      <div class="menu-logo-mark">
+        <img src="logo-premium.jpeg" alt="Logo Sagrada Baba">
+      </div>
+      <div>
+        <div class="menu-brand">SAGRADA BABA</div>
+        <div class="menu-slogan">El ritual de lo prohibido</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="catalog-label">Catálogo 2026</div>
+    <div class="menu-intro">Selecciona una categoría y entra al ritual</div>
+    <div class="divider"></div>
+
+    <div class="categories-grid">
+      <div class="cat-btn cat-featured" data-page-target="dest-thc">
+        <span class="cat-aura"></span>
+        <div class="cat-badge u-style-002">THC</div>
+        <div class="category-preview category-preview-premium">
+          <img src="product-capsula-nacional.jpeg" alt="Cápsula nacional" loading="lazy" decoding="async">
+          <img src="product-sluggers.jpeg" alt="Sluggers" loading="lazy" decoding="async">
+          <img src="product-whole-melt.jpeg" alt="Whole Melt" loading="lazy" decoding="async">
+        </div>
+        <div class="cat-name">DESTILADOS<br>THC</div>
+        <div class="cat-sub">Distillate · Live · Premium</div>
+        <div class="cat-meta">8 productos</div>
+      </div>
+
+      <div class="cat-btn" data-page-target="vape-nic">
+        <span class="cat-aura"></span>
+        <div class="cat-badge">NEW</div>
+        <div class="category-preview category-preview-vapes">
+          <img src="product-lost-mary-5k.jpeg" alt="Lost Mary" loading="lazy" decoding="async">
+          <img src="product-mtrx-25k.jpeg" alt="MTRX" loading="lazy" decoding="async">
+          <img src="product-vera-22k.jpeg" alt="Vera" loading="lazy" decoding="async">
+        </div>
+        <div class="cat-name">VAPORIZADORES</div>
+        <div class="cat-sub">Disposable & Pod</div>
+        <div class="cat-meta">5 productos</div>
+      </div>
+
+      <div class="cat-btn" data-page-target="vape-thc">
+        <span class="cat-aura"></span>
+        <div class="cat-badge u-style-002">TOP</div>
+        <div class="category-preview category-preview-batteries">
+          <img src="product-brass-usb.jpeg" alt="Batería Brass USB" loading="lazy" decoding="async">
+          <img src="product-brass-typec.jpeg" alt="Batería Brass C" loading="lazy" decoding="async">
+        </div>
+        <div class="cat-name">BATERÍAS</div>
+        <div class="cat-sub">Mods & Pod Systems</div>
+        <div class="cat-meta">2 productos</div>
+      </div>
+
+      <div class="cat-btn" data-page-target="dest-nic">
+        <span class="cat-aura"></span>
+        <div class="cat-badge u-style-003">+</div>
+        <div class="category-symbol category-symbol-accessories" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="cat-name">OTROS</div>
+        <div class="cat-sub">Accesorios & Más</div>
+        <div class="cat-meta">5 productos</div>
+      </div>
+    </div>
+
+    <div class="crazy-block">
+      <div class="crazy-copy">
+        <div class="crazy-kicker">Sagrada selection</div>
+        <div class="crazy-title">Crazyyyy Picks</div>
+        <div class="crazy-sub">La vitrina del ritual: lo más potente, lo más nuevo y lo más pedido listo para entrar directo a la selección premium.</div>
+        <div class="crazy-stats">
+          <span><strong>20</strong> productos</span>
+          <span><strong>4</strong> categorías</span>
+          <span><strong>24/7</strong> vibe</span>
+        </div>
+      </div>
+
+      <div class="crazy-showcase" aria-label="Productos destacados">
+        <img src="product-kik.jpeg" alt="Kik Kalibloom" loading="lazy" decoding="async">
+        <img src="product-sluggers.jpeg" alt="Sluggers" loading="lazy" decoding="async">
+        <img src="product-space-club.jpeg" alt="Space Club" loading="lazy" decoding="async">
+      </div>
+
+      <div class="crazy-actions">
+        <button class="crazy-action crazy-action-main" data-page-target="dest-thc">Ver top THC</button>
+        <button class="crazy-action" data-page-target="vape-nic">Explorar vapes</button>
+        <button class="crazy-action" data-page-target="vape-thc">Baterías</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item active-nav"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ VAPES NICOTINA ============ -->
+<div class="page" id="vape-nic">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — VAPORIZADORES</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" data-page-target="menu">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">💨 Vaporizadores</div>
+        <div class="page-subtitle">DISPOSABLE & POD SYSTEMS</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="vape-nic">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ VAPES THC ============ -->
+<div class="page" id="vape-thc">
+  <div class="glow-line"></div>
+  <div class="smoke-bg u-style-004"></div>
+
+  <div class="top-bar">SAGRADA BABA — THC VAPES</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" data-page-target="menu">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">🔋 Baterias</div>
+        <div class="page-subtitle">MODS · POD SYSTEMS · ACCESORIOS</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="vape-thc">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ SOBRE NOSOTROS ============ -->
+<div class="page" id="about">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="section-cinema" aria-hidden="true">
+    <span class="section-orb section-orb-gold"></span>
+    <span class="section-orb section-orb-purple"></span>
+    <span class="section-grid-light"></span>
+  </div>
+  <div class="top-bar">SAGRADA BABA — SOBRE NOSOTROS</div>
+
+  <div class="about-shell">
+    <div class="about-hero">
+      <div class="back-btn" data-page-target="home">‹</div>
+      <span class="about-moon"></span>
+      <img class="about-logo" src="logo-premium.jpeg" alt="Logo Sagrada Baba" loading="lazy" decoding="async">
+      <div class="about-kicker">El ritual detrás del catálogo</div>
+      <div class="about-title">Sagrada Baba</div>
+      <div class="about-subtitle">No vendemos solo productos. Cuidamos una experiencia: discreta, premium y envuelta en misterio.</div>
+    </div>
+
+    <div class="about-story">
+      <div class="about-story-main">
+        <div class="about-section-label">Nuestra esencia</div>
+        <p>Sagrada Baba nace para quienes buscan algo distinto: un catálogo que no se siente común, una atención directa y una selección pensada para elevar cada pedido a un ritual.</p>
+        <p>Nos movemos entre lo premium, lo secreto y lo visualmente inolvidable. Cada producto entra al catálogo con intención: que se vea bien, que se sienta exclusivo y que llegue con la discreción que merece.</p>
+      </div>
+
+      <div class="about-pillars">
+        <div class="about-pillar">
+          <span>01</span>
+          <strong>Selección curada</strong>
+          <p>Productos escogidos por potencia, presentación y experiencia.</p>
+        </div>
+        <div class="about-pillar">
+          <span>02</span>
+          <strong>Discreción total</strong>
+          <p>Atención clara, entrega privada y comunicación directa.</p>
+        </div>
+        <div class="about-pillar">
+          <span>03</span>
+          <strong>Estética sagrada</strong>
+          <p>Una marca oscura, exótica y hecha para recordarse.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-quote">
+      <span>“</span>
+      <div>
+        <strong>El ritual de lo prohibido</strong>
+        <p>Una experiencia para adultos, hecha con estilo, privacidad y una vibra que no se encuentra en cualquier catálogo.</p>
+      </div>
+    </div>
+
+    <button class="about-catalog-btn" data-page-target="menu">Entrar al catálogo ›</button>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item active-nav" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DESTILADOS NICOTINA ============ -->
+<div class="page" id="dest-nic">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — DESTILADOS</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" data-page-target="menu">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">🛒 Otros</div>
+        <div class="page-subtitle">ACCESORIOS & MÁS PRODUCTOS</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="dest-nic">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DESTILADOS THC ============ -->
+<div class="page" id="dest-thc">
+  <div class="glow-line"></div>
+  <div class="smoke-bg u-style-004"></div>
+
+  <div class="top-bar">SAGRADA BABA — DESTILADOS THC</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" data-page-target="menu">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">⚗️ Destilados THC</div>
+        <div class="page-subtitle">DISTILLATE · LIVE RESIN · ROSIN</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="dest-thc">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DETAIL PAGE ============ -->
+<!-- ============ INFO / TEN EN CUENTA ============ -->
+<div class="page" id="info">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="section-cinema" aria-hidden="true">
+    <span class="section-orb section-orb-gold"></span>
+    <span class="section-orb section-orb-purple"></span>
+    <span class="section-grid-light"></span>
+  </div>
+  <div class="top-bar">SAGRADA BABA — INFORMACIÓN IMPORTANTE</div>
+
+  <div class="product-page-content">
+    <div class="premium-page-hero">
+      <div class="back-btn" data-page-target="menu">&#8249;</div>
+      <div class="premium-page-logo">
+        <img src="logo-premium.jpeg" alt="Logo Sagrada Baba" loading="lazy" decoding="async">
+      </div>
+      <div class="premium-page-copy">
+        <div class="premium-eyebrow">Información importante</div>
+        <div class="premium-page-title">Ten en cuenta</div>
+        <div class="premium-page-subtitle">Políticas, horarios y condiciones del ritual</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="info-grid">
+
+      <!-- FORMAS DE PAGO -->
+      <div class="info-card">
+        <span class="info-icon">&#128176;</span>
+        <div>
+          <div class="info-title">FORMAS DE PAGO</div>
+          <div class="info-text">Aceptamos <strong>efectivo contra entrega</strong> y transferencia bancaria. Consulta los datos al momento de tu pedido.</div>
+        </div>
+      </div>
+
+      <!-- HORARIOS -->
+      <div class="info-card info-card-wide">
+        <span class="info-icon">&#128336;</span>
+        <div class="info-card-body">
+          <div class="info-title">HORARIOS DE ATENCIÓN</div>
+          <div class="schedule-list">
+            <div class="schedule-row"><span>Lunes — Viernes</span><strong>10:00 AM — 10:00 PM</strong></div>
+            <div class="schedule-row"><span>Sábados</span><strong>11:00 AM — 11:00 PM</strong></div>
+            <div class="schedule-row"><span>Domingos</span><strong>12:00 PM — 9:00 PM</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIEMPO DE ENTREGA -->
+      <div class="info-card">
+        <span class="info-icon">&#128666;</span>
+        <div>
+          <div class="info-title">TIEMPO DE ENTREGA</div>
+          <div class="info-text">El tiempo de entrega puede <strong>variar según la zona, horario y condiciones del momento</strong>. Te recomendamos hacer tu pedido con anticipación.</div>
+        </div>
+      </div>
+
+      <!-- CALIDAD -->
+      <div class="info-card">
+        <span class="info-icon">&#128300;</span>
+        <div>
+          <div class="info-title">CALIDAD GARANTIZADA</div>
+          <div class="info-text">Todos nuestros productos son <strong>verificados y de la mejor calidad</strong> del mercado. Trabajamos únicamente con proveedores confiables.</div>
+        </div>
+      </div>
+
+      <!-- DISCRECION -->
+      <div class="info-card">
+        <span class="info-icon">&#128276;</span>
+        <div>
+          <div class="info-title">DISCRECIÓN TOTAL</div>
+          <div class="info-text">Todas las entregas se realizan con total <strong>discreción y confidencialidad</strong>. Tu privacidad es nuestra prioridad absoluta.</div>
+        </div>
+      </div>
+
+      <!-- BANNER FINAL -->
+      <div class="info-final">
+        <div class="info-final-title">EL RITUAL DE LO PROHIBIDO</div>
+        <div class="info-final-sub">SAGRADA BABA — SIEMPRE A TU SERVICIO</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item active-nav"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DOMICILIOS ============ -->
+<div class="page" id="delivery">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="top-bar">SAGRADA BABA — DOMICILIOS & DELIVERY</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" data-page-target="menu">&#8249;</div>
+      <div class="page-title-block">
+        <div class="page-title">🚴 Domicilios</div>
+        <div class="page-subtitle">TARIFAS DE ENVÍO</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="u-style-019">
+
+      <div class="u-style-020">
+        <div><div class="u-style-021">DOMICILIO NORMAL</div><div class="u-style-022">1 A 2 HORAS</div></div>
+        <div class="u-style-023">$XX</div>
+      </div>
+
+      <div class="u-style-020">
+        <div><div class="u-style-021">DOMICILIO NOCTURNO</div><div class="u-style-022">10 PM — 2 AM</div></div>
+        <div class="u-style-023">$XX</div>
+      </div>
+
+      <div class="u-style-020">
+        <div><div class="u-style-021">DOMICILIO MADRUGADA</div><div class="u-style-022">2 AM — 8 AM</div></div>
+        <div class="u-style-023">$XX</div>
+      </div>
+
+      <div class="u-style-020">
+        <div><div class="u-style-021">ZONA FORÁNEA</div><div class="u-style-022">FUERA DE LA CIUDAD</div></div>
+        <div class="u-style-023">$XX/KM</div>
+      </div>
+
+      <div class="u-style-024">
+        <div><div class="u-style-017">DOMICILIO EXPRESS</div><div class="u-style-022">30 — 45 MINUTOS</div></div>
+        <div class="u-style-025">$XX</div>
+      </div>
+
+      <div class="u-style-026">
+        <div class="u-style-027">Recuerda que <strong class="u-style-028">no tienes que desplazarte</strong><br>nosotros llegamos hasta ti 💀</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item" data-page-target="contacto"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<div class="page" id="detail">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — DETALLE DE PRODUCTO</div>
+
+  <div class="detail-hero">
+    <div class="back-btn u-style-029" data-action="go-back">‹ Volver</div>
+    <div class="detail-emoji" id="d-emoji">💨</div>
+    <img class="detail-img u-style-030" id="d-img" src="" alt="">
+    <div class="detail-name" id="d-name">PRODUCTO</div>
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <div class="detail-price" id="d-price">$000</div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-section-title">DESCRIPCIÓN</div>
+    <div class="u-style-031" id="d-desc"></div>
+
+    <div class="detail-section-title">ESPECIFICACIONES</div>
+    <div id="d-specs"></div>
+
+    <button class="add-cart-btn u-style-032" data-action="comprar-ahora">📲 COMPRAR AHORA — WHATSAPP</button>
+  </div>
+</div>
+
+<!-- ============ CONTACTO ============ -->
+<div class="page" id="contacto">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="section-cinema" aria-hidden="true">
+    <span class="section-orb section-orb-gold"></span>
+    <span class="section-orb section-orb-purple"></span>
+    <span class="section-grid-light"></span>
+  </div>
+
+  <div class="top-bar">SAGRADA BABA — CONTACTO</div>
+
+  <div class="contact-shell">
+    <div class="contact-hero-card">
+      <span class="contact-halo"></span>
+    <img class="brand-logo-contact" src="logo-premium.jpeg" alt="Logo premium Sagrada Baba" loading="lazy" decoding="async">
+      <div class="contact-brand">SAGRADA BABA</div>
+      <div class="contact-slogan">EL RITUAL DE LO PROHIBIDO</div>
+      <div class="contact-badges">
+        <span>Entrega discreta</span>
+        <span>Atención directa</span>
+        <span>Calidad premium</span>
+      </div>
+      <button class="contact-primary" data-whatsapp-message="Hola! Quiero hacer un pedido en Sagrada Baba 🔥">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16.02 3.2C8.95 3.2 3.2 8.88 3.2 15.86c0 2.23.6 4.41 1.74 6.33L3.2 28.8l6.8-1.76a12.9 12.9 0 0 0 6.02 1.5c7.07 0 12.82-5.68 12.82-12.67S23.09 3.2 16.02 3.2Zm0 22.96c-1.9 0-3.75-.51-5.36-1.48l-.39-.23-4.04 1.04 1.08-3.85-.26-.4a10.11 10.11 0 0 1-1.55-5.38c0-5.67 4.72-10.29 10.52-10.29s10.52 4.62 10.52 10.3c0 5.67-4.72 10.29-10.52 10.29Zm5.78-7.7c-.32-.16-1.88-.91-2.17-1.01-.29-.1-.5-.16-.71.16-.21.31-.82 1.01-1 1.22-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.56-.94-.83-1.58-1.85-1.76-2.16-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.31.32-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.68-.97-2.3-.26-.6-.52-.52-.71-.53h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.06-1.1 2.59s1.13 3 1.29 3.21c.16.21 2.22 3.34 5.38 4.68.75.32 1.34.51 1.79.65.75.23 1.44.2 1.98.12.6-.09 1.88-.76 2.14-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.61-.37Z"/>
+        </svg>
+        HACER PEDIDO POR WHATSAPP
+      </button>
+    </div>
+
+    <div class="contact-actions">
+      <div class="contact-card contact-card-whatsapp" data-whatsapp-message="Hola! Quiero hacer un pedido en Sagrada Baba 🔥">
+        <span class="contact-icon contact-icon-whatsapp">
+          <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16.02 3.2C8.95 3.2 3.2 8.88 3.2 15.86c0 2.23.6 4.41 1.74 6.33L3.2 28.8l6.8-1.76a12.9 12.9 0 0 0 6.02 1.5c7.07 0 12.82-5.68 12.82-12.67S23.09 3.2 16.02 3.2Zm0 22.96c-1.9 0-3.75-.51-5.36-1.48l-.39-.23-4.04 1.04 1.08-3.85-.26-.4a10.11 10.11 0 0 1-1.55-5.38c0-5.67 4.72-10.29 10.52-10.29s10.52 4.62 10.52 10.3c0 5.67-4.72 10.29-10.52 10.29Zm5.78-7.7c-.32-.16-1.88-.91-2.17-1.01-.29-.1-.5-.16-.71.16-.21.31-.82 1.01-1 1.22-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.56-.94-.83-1.58-1.85-1.76-2.16-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.31.32-.52.11-.21.05-.39-.03-.55-.08-.16-.71-1.68-.97-2.3-.26-.6-.52-.52-.71-.53h-.61c-.21 0-.55.08-.84.39-.29.31-1.1 1.06-1.1 2.59s1.13 3 1.29 3.21c.16.21 2.22 3.34 5.38 4.68.75.32 1.34.51 1.79.65.75.23 1.44.2 1.98.12.6-.09 1.88-.76 2.14-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.61-.37Z"/>
+          </svg>
+        </span>
+        <div>
+          <div class="contact-title">WHATSAPP</div>
+          <div class="contact-text">Escríbenos para hacer tu pedido</div>
+        </div>
+        <span class="contact-arrow">›</span>
+      </div>
+
+      <div class="contact-card" data-external-url="https://www.instagram.com/sagradababa/">
+        <span class="contact-icon contact-icon-instagram">
+          <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10.06 3.6h11.88A6.48 6.48 0 0 1 28.4 10.06v11.88a6.48 6.48 0 0 1-6.46 6.46H10.06a6.48 6.48 0 0 1-6.46-6.46V10.06A6.48 6.48 0 0 1 10.06 3.6Zm0 2.35a4.1 4.1 0 0 0-4.11 4.11v11.88a4.1 4.1 0 0 0 4.11 4.11h11.88a4.1 4.1 0 0 0 4.11-4.11V10.06a4.1 4.1 0 0 0-4.11-4.11H10.06ZM16 9.64A6.36 6.36 0 1 1 16 22.36 6.36 6.36 0 0 1 16 9.64Zm0 2.35a4.01 4.01 0 1 0 0 8.02 4.01 4.01 0 0 0 0-8.02Zm6.68-3.52a1.49 1.49 0 1 1 0 2.98 1.49 1.49 0 0 1 0-2.98Z"/>
+          </svg>
+        </span>
+        <div>
+          <div class="contact-title">INSTAGRAM</div>
+          <div class="contact-text">@sagradababa</div>
+        </div>
+        <span class="contact-arrow">›</span>
+      </div>
+
+      <div class="contact-card contact-card-tiktok" data-external-url="https://www.tiktok.com/@sagradababa">
+        <span class="contact-icon contact-icon-tiktok" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path class="tiktok-cyan" d="M31.8 7.5c.8 5.5 3.9 8.6 8.9 9v7.2c-3.2.2-6.1-.7-8.8-2.5v11.2c0 7.4-4.8 12.4-12.1 12.4-6.4 0-11.1-4.1-11.1-9.9 0-6.1 4.9-10.3 11.8-10.1.7 0 1.3.1 1.9.2v7.3c-.6-.2-1.2-.3-1.9-.3-2.5 0-4.2 1.2-4.2 3.1 0 1.8 1.5 3 3.7 3 2.6 0 4.1-1.5 4.1-4.5V7.5h7.7z"/>
+            <path class="tiktok-pink" d="M29.8 5.5c.8 5.5 3.9 8.6 8.9 9v7.2c-3.2.2-6.1-.7-8.8-2.5v11.2c0 7.4-4.8 12.4-12.1 12.4-6.4 0-11.1-4.1-11.1-9.9 0-6.1 4.9-10.3 11.8-10.1.7 0 1.3.1 1.9.2v7.3c-.6-.2-1.2-.3-1.9-.3-2.5 0-4.2 1.2-4.2 3.1 0 1.8 1.5 3 3.7 3 2.6 0 4.1-1.5 4.1-4.5V5.5h7.7z"/>
+            <path class="tiktok-white" d="M30.8 6.5c.8 5.5 3.9 8.6 8.9 9v7.2c-3.2.2-6.1-.7-8.8-2.5v11.2c0 7.4-4.8 12.4-12.1 12.4-6.4 0-11.1-4.1-11.1-9.9 0-6.1 4.9-10.3 11.8-10.1.7 0 1.3.1 1.9.2v7.3c-.6-.2-1.2-.3-1.9-.3-2.5 0-4.2 1.2-4.2 3.1 0 1.8 1.5 3 3.7 3 2.6 0 4.1-1.5 4.1-4.5V6.5h7.7z"/>
+          </svg>
+        </span>
+        <div>
+          <div class="contact-title">TIKTOK</div>
+          <div class="contact-text">@sagradababa</div>
+        </div>
+        <span class="contact-arrow">›</span>
+      </div>
+
+      <div class="contact-card">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-title">UBICACIÓN</div>
+          <div class="contact-text">Entrega a domicilio disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" data-page-target="home"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" data-page-target="menu"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" data-page-target="info"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" data-page-target="about"><span class="nav-icon">✦</span><span class="nav-label">Sobre</span></div>
+    <div class="nav-item active-nav"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<script src="products-data.js"></script>
+<script src="script.js"></script>
+<script src="api-connect.js"></script>
+</body>
+</html>
+
+
+

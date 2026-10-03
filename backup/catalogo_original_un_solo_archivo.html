@@ -1,0 +1,1388 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SAGRADA BABA — El ritual de lo prohibido</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #0d0020;
+    --purple-dark: #1a0040;
+    --purple-mid: #3b0090;
+    --purple-light: #7b2fff;
+    --purple-glow: #9d4dff;
+    --orange: #ff8c00;
+    --orange-light: #ffb347;
+    --gold: #ffd700;
+    --white: #ffffff;
+    --smoke: rgba(150,80,255,0.08);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--purple-deep);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    color: var(--white);
+  }
+
+  /* ====== PAGES ====== */
+  .page {
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    display:flex; flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transform: translateX(60px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    overflow: hidden;
+  }
+  .page.active {
+    opacity:1;
+    pointer-events:all;
+    transform: translateX(0);
+  }
+  .page.exit-left {
+    opacity:0;
+    transform: translateX(-60px);
+  }
+
+  /* ====== SMOKE BG ====== */
+  .smoke-bg {
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 20% 30%, rgba(90,0,180,0.5) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(60,0,140,0.4) 0%, transparent 60%),
+                linear-gradient(180deg, #0d0020 0%, #1a0040 40%, #0d0020 100%);
+    z-index:0;
+  }
+  .smoke-bg::before {
+    content:'';
+    position:absolute; inset:0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='800'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity:0.4;
+    animation: smokeMove 20s linear infinite alternate;
+  }
+  @keyframes smokeMove { from{transform:translateY(0)} to{transform:translateY(-30px)} }
+
+  /* ====== CROSS DECORATIONS ====== */
+  .crosses {
+    position:absolute; right:12px; top:50%;
+    transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px;
+    z-index:2;
+    opacity:0.5;
+  }
+  .crosses span {
+    color: var(--purple-light);
+    font-size:16px;
+    animation: crossPulse 2s ease-in-out infinite;
+  }
+  .crosses span:nth-child(2) { animation-delay:0.3s; }
+  .crosses span:nth-child(3) { animation-delay:0.6s; }
+  @keyframes crossPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  .crosses-left {
+    position:absolute; left:12px; top:50%;
+    transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px;
+    z-index:2;
+    opacity:0.5;
+  }
+  .crosses-left span {
+    color: var(--purple-light);
+    font-size:16px;
+    animation: crossPulse 2s ease-in-out infinite;
+  }
+
+  /* ====== TOP BAR ====== */
+  .top-bar {
+    position:relative; z-index:5;
+    text-align:center;
+    padding: 14px 20px 6px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(150,80,255,0.2);
+  }
+  .top-bar::before {
+    content:'';
+    position:absolute; left:0; right:0; bottom:0;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--purple-light), transparent);
+  }
+
+  /* ====== HOME PAGE ====== */
+  #home .hero {
+    position:relative; z-index:3;
+    flex:1;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:16px;
+    padding: 20px;
+  }
+
+  .catalog-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--orange-light);
+    text-shadow: 0 0 20px rgba(255,140,0,0.6), 0 0 40px rgba(255,140,0,0.3);
+    letter-spacing: 3px;
+    line-height: 1;
+    animation: titleGlow 3s ease-in-out infinite;
+  }
+  @keyframes titleGlow {
+    0%,100%{text-shadow:0 0 20px rgba(255,140,0,0.6)}
+    50%{text-shadow:0 0 40px rgba(255,140,0,1), 0 0 80px rgba(255,140,0,0.4)}
+  }
+
+  .brand-circle {
+    width: 210px; height: 210px;
+    border-radius: 50%;
+    border: 3px solid rgba(150,80,255,0.6);
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    box-shadow: 0 0 40px rgba(120,40,255,0.5), 0 0 80px rgba(255,200,0,0.2), inset 0 0 40px rgba(0,0,0,0.4);
+    animation: orbitGlow 4s ease-in-out infinite;
+    position:relative;
+    overflow:hidden;
+  }
+  @keyframes orbitGlow {
+    0%,100%{box-shadow:0 0 40px rgba(120,40,255,0.5), 0 0 60px rgba(255,200,0,0.2)}
+    50%{box-shadow:0 0 80px rgba(120,40,255,0.9), 0 0 120px rgba(255,200,0,0.4)}
+  }
+  .brand-skull { width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 25%; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  .product-showcase {
+    width:min(310px, 86vw);
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:8px;
+    padding:10px;
+    border:1px solid rgba(150,80,255,0.38);
+    border-radius:22px;
+    background: linear-gradient(145deg, rgba(59,0,144,0.5), rgba(13,0,32,0.82));
+    box-shadow: 0 0 34px rgba(120,40,255,0.35), inset 0 0 30px rgba(0,0,0,0.35);
+    animation: orbitGlow 4s ease-in-out infinite;
+  }
+  .showcase-main {
+    grid-row: span 2;
+    grid-column: span 2;
+    min-height:168px;
+  }
+  .showcase-item {
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:80px;
+    border-radius:14px;
+    background: radial-gradient(circle at 50% 35%, rgba(255,140,0,0.16), rgba(150,80,255,0.14) 45%, rgba(0,0,0,0.28));
+    overflow:hidden;
+  }
+  .showcase-item img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    padding:8px;
+    filter: drop-shadow(0 0 16px rgba(255,140,0,0.45));
+    animation: float 3s ease-in-out infinite;
+  }
+  .showcase-item:nth-child(2) img { animation-delay:0.25s; }
+  .showcase-item:nth-child(3) img { animation-delay:0.5s; }
+  .showcase-item:nth-child(4) img { animation-delay:0.75s; }
+  .showcase-item:nth-child(5) img { animation-delay:1s; }
+
+  .brand-name-home {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 22px;
+    font-weight:900;
+    color: var(--white);
+    text-shadow: 0 0 20px rgba(150,80,255,0.8);
+    letter-spacing: 2px;
+    line-height:1.1;
+    text-align:center;
+  }
+  .slogan-home {
+    font-size: 13px;
+    color: var(--orange-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .enter-btn {
+    margin-top:10px;
+    padding: 14px 50px;
+    background: linear-gradient(135deg, var(--purple-mid), var(--purple-light));
+    border: 2px solid var(--purple-glow);
+    border-radius: 40px;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    position:relative; overflow:hidden;
+    box-shadow: 0 0 20px rgba(120,40,255,0.5);
+    transition: all 0.3s;
+    animation: btnPulse 2s ease-in-out infinite;
+  }
+  @keyframes btnPulse {
+    0%,100%{box-shadow:0 0 20px rgba(120,40,255,0.5)}
+    50%{box-shadow:0 0 40px rgba(120,40,255,0.9), 0 0 60px rgba(120,40,255,0.3)}
+  }
+  .enter-btn::before {
+    content:'';
+    position:absolute; top:-50%; left:-60%;
+    width:40%; height:200%;
+    background: rgba(255,255,255,0.15);
+    transform: skewX(-20deg);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%{left:-60%} 100%{left:160%} }
+  .enter-btn:hover { transform:scale(1.05); }
+  .enter-btn:active { transform:scale(0.97); }
+
+  /* ====== MENU PAGE ====== */
+  #menu .menu-content {
+    position:relative; z-index:3;
+    flex:1;
+    display:flex; flex-direction:column;
+    padding: 10px 20px 0;
+  }
+
+  .menu-header {
+    text-align:center;
+    padding: 16px 0 10px;
+  }
+  .menu-brand {
+    font-family: 'Cinzel Decorative', serif;
+    font-size:18px; font-weight:900;
+    color:white;
+    text-shadow: 0 0 15px rgba(150,80,255,0.8);
+    letter-spacing:2px;
+  }
+  .menu-slogan {
+    font-size:10px;
+    color: var(--orange-light);
+    letter-spacing:3px;
+    text-transform:uppercase;
+  }
+
+  .divider {
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--purple-light), var(--orange), var(--purple-light), transparent);
+    margin: 8px 0;
+    animation: dividerGlow 3s ease-in-out infinite;
+  }
+  @keyframes dividerGlow {
+    0%,100%{opacity:0.6} 50%{opacity:1}
+  }
+
+  .catalog-label {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:36px;
+    color: var(--orange-light);
+    text-align:center;
+    text-shadow: 0 0 15px rgba(255,140,0,0.5);
+    letter-spacing:3px;
+  }
+
+  .categories-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    flex:1;
+  }
+
+  .cat-btn {
+    position:relative;
+    background: linear-gradient(145deg, rgba(59,0,144,0.6), rgba(26,0,64,0.8));
+    border: 1.5px solid rgba(150,80,255,0.4);
+    border-radius: 16px;
+    padding: 18px 12px;
+    cursor:pointer;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap: 10px;
+    overflow:hidden;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .cat-btn::before {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(150,80,255,0.1), transparent);
+    opacity:0;
+    transition: opacity 0.3s;
+  }
+  .cat-btn:hover::before, .cat-btn:active::before { opacity:1; }
+  .cat-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--purple-glow);
+    box-shadow: 0 8px 30px rgba(120,40,255,0.5);
+  }
+  .cat-btn:active { transform: scale(0.96); }
+
+  .cat-icon { font-size: 44px; filter: drop-shadow(0 0 8px rgba(255,140,0,0.5)); }
+  .cat-name {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:18px;
+    letter-spacing:2px;
+    color:white;
+    text-align:center;
+    line-height:1.1;
+  }
+  .cat-sub {
+    font-size:10px;
+    color: var(--orange-light);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-align:center;
+  }
+  .cat-badge {
+    position:absolute; top:8px; right:8px;
+    background: var(--orange);
+    color:white;
+    font-size:9px;
+    font-weight:700;
+    padding:2px 7px;
+    border-radius:20px;
+    letter-spacing:1px;
+  }
+
+  /* ====== BOTTOM NAV ====== */
+  .bottom-nav {
+    position:relative; z-index:5;
+    display:flex; justify-content:space-around;
+    background: rgba(13,0,32,0.95);
+    border-top: 1px solid rgba(150,80,255,0.3);
+    padding: 10px 0 14px;
+  }
+  .nav-item {
+    display:flex; flex-direction:column;
+    align-items:center; gap:4px;
+    cursor:pointer;
+    padding: 4px 10px;
+    border-radius:10px;
+    transition: all 0.2s;
+    flex:1;
+  }
+  .nav-item:hover { background: rgba(150,80,255,0.15); }
+  .nav-item.active-nav { background: rgba(150,80,255,0.2); }
+  .nav-icon { font-size:22px; }
+  .nav-label {
+    font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+    color:rgba(255,255,255,0.7);
+    font-weight:600;
+  }
+  .nav-item.active-nav .nav-label { color: var(--orange-light); }
+
+  /* ====== PRODUCT PAGE ====== */
+  .product-page-content {
+    position:relative; z-index:3;
+    flex:1; overflow-y:auto;
+    padding: 14px 16px;
+  }
+  .product-page-content::-webkit-scrollbar { width:4px; }
+  .product-page-content::-webkit-scrollbar-thumb { background: var(--purple-mid); border-radius:4px; }
+
+  .page-header {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:14px;
+  }
+  .back-btn {
+    width:36px; height:36px;
+    background: rgba(150,80,255,0.2);
+    border: 1px solid rgba(150,80,255,0.4);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:16px;
+    transition: all 0.2s;
+    flex-shrink:0;
+  }
+  .back-btn:hover { background: rgba(150,80,255,0.4); transform:scale(1.1); }
+
+  .page-title-block { flex:1; }
+  .page-title {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:28px; letter-spacing:2px;
+    color: var(--orange-light);
+    text-shadow: 0 0 15px rgba(255,140,0,0.4);
+    line-height:1;
+  }
+  .page-subtitle { font-size:11px; color:rgba(255,255,255,0.5); letter-spacing:2px; text-transform:uppercase; }
+
+  .products-list { display:flex; flex-direction:column; gap:12px; padding-bottom:80px; }
+
+  .product-card {
+    background: linear-gradient(135deg, rgba(59,0,144,0.4), rgba(26,0,64,0.7));
+    border: 1px solid rgba(150,80,255,0.25);
+    border-radius:14px;
+    padding:14px;
+    display:flex; gap:14px; align-items:center;
+    cursor:pointer;
+    transition: all 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .product-card::after {
+    content:'';
+    position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(150,80,255,0.08), transparent);
+    opacity:0; transition:opacity 0.3s;
+  }
+  .product-card:hover { border-color:var(--purple-glow); transform:translateX(4px); }
+  .product-card:hover::after { opacity:1; }
+  .product-card:active { transform:scale(0.98); }
+
+  .product-emoji {
+    font-size:40px;
+    min-width:50px; text-align:center;
+    filter: drop-shadow(0 0 6px rgba(255,140,0,0.4));
+  }
+  .product-img {
+    width: 74px;
+    height: 74px;
+    object-fit: contain;
+    border-radius: 14px;
+    filter: drop-shadow(0 0 8px rgba(255,140,0,0.45));
+    flex-shrink: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(255,140,0,0.14), rgba(150,80,255,0.12) 52%, rgba(0,0,0,0.28));
+    border:1px solid rgba(255,255,255,0.08);
+    padding:6px;
+  }
+  .detail-img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px rgba(255,140,0,0.5)) drop-shadow(0 0 40px rgba(150,80,255,0.3));
+    animation: float 3s ease-in-out infinite;
+  }
+  .product-info { flex:1; }
+  .product-name {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:20px; letter-spacing:1.5px;
+    color:white; line-height:1;
+    margin-bottom:4px;
+  }
+  .product-desc { font-size:12px; color:rgba(255,255,255,0.6); line-height:1.4; }
+  .product-price {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:20px;
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(255,215,0,0.4);
+    white-space:nowrap;
+  }
+
+  .product-tag {
+    display:inline-block;
+    background: rgba(255,140,0,0.2);
+    border: 1px solid rgba(255,140,0,0.4);
+    color: var(--orange-light);
+    font-size:9px; letter-spacing:1px; text-transform:uppercase;
+    padding:2px 8px; border-radius:20px;
+    margin-top:5px;
+  }
+
+  /* ====== DETAIL PAGE ====== */
+  .detail-hero {
+    position:relative; z-index:3;
+    padding:20px 20px 0;
+    text-align:center;
+  }
+  .detail-emoji { font-size:80px; animation: float 3s ease-in-out infinite; display:none; }
+  .detail-name {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:34px; letter-spacing:3px;
+    color:white; margin:10px 0 4px;
+    text-shadow: 0 0 15px rgba(150,80,255,0.5);
+  }
+  .detail-price {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:42px;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+  }
+  .detail-body {
+    position:relative; z-index:3;
+    padding:16px 20px;
+    overflow-y:auto;
+    flex:1;
+    padding-bottom:90px;
+  }
+  .detail-section-title {
+    font-family:'Bebas Neue', sans-serif;
+    font-size:18px; letter-spacing:2px;
+    color:var(--orange-light);
+    margin:14px 0 8px;
+    padding-bottom:4px;
+    border-bottom:1px solid rgba(255,140,0,0.2);
+  }
+  .spec-row {
+    display:flex; justify-content:space-between;
+    padding:7px 0;
+    border-bottom:1px solid rgba(150,80,255,0.1);
+    font-size:13px;
+  }
+  .spec-key { color:rgba(255,255,255,0.5); }
+  .spec-val { color:white; font-weight:600; }
+
+  .add-cart-btn {
+    width:100%; padding:16px;
+    background: linear-gradient(135deg, var(--orange), #ff5500);
+    border:none; border-radius:14px;
+    color:white;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:22px; letter-spacing:3px;
+    cursor:pointer;
+    box-shadow: 0 0 20px rgba(255,140,0,0.4);
+    transition: all 0.3s;
+    margin-top:16px;
+    position:relative; overflow:hidden;
+  }
+  .add-cart-btn:hover { transform:scale(1.02); box-shadow:0 0 40px rgba(255,140,0,0.7); }
+  .add-cart-btn:active { transform:scale(0.97); }
+  .add-cart-btn::before {
+    content:'';
+    position:absolute; top:0; left:-100%;
+    width:60%; height:100%;
+    background: rgba(255,255,255,0.2);
+    transform:skewX(-20deg);
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  /* ====== FLOATING PARTICLES ====== */
+  .particle {
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    animation: particleFloat linear infinite;
+    z-index:1;
+  }
+  @keyframes particleFloat {
+    0%{transform:translateY(100vh) scale(0); opacity:0}
+    10%{opacity:1}
+    90%{opacity:0.6}
+    100%{transform:translateY(-100px) scale(1); opacity:0}
+  }
+
+  /* ====== RIPPLE ====== */
+  .ripple-effect {
+    position:absolute;
+    border-radius:50%;
+    background: rgba(150,80,255,0.4);
+    width:10px; height:10px;
+    transform:scale(0);
+    animation: ripple 0.6s linear;
+    pointer-events:none;
+  }
+  @keyframes ripple { to{transform:scale(40); opacity:0} }
+
+  /* ====== RITUAL BLOCK (reemplaza promo) ====== */
+  .ritual-block {
+    margin: 2px 0 10px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 30px rgba(120,40,255,0.35), 0 0 60px rgba(255,140,0,0.12);
+  }
+  .ritual-block-inner {
+    background: linear-gradient(135deg, rgba(59,0,144,0.75) 0%, rgba(20,0,50,0.9) 50%, rgba(120,40,0,0.45) 100%);
+    border: 1px solid rgba(150,80,255,0.5);
+    border-radius: 16px;
+    padding: 14px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ritual-block-inner::before {
+    content:'';
+    position:absolute; top:0; left:-60%;
+    width:40%; height:100%;
+    background: rgba(255,255,255,0.06);
+    transform: skewX(-20deg);
+    animation: shimmer 4s ease-in-out infinite;
+  }
+  .ritual-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ritual-skull {
+    font-size: 32px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255,140,0,0.7));
+  }
+  .ritual-texts { flex:1; }
+  .ritual-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: white;
+    line-height: 1;
+    text-shadow: 0 0 15px rgba(150,80,255,0.8);
+  }
+  .ritual-sub {
+    font-size: 10px;
+    color: var(--orange-light);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .ritual-features {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ritual-pill {
+    background: rgba(255,140,0,0.15);
+    border: 1px solid rgba(255,140,0,0.35);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--orange-light);
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .ritual-wa-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #128C7E, #25D366);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 0 15px rgba(37,211,102,0.3);
+    transition: all 0.25s;
+    animation: waPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes waPulse {
+    0%,100%{box-shadow:0 0 15px rgba(37,211,102,0.3)}
+    50%{box-shadow:0 0 30px rgba(37,211,102,0.7)}
+  }
+  .ritual-wa-btn:hover { transform: scale(1.03); }
+  .ritual-wa-btn:active { transform: scale(0.97); }
+
+  /* ====== ENHANCED PRODUCT CARDS ====== */
+  .product-card {
+    border-left: 3px solid transparent;
+    transition: all 0.3s, border-color 0.3s;
+  }
+  .product-card:hover { border-left-color: var(--purple-glow); }
+  .card-stars { color: var(--gold); font-size: 10px; margin-top:3px; }
+  .product-card-arrow {
+    font-size: 18px;
+    color: rgba(150,80,255,0.6);
+    align-self: center;
+    transition: transform 0.2s;
+  }
+  .product-card:hover .product-card-arrow { transform: translateX(4px); color: var(--purple-glow); }
+
+  .category-preview {
+    display:flex;
+    align-items:center;
+    gap:4px;
+    min-height:44px;
+  }
+  .category-preview img {
+    width:42px;
+    height:42px;
+    object-fit:contain;
+    padding:4px;
+    border-radius:10px;
+    background:rgba(0,0,0,0.22);
+    filter:drop-shadow(0 0 8px rgba(255,140,0,0.35));
+  }
+
+  /* ====== STARS ====== */
+  .stars { color: var(--gold); font-size:13px; }
+
+  /* Glow line top */
+  .glow-line {
+    height:3px;
+    background: linear-gradient(90deg, var(--purple-mid), var(--purple-glow), var(--orange), var(--purple-glow), var(--purple-mid));
+    animation: glowLine 3s linear infinite;
+    background-size:200% 100%;
+  }
+  @keyframes glowLine { 0%{background-position:0% 0%} 100%{background-position:200% 0%} }
+
+  @media (max-width: 390px) {
+    .catalog-title { font-size:44px; }
+    .product-showcase { width:min(286px, 88vw); }
+    .showcase-main { min-height:148px; }
+    .showcase-item { min-height:72px; }
+    .product-card { gap:10px; padding:12px; }
+    .product-img { width:64px; height:64px; }
+    .product-name { font-size:18px; }
+    .product-price { font-size:18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="home">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="crosses"><span>✚</span><span>✚</span><span>✚</span><span>✚</span></div>
+  <div class="crosses-left"><span>✚</span><span>✚</span><span>✚</span></div>
+
+  <div class="top-bar">TOP QUALITY PRODUCTS — SAGRADA BABA</div>
+
+  <div class="hero">
+    <div class="catalog-title">Catálogo 2026</div>
+
+    <div class="product-showcase" aria-label="Productos destacados">
+      <div class="showcase-item showcase-main"><img src="sluggers.png" alt="Sluggers desechable 2ml"></div>
+      <div class="showcase-item"><img src="whole_melt.png" alt="Whole Melt desechable 2ml"></div>
+      <div class="showcase-item"><img src="donuts.png" alt="Donuts desechable 2ml"></div>
+      <div class="showcase-item"><img src="space_club.png" alt="Space Club desechable 2ml"></div>
+      <div class="showcase-item"><img src="switch.png" alt="Switch 2 gramos"></div>
+    </div>
+
+    <div class="brand-name-home">SAGRADA<br>BABA</div>
+    <div class="slogan-home">El ritual de lo prohibido</div>
+
+    <button class="enter-btn" onclick="goTo('menu')">ENTRAR AL CATÁLOGO ›</button>
+
+    <div style="font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:2px; margin-top:8px;">ACTUALIZACIÓN 2026</div>
+  </div>
+
+  <!-- particles -->
+  <div id="homeParticles"></div>
+</div>
+
+<!-- ============ MENU PAGE ============ -->
+<div class="page" id="menu">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="crosses"><span>✚</span><span>✚</span><span>✚</span></div>
+
+  <div class="top-bar">SAGRADA BABA — EL RITUAL DE LO PROHIBIDO</div>
+
+  <div class="menu-content">
+    <div class="menu-header">
+      <div class="menu-brand">SAGRADA BABA</div>
+      <div class="menu-slogan">El ritual de lo prohibido</div>
+    </div>
+    <div class="divider"></div>
+    <div class="catalog-label">Catálogo 2026</div>
+    <div class="divider"></div>
+
+    <div class="categories-grid">
+      <div class="cat-btn" onclick="goTo('dest-thc')">
+        <div class="cat-badge" style="background:#6a0dad;">THC</div>
+        <div class="category-preview">
+          <img src="capsula_nacional.png" alt="">
+          <img src="sluggers.png" alt="">
+          <img src="whole_melt.png" alt="">
+        </div>
+        <div class="cat-name">DESTILADOS<br>THC</div>
+        <div class="cat-sub">Distillate & Live</div>
+      </div>
+
+      <div class="cat-btn" onclick="goTo('vape-nic')">
+        <div class="cat-badge">NEW</div>
+        <div class="cat-icon">💨</div>
+        <div class="cat-name">VAPORI-<br>ZADORES</div>
+        <div class="cat-sub">Disposable & Pod</div>
+      </div>
+
+      <div class="cat-btn" onclick="goTo('vape-thc')">
+        <div class="cat-badge" style="background:#6a0dad;">TOP</div>
+        <div class="cat-icon">🔋</div>
+        <div class="cat-name">BATE-<br>RIAS</div>
+        <div class="cat-sub">Mods & Pod Systems</div>
+      </div>
+
+      <div class="cat-btn" onclick="goTo('dest-nic')">
+        <div class="cat-badge" style="background:#333;">+</div>
+        <div class="cat-icon">🛒</div>
+        <div class="cat-name">OTROS</div>
+        <div class="cat-sub">Accesorios & Más</div>
+      </div>
+    </div>
+
+    <!-- RITUAL BLOCK —— reemplaza promo banner -->
+    <div class="ritual-block">
+      <div class="ritual-block-inner">
+        <div class="ritual-top">
+          <div class="ritual-skull">💀</div>
+          <div class="ritual-texts">
+            <div class="ritual-headline">PIDE TU RITUAL HOY</div>
+            <div class="ritual-sub">Entrega discreta · Calidad suprema</div>
+          </div>
+        </div>
+        <div class="ritual-features">
+          <div class="ritual-pill">🔥 Top calidad</div>
+          <div class="ritual-pill">⚡ Entrega rápida</div>
+          <div class="ritual-pill">🔒 Discreción total</div>
+        </div>
+        <button class="ritual-wa-btn" onclick="openWhatsApp('Hola! Quiero ver el catálogo de Sagrada Baba 🔥')">📲 ESCRÍBENOS AL WHATSAPP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item active-nav"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ VAPES NICOTINA ============ -->
+<div class="page" id="vape-nic">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — VAPORIZADORES</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" onclick="goTo('menu')">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">💨 Vaporizadores</div>
+        <div class="page-subtitle">DISPOSABLE & POD SYSTEMS</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="vape-nic">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ VAPES THC ============ -->
+<div class="page" id="vape-thc">
+  <div class="glow-line"></div>
+  <div class="smoke-bg" style="background:radial-gradient(ellipse at 20% 30%, rgba(40,0,140,0.6) 0%, transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(100,0,100,0.4) 0%, transparent 60%), linear-gradient(180deg, #0d0020 0%, #1a0040 40%, #0d0020 100%);"></div>
+
+  <div class="top-bar">SAGRADA BABA — THC VAPES</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" onclick="goTo('menu')">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">🔋 Baterias</div>
+        <div class="page-subtitle">MODS · POD SYSTEMS · ACCESORIOS</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="vape-thc">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DESTILADOS NICOTINA ============ -->
+<div class="page" id="dest-nic">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — DESTILADOS</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" onclick="goTo('menu')">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">🛒 Otros</div>
+        <div class="page-subtitle">ACCESORIOS & MÁS PRODUCTOS</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="dest-nic">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DESTILADOS THC ============ -->
+<div class="page" id="dest-thc">
+  <div class="glow-line"></div>
+  <div class="smoke-bg" style="background:radial-gradient(ellipse at 20% 30%, rgba(40,0,140,0.6) 0%, transparent 60%), radial-gradient(ellipse at 80% 70%, rgba(100,0,100,0.4) 0%, transparent 60%), linear-gradient(180deg, #0d0020 0%, #1a0040 40%, #0d0020 100%);"></div>
+
+  <div class="top-bar">SAGRADA BABA — DESTILADOS THC</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" onclick="goTo('menu')">‹</div>
+      <div class="page-title-block">
+        <div class="page-title">⚗️ Destilados THC</div>
+        <div class="page-subtitle">DISTILLATE · LIVE RESIN · ROSIN</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="products-list" data-product-group="dest-thc">
+      <div class="product-card product-card-loading">
+        <div class="product-info"><div class="product-desc">Cargando productos...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DETAIL PAGE ============ -->
+<!-- ============ INFO / TEN EN CUENTA ============ -->
+<div class="page" id="info">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="top-bar">SAGRADA BABA — INFORMACIÓN IMPORTANTE</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" onclick="goTo('menu')">&#8249;</div>
+      <div class="page-title-block">
+        <div class="page-title">⚠️ Ten en cuenta</div>
+        <div class="page-subtitle">POLÍTICAS DEL NEGOCIO</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="products-list" style="gap:12px; padding-bottom:90px;">
+
+      <!-- FORMAS DE PAGO -->
+      <div style="background:rgba(59,0,144,0.35);border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:32px;min-width:40px;text-align:center;">&#128176;</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange-light);margin-bottom:6px;">FORMAS DE PAGO</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;">Aceptamos <strong style="color:white;">efectivo contra entrega</strong> y transferencia bancaria. Consulta los datos al momento de tu pedido.</div>
+        </div>
+      </div>
+
+      <!-- HORARIOS -->
+      <div style="background:rgba(59,0,144,0.35);border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:32px;min-width:40px;text-align:center;">&#128336;</span>
+        <div style="width:100%;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange-light);margin-bottom:8px;">HORARIOS DE ATENCIÓN</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;">
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(150,80,255,0.15);"><span>Lunes — Viernes</span><span style="color:var(--gold);font-weight:700;">10:00 AM — 10:00 PM</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(150,80,255,0.15);"><span>Sábados</span><span style="color:var(--gold);font-weight:700;">11:00 AM — 11:00 PM</span></div>
+            <div style="display:flex;justify-content:space-between;padding:5px 0;"><span>Domingos</span><span style="color:var(--gold);font-weight:700;">12:00 PM — 9:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIEMPO DE ENTREGA -->
+      <div style="background:rgba(59,0,144,0.35);border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:32px;min-width:40px;text-align:center;">&#128666;</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange-light);margin-bottom:6px;">TIEMPO DE ENTREGA</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;">El tiempo de entrega puede <strong style="color:white;">variar según la zona, horario y condiciones del momento</strong>. Te recomendamos hacer tu pedido con anticipación.</div>
+        </div>
+      </div>
+
+      <!-- CALIDAD -->
+      <div style="background:rgba(59,0,144,0.35);border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:32px;min-width:40px;text-align:center;">&#128300;</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange-light);margin-bottom:6px;">CALIDAD GARANTIZADA</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;">Todos nuestros productos son <strong style="color:white;">verificados y de la mejor calidad</strong> del mercado. Trabajamos únicamente con proveedores confiables.</div>
+        </div>
+      </div>
+
+      <!-- DISCRECION -->
+      <div style="background:rgba(59,0,144,0.35);border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+        <span style="font-size:32px;min-width:40px;text-align:center;">&#128276;</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--orange-light);margin-bottom:6px;">DISCRECIÓN TOTAL</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;">Todas las entregas se realizan con total <strong style="color:white;">discrección y confidencialidad</strong>. Tu privacidad es nuestra prioridad absoluta.</div>
+        </div>
+      </div>
+
+      <!-- BANNER FINAL -->
+      <div style="background:linear-gradient(135deg,rgba(255,140,0,0.15),rgba(150,80,255,0.15));border:1px solid rgba(255,140,0,0.4);border-radius:14px;padding:14px 16px;text-align:center;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--orange-light);">EL RITUAL DE LO PROHIBIDO</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:1px;">SAGRADA BABA — SIEMPRE A TU SERVICIO 💀</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item active-nav"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<!-- ============ DOMICILIOS ============ -->
+<div class="page" id="delivery">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+  <div class="top-bar">SAGRADA BABA — DOMICILIOS & DELIVERY</div>
+
+  <div class="product-page-content">
+    <div class="page-header">
+      <div class="back-btn" onclick="goTo('menu')">&#8249;</div>
+      <div class="page-title-block">
+        <div class="page-title">🚴 Domicilios</div>
+        <div class="page-subtitle">TARIFAS DE ENVÍO</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:90px;margin-top:8px;">
+
+      <div style="background:linear-gradient(135deg,rgba(59,0,144,0.5),rgba(26,0,64,0.7));border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:white;">DOMICILIO NORMAL</div><div style="font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1px;margin-top:2px;">1 A 2 HORAS</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,0.4);">$XX</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(59,0,144,0.5),rgba(26,0,64,0.7));border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:white;">DOMICILIO NOCTURNO</div><div style="font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1px;margin-top:2px;">10 PM — 2 AM</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,0.4);">$XX</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(59,0,144,0.5),rgba(26,0,64,0.7));border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:white;">DOMICILIO MADRUGADA</div><div style="font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1px;margin-top:2px;">2 AM — 8 AM</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,0.4);">$XX</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(59,0,144,0.5),rgba(26,0,64,0.7));border:1px solid rgba(150,80,255,0.3);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:white;">ZONA FORÁNEA</div><div style="font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1px;margin-top:2px;">FUERA DE LA CIUDAD</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);text-shadow:0 0 10px rgba(255,215,0,0.4);">$XX/KM</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(180,80,0,0.3),rgba(100,0,0,0.4));border:1px solid rgba(255,140,0,0.5);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--orange-light);">DOMICILIO EXPRESS</div><div style="font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1px;margin-top:2px;">30 — 45 MINUTOS</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--orange-light);text-shadow:0 0 10px rgba(255,140,0,0.6);">$XX</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,rgba(255,140,0,0.1),rgba(150,80,255,0.1));border:1px solid rgba(255,140,0,0.3);border-radius:14px;padding:14px 16px;text-align:center;">
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;">Recuerda que <strong style="color:var(--orange-light);">no tienes que desplazarte</strong><br>nosotros llegamos hasta ti 💀</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item" onclick="goTo('contacto')"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<div class="page" id="detail">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — DETALLE DE PRODUCTO</div>
+
+  <div class="detail-hero">
+    <div class="back-btn" onclick="goBack()" style="display:inline-flex; margin-bottom:10px;">‹ Volver</div>
+    <div class="detail-emoji" id="d-emoji">💨</div>
+    <img class="detail-img" id="d-img" src="" alt="" style="display:none;">
+    <div class="detail-name" id="d-name">PRODUCTO</div>
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <div class="detail-price" id="d-price">$000</div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-section-title">DESCRIPCIÓN</div>
+    <div id="d-desc" style="font-size:14px; color:rgba(255,255,255,0.7); line-height:1.6;"></div>
+
+    <div class="detail-section-title">ESPECIFICACIONES</div>
+    <div id="d-specs"></div>
+
+    <button class="add-cart-btn" onclick="consultarDisponibilidad()">💬 CONSULTAR DISPONIBILIDAD</button>
+    <button class="add-cart-btn" style="margin-top:10px;background:linear-gradient(135deg,#128C7E,#25D366);box-shadow:0 0 20px rgba(37,211,102,0.4);" onclick="comprarAhora()">📲 COMPRAR AHORA — WHATSAPP</button>
+  </div>
+</div>
+
+<!-- ============ CONTACTO ============ -->
+<div class="page" id="contacto">
+  <div class="glow-line"></div>
+  <div class="smoke-bg"></div>
+
+  <div class="top-bar">SAGRADA BABA — CONTACTO</div>
+
+  <div style="position:relative;z-index:3; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:30px; gap:16px;">
+    <img src="space_club.png" alt="Producto destacado Sagrada Baba" style="width:92px;height:92px;border-radius:18px;object-fit:contain;padding:8px;background:rgba(0,0,0,0.25);animation:float 3s ease-in-out infinite;border:2px solid rgba(150,80,255,0.5);filter:drop-shadow(0 0 16px rgba(255,140,0,0.45));">
+    <div style="font-family:'Cinzel Decorative',serif; font-size:22px; color:white; text-align:center;">SAGRADA BABA</div>
+    <div style="font-size:12px; color:var(--orange-light); letter-spacing:3px; text-align:center;">EL RITUAL DE LO PROHIBIDO</div>
+    <div class="divider" style="width:100%;"></div>
+
+    <div style="width:100%; display:flex; flex-direction:column; gap:10px;">
+      <div style="background:linear-gradient(135deg,rgba(18,140,126,0.3),rgba(37,211,102,0.15)); border:1px solid rgba(37,211,102,0.45); border-radius:12px; padding:16px; display:flex; gap:14px; align-items:center; cursor:pointer;" onclick="openWhatsApp('Hola! Quiero hacer un pedido en Sagrada Baba 🔥')">
+        <span style="font-size:28px;">📲</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:2px;">WHATSAPP</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5);">Escríbenos para hacer tu pedido</div>
+        </div>
+        <span style="margin-left:auto;font-size:18px;color:rgba(37,211,102,0.8);">›</span>
+      </div>
+
+      <div style="background:rgba(150,80,255,0.15); border:1px solid rgba(150,80,255,0.3); border-radius:12px; padding:16px; display:flex; gap:14px; align-items:center; cursor:pointer;">
+        <span style="font-size:28px;">📸</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:2px;">INSTAGRAM</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5);">@sagradababa</div>
+        </div>
+      </div>
+
+      <div style="background:rgba(150,80,255,0.15); border:1px solid rgba(150,80,255,0.3); border-radius:12px; padding:16px; display:flex; gap:14px; align-items:center; cursor:pointer;">
+        <span style="font-size:28px;">📍</span>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:2px;">UBICACIÓN</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.5);">Entrega a domicilio disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item" onclick="goTo('menu')"><span class="nav-icon">📋</span><span class="nav-label">Menú</span></div>
+    <div class="nav-item" onclick="goTo('info')"><span class="nav-icon">⚠️</span><span class="nav-label">Info</span></div>
+    <div class="nav-item active-nav"><span class="nav-icon">💬</span><span class="nav-label">Contacto</span></div>
+  </div>
+</div>
+
+<script>
+// ====== PRODUCTS DATA ======
+const products = {
+  // VAPORIZADORES
+  vn1: { emoji:'💨', name:'LOST MARY 5K PUFF', price:'$12.000', desc:'Vaporizador desechable con 5,000 puffs de sabor consistente. Diseño compacto y ergonómico con sabores frescos y tropicales. Batería recargable para máxima duración.', specs:[['Puffs','5,000'],['Tipo','Desechable recargable'],['Sabores','Múltiples'],['Batería','Recargable'],['Marca','Lost Mary']], back:'vape-nic' },
+  vn2: { emoji:'🌊', name:'MTRX 25K PUFF', price:'$27.000', desc:'Desechable de alta duración con 25,000 puffs garantizados. Pantalla indicadora de batería y líquido. Flujo de aire ajustable y sabor constante de inicio a fin.', specs:[['Puffs','25,000'],['Tipo','Premium desechable'],['Pantalla','Indicador LED'],['Flujo','Ajustable'],['Marca','MTRX']], back:'vape-nic' },
+  vn3: { emoji:'💫', name:'VERA 22K PUFF', price:'$22.000', desc:'Vaporizador con 22,000 puffs y pantalla LED digital. Carga USB-C, sabores intensos y un diseño premium que lo hace destacar. Para los que exigen lo mejor.', specs:[['Puffs','22,000'],['Pantalla','LED digital'],['Carga','USB-C'],['Tipo','Premium'],['Marca','Vera']], back:'vape-nic' },
+  vn4: { emoji:'⚡', name:'CZAR 9K PUFF', price:'$15.000', desc:'Desechable compacto con 9,000 puffs de sabor intenso. Ideal para llevar a cualquier parte. Gran relación calidad-precio con batería de larga duración.', specs:[['Puffs','9,000'],['Tipo','Compacto'],['Batería','Alta duración'],['Sabores','Intensos'],['Marca','Czar']], back:'vape-nic' },
+  vn5: { emoji:'🔋', name:'VINT 50K PUFF', price:'$37.000', desc:'El rey de los desechables. 50,000 puffs de pura potencia y sabor. Pantalla digital, carga rápida y construcción robusta. Para quienes no quieren parar.', specs:[['Puffs','50,000'],['Tipo','Élite desechable'],['Pantalla','Digital'],['Carga','Rápida'],['Marca','Vint']], back:'vape-nic' },
+  // BATERIAS
+  vt1: { emoji:'🔌', name:'BATERÍA BRASS USB', price:'$20.000', desc:'Batería tipo Brass con entrada USB clásica. Compatible con todos los cartuchos 510. Voltaje ajustable para personalizar la intensidad de cada jalada. Diseño compacto y resistente.', specs:[['Conexión','USB clásico'],['Compatible','510 universal'],['Voltaje','Ajustable'],['Diseño','Compacto'],['Tipo','Brass']], back:'vape-thc' },
+  vt2: { emoji:'⚡', name:'BATERÍA BRASS C', price:'$25.000', desc:'Versión mejorada de la Brass con carga USB-C ultrarrápida. Misma compatibilidad 510 universal con voltaje ajustable. Carga más rápida y mayor vida útil de la batería.', specs:[['Conexión','USB-C'],['Compatible','510 universal'],['Voltaje','Ajustable'],['Carga','Rápida'],['Tipo','Brass Premium']], back:'vape-thc' },
+  // OTROS
+  dn1: { emoji:'📄', name:'PAPEL OCB', price:'$5.000', desc:'Papel de liar OCB, el clásico de toda la vida. Ultra fino, combustión uniforme y sabor neutro para no alterar el producto. El favorito de los entendidos.', specs:[['Tipo','Papel de liar'],['Grosor','Ultra fino'],['Sabor','Neutro'],['Combustión','Uniforme'],['Marca','OCB']], back:'dest-nic' },
+  dn2: { emoji:'🌿', name:'PAPEL HIGH HEMP', price:'$5.000', desc:'Papel 100% cáñamo orgánico. Sin blanqueadores, sin químicos. Combustión más limpia y lenta para disfrutar al máximo. La opción natural y consciente.', specs:[['Material','Cáñamo orgánico'],['Químicos','Sin aditivos'],['Combustión','Lenta y limpia'],['Tipo','Orgánico'],['Marca','High Hemp']], back:'dest-nic' },
+  dn3: { emoji:'🚬', name:'BLUNTS WRAP X2', price:'$3.000', desc:'Pack de 2 hojas de tabaco para blunt. Sabores disponibles para una experiencia única. Papel resistente y fácil de liar. El clásico de las reuniones.', specs:[['Cantidad','2 unidades'],['Material','Hoja de tabaco'],['Sabores','Disponibles'],['Tipo','Blunt wrap'],['Uso','Liar blunts']], back:'dest-nic' },
+  dn4: { emoji:'🚬', name:'BLUNTS WRAP X3', price:'$4.000', desc:'Pack de 3 hojas de tabaco para blunt. Mayor cantidad al mejor precio. Ideal para sesiones largas o grupos. Mismo sabor y calidad del wrap x2 pero con más unidades.', specs:[['Cantidad','3 unidades'],['Material','Hoja de tabaco'],['Sabores','Disponibles'],['Tipo','Blunt wrap'],['Ahorro','Mejor precio/ud']], back:'dest-nic' },
+  dn5: { emoji:'⭕', name:'FILTROS', price:'$2.000', desc:'Pack de filtros de cartón para armar. Flujo perfecto, temperatura ideal y una fumada más limpia. Compatibles con todos los papeles. El accesorio que no puede faltar.', specs:[['Material','Cartón'],['Tipo','Filtros para armar'],['Flujo','Óptimo'],['Temperatura','Regulada'],['Uso','Universal']], back:'dest-nic' },
+  // DESTILADOS THC
+  dt1: { emoji:'💊', img:'capsula_nacional.png', name:'CÁPSULA NACIONAL', price:'$30.000', desc:'Cápsula de THC de producción nacional. Efecto potente y consistente. Ideal para quienes buscan una experiencia controlada y discreta sin necesidad de vaporizador.', specs:[['Tipo','Cápsula THC'],['Origen','Nacional'],['Efecto','Potente'],['Uso','Oral'],['Discreción','Total']], back:'dest-thc' },
+  dt2: { emoji:'💎', img:'capsula_importada.png', name:'CÁPSULA IMPORTADA', price:'$45.000', desc:'Cápsula de THC importada con fórmula de mayor concentración. Calidad premium garantizada. Efecto más intenso y de mayor duración. Para los que exigen lo mejor del mercado.', specs:[['Tipo','Cápsula THC'],['Origen','Importada'],['Concentración','Alta'],['Efecto','Intenso y duradero'],['Calidad','Premium']], back:'dest-thc' },
+  dt3: { emoji:'🔥', img:'sluggers.png', name:'SLUGGERS DESECHABLE 2ML', price:'$160.000', desc:'El desechable THC más potente del mercado. 2ml de aceite de la marca Sluggers, reconocida por su altísima potencia y calidad superior. Para los más experimentados.', specs:[['Volumen','2ml'],['Tipo','Desechable THC'],['Potencia','Máxima'],['Marca','Sluggers'],['Nivel','Experto']], back:'dest-thc' },
+  dt4: { emoji:'🍯', img:'whole_melt.png', name:'WHOLE MELT DESECHABLE 2ML', price:'$80.000', desc:'Desechable de 2ml con extracto Whole Melt. Terpenos completamente preservados para el sabor más auténtico y natural. Una experiencia de espectro completo en formato desechable.', specs:[['Volumen','2ml'],['Tipo','Whole melt extract'],['Terpenos','Preservados'],['Espectro','Completo'],['Formato','Desechable']], back:'dest-thc' },
+  dt5: { emoji:'🍩', img:'donuts.png', name:'DONUTS DESECHABLE 2ML', price:'$80.000', desc:'Desechable THC Donuts de 2ml. Una de las marcas más populares por su sabor característico y efecto balanceado. Alto THC con un perfil de terpenos inconfundible.', specs:[['Volumen','2ml'],['Tipo','Desechable THC'],['Marca','Donuts'],['Sabor','Característico'],['Efecto','Balanceado']], back:'dest-thc' },
+  dt6: { emoji:'🚀', img:'space_club.png', name:'SPACE CLUB DESECHABLE 2ML', price:'$80.000', desc:'Space Club te lleva a otro nivel. Desechable de 2ml con alta potencia de THC para una experiencia que te despega del suelo. Sabores únicos y calidad garantizada.', specs:[['Volumen','2ml'],['Tipo','Desechable THC'],['Marca','Space Club'],['Potencia','Alta'],['Experiencia','Intensa']], back:'dest-thc' },
+  dt7: { emoji:'⚡', img:'switch.png', name:'SWITCH 2 GRAMOS', price:'$150.000', desc:'El Switch de 2 gramos es el concentrado definitivo. Doble carga de THC puro para los que necesitan potencia sin límites. Compatible con baterías 510. El más solicitado por expertos.', specs:[['Volumen','2g'],['Tipo','Concentrado THC'],['Conexión','510 universal'],['Potencia','Extrema'],['Nivel','Experto']], back:'dest-thc' },
+};
+
+const catalogGroups = {
+  'vape-nic': ['vn1', 'vn2', 'vn3', 'vn4', 'vn5'],
+  'vape-thc': ['vt1', 'vt2'],
+  'dest-nic': ['dn1', 'dn2', 'dn3', 'dn4', 'dn5'],
+  'dest-thc': ['dt1', 'dt2', 'dt3', 'dt4', 'dt5', 'dt6', 'dt7'],
+};
+
+const productTags = {
+  vn1:'BESTSELLER', vn2:'TOP VENTAS', vn3:'PREMIUM', vn4:'POPULAR', vn5:'EDICIÓN ÉLITE',
+  vt1:'ESENCIAL', vt2:'PREMIUM',
+  dn1:'CLÁSICO', dn2:'ORGÁNICO', dn3:'PACK X2', dn4:'PACK X3', dn5:'ACCESORIO',
+  dt1:'NACIONAL', dt2:'IMPORTADA', dt3:'TOP TIER', dt4:'PREMIUM', dt5:'POPULAR', dt6:'ESPACIAL', dt7:'2 GRAMOS',
+};
+
+function shortDescription(text) {
+  return text.length > 76 ? text.slice(0, 73).trim() + '...' : text;
+}
+
+function renderProductCard(id) {
+  const p = products[id];
+  const visual = p.img
+    ? `<img class="product-img" src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'product-emoji',textContent:'${p.emoji}'}))">`
+    : `<div class="product-emoji">${p.emoji}</div>`;
+
+  return `
+    <div class="product-card" onclick="openDetail('${id}')">
+      ${visual}
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${shortDescription(p.desc)}</div>
+        <div class="card-stars">★★★★★</div>
+        <div class="product-tag">${productTags[id] || 'DISPONIBLE'}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <div class="product-price">${p.price}</div>
+        <div class="product-card-arrow">›</div>
+      </div>
+    </div>`;
+}
+
+function renderProductLists() {
+  document.querySelectorAll('[data-product-group]').forEach((list) => {
+    const ids = catalogGroups[list.dataset.productGroup] || [];
+    list.innerHTML = ids.map(renderProductCard).join('');
+  });
+}
+
+// ====== WHATSAPP ======
+const WA_NUMBER = '573147704404'; // ← CAMBIA ESTE NÚMERO POR TU WHATSAPP (ej: 5213001234567)
+
+function openWhatsApp(msg) {
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+function consultarDisponibilidad() {
+  const name = document.getElementById('d-name').textContent;
+  const price = document.getElementById('d-price').textContent;
+  const msg = `Hola! 👋 Quiero consultar disponibilidad de:\n\n💀 *${name}*\n💰 Precio: ${price}\n\n¿Está disponible? 🔥`;
+  openWhatsApp(msg);
+}
+
+function comprarAhora() {
+  const name = document.getElementById('d-name').textContent;
+  const price = document.getElementById('d-price').textContent;
+  const msg = `Hola! Quiero comprar:\n\n💀 *${name}*\n💰 Precio: ${price}\n\nMe interesa hacer el pedido 🛒`;
+  openWhatsApp(msg);
+}
+
+// ====== NAV ======
+let currentPage = 'home';
+let prevPage = 'home';
+
+function goTo(id) {
+  const current = document.getElementById(currentPage);
+  const next = document.getElementById(id);
+  if (!next || id === currentPage) return;
+
+  current.classList.add('exit-left');
+  setTimeout(() => {
+    current.classList.remove('active','exit-left');
+    next.classList.add('active');
+  }, 300);
+
+  prevPage = currentPage;
+  currentPage = id;
+}
+
+function goBack() {
+  const product = document.getElementById('detail');
+  const backId = product.dataset.back || 'menu';
+  goTo(backId);
+}
+
+function openDetail(id) {
+  const p = products[id];
+  if (!p) return;
+  document.getElementById('d-emoji').textContent = p.emoji;
+  const dImg = document.getElementById('d-img');
+  if (p.img) {
+    dImg.src = p.img;
+    dImg.alt = p.name;
+    dImg.style.display = 'block';
+    document.getElementById('d-emoji').style.display = 'none';
+  } else {
+    dImg.style.display = 'none';
+    document.getElementById('d-emoji').style.display = 'block';
+    document.getElementById('d-emoji').style.fontSize = '80px';
+  }
+  document.getElementById('d-name').textContent = p.name;
+  document.getElementById('d-price').textContent = p.price;
+  document.getElementById('d-desc').textContent = p.desc;
+
+  let specsHtml = '';
+  p.specs.forEach(([k,v]) => {
+    specsHtml += `<div class="spec-row"><span class="spec-key">${k}</span><span class="spec-val">${v}</span></div>`;
+  });
+  document.getElementById('d-specs').innerHTML = specsHtml;
+  document.getElementById('detail').dataset.back = p.back;
+
+  goTo('detail');
+}
+
+// ====== RIPPLE ======
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('.cat-btn, .product-card, .enter-btn');
+  if (!btn) return;
+  const r = document.createElement('span');
+  r.className = 'ripple-effect';
+  const rect = btn.getBoundingClientRect();
+  r.style.left = (e.clientX - rect.left - 5) + 'px';
+  r.style.top = (e.clientY - rect.top - 5) + 'px';
+  btn.appendChild(r);
+  setTimeout(() => r.remove(), 700);
+});
+
+// ====== PARTICLES ======
+function createParticles(container) {
+  const colors = ['rgba(150,80,255,0.5)','rgba(255,140,0,0.4)','rgba(200,100,255,0.3)'];
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*4+2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*10+8}s;
+      animation-delay:${Math.random()*5}s;
+    `;
+    container.appendChild(p);
+  }
+}
+renderProductLists();
+createParticles(document.getElementById('homeParticles'));
+</script>
+</body>
+</html>

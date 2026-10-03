@@ -1,14 +1,16 @@
 import { useLocation } from 'react-router-dom'
 import { whatsappUrl } from '../../lib/config'
+import { useSettings } from '../../features/store/store.store'
 
 // Botón flotante de contacto. No se muestra en el panel admin.
 export default function WhatsAppButton() {
   const { pathname } = useLocation()
+  const { whatsappNumber } = useSettings()
   if (pathname.startsWith('/admin')) return null
 
   return (
     <a
-      href={whatsappUrl('Hola! Tengo una pregunta sobre el catálogo.')}
+      href={whatsappUrl(whatsappNumber, 'Hola! Tengo una pregunta sobre el catálogo.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"

@@ -1,6 +1,7 @@
 # Sagrada Baba
 
-Tienda web: catálogo, carrito, pedidos (con cierre por WhatsApp) y panel de administración.
+Tienda web: catálogo, carrito, pedidos (con cierre por WhatsApp) y panel de administración
+para productos, categorías, banners, pedidos y ajustes. Plan y estructura: [`docs/PLAN-REDISENO.md`](docs/PLAN-REDISENO.md).
 
 | Carpeta     | Qué es                                                        |
 |-------------|---------------------------------------------------------------|
@@ -48,11 +49,20 @@ npm run dev                 # http://localhost:5173
 | Método | Ruta                          | Acceso   | Descripción                                    |
 |--------|-------------------------------|----------|------------------------------------------------|
 | GET    | `/api/health`                 | público  | Estado del servicio                            |
-| GET    | `/api/products`               | público  | Lista activos (`?category=`; admin: `?includeInactive=true`) |
+| GET    | `/api/products`               | público  | Lista activos (`?category=&brand=&featured=&sort=`; admin: `?includeInactive=true`) |
 | GET    | `/api/products/:slug`         | público  | Un producto                                    |
 | POST   | `/api/products`               | admin    | Crear                                          |
-| PUT    | `/api/products/:slug`         | admin    | Editar (campos parciales, incluye `stock` y `active`) |
+| PUT    | `/api/products/:slug`         | admin    | Editar (parcial: `stock`, `active`, `featured`, `brand`, `compareAtPrice`, `images[]`) |
 | DELETE | `/api/products/:slug`         | admin    | Eliminar (409 si tiene pedidos: desactivarlo)  |
+| GET    | `/api/categories`             | público  | Categorías activas (admin: `?includeInactive=true`) |
+| POST/PUT/DELETE | `/api/categories[/:slug]` | admin | Gestionar categorías (no se borra si tiene productos) |
+| GET    | `/api/banners`                | público  | Carrusel del inicio                            |
+| POST/PUT/DELETE | `/api/banners[/:id]` | admin    | Gestionar banners                              |
+| GET    | `/api/settings`               | público  | Anuncio, WhatsApp, redes, domicilio            |
+| PUT    | `/api/settings`               | admin    | Editar ajustes (parcial)                       |
+| POST   | `/api/subscribers`            | público  | Suscribirse al newsletter                      |
+| GET    | `/api/subscribers`            | admin    | Lista de suscriptores                          |
+| POST   | `/api/uploads`                | admin    | Subir imagen (`multipart`, campo `file`) → `{ url }` WebP |
 | POST   | `/api/orders`                 | público  | Crear pedido (con sesión queda ligado al usuario) |
 | GET    | `/api/orders/track/:number`   | público  | Seguimiento, requiere `?phone=`                |
 | GET    | `/api/orders/mine`            | usuario  | Pedidos del usuario                            |

@@ -13,23 +13,27 @@ npm run lint
 
 ```
 src/
-├── App.jsx                 rutas (páginas secundarias con React.lazy)
-├── main.jsx                arranque + fuentes
-├── lib/                    api (axios), formato, useAsync
+├── App.jsx                 rutas (todas las páginas secundarias con React.lazy)
+├── lib/                    api (axios), formato, config WhatsApp, useAsync
 ├── components/
-│   ├── layout/             Navbar
-│   └── ui/                 Button, TextField, StatusMessage, LazyMount
+│   ├── layout/             Header (anuncio + menú de categorías), Footer, PageLayout, AgeGate, WhatsAppButton
+│   └── ui/                 Button, TextField, Modal, StatusMessage
 └── features/
-    ├── home/               Hero + escena 3D (three.js, carga diferida)
-    ├── catalog/            catálogo, tarjeta, detalle, API de productos
-    ├── auth/               login, registro, store (zustand), RequireAdmin
-    └── admin/              panel de productos (crear/editar/eliminar)
+    ├── store/              ajustes + categorías globales (zustand) y API de tienda/uploads
+    ├── home/               HeroCarousel, Benefits, CategoryShowcase, Newsletter
+    ├── catalog/            catálogo, CategoryPage, ficha con galería, tarjetas, precios/ofertas
+    ├── cart/               carrito persistente y drawer
+    ├── orders/             checkout, confirmación, seguimiento, mis pedidos
+    ├── info/               pagos, horarios y entregas
+    ├── auth/               login, registro, sesión, RequireAuth
+    └── admin/              resumen, pedidos, productos, categorías, banners, ajustes, ImageUploader
 ```
 
-Cada feature agrupa sus páginas, componentes y llamadas al API. Para agregar
-algo nuevo (ej. carrito) crea `features/cart/` con la misma forma.
+Cada feature agrupa sus páginas, componentes y llamadas al API. Para agregar algo
+nuevo (ej. cupones) crea `features/coupons/` con la misma forma.
 
 ## Variables
 
 Ver `.env.example`. En producción define `VITE_API_URL`.
-Imágenes de productos: `public/images/` (el campo `image` del producto es el nombre del archivo).
+Imágenes: se suben desde el admin (el API las guarda en `backend/uploads/` o en el bucket S3).
+Las fotos originales del catálogo siguen en `public/images/`.

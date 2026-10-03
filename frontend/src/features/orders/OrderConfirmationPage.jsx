@@ -1,11 +1,13 @@
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { whatsappUrl } from '../../lib/config'
+import { useSettings } from '../store/store.store'
 import PageLayout from '../../components/layout/PageLayout'
 import OrderDetails from './OrderDetails'
 import { orderWhatsappMessage } from './whatsapp-message'
 
 export default function OrderConfirmationPage() {
   const order = useLocation().state?.order
+  const { whatsappNumber } = useSettings()
   // Sin estado (ej. recargó la página): el pedido se consulta en seguimiento.
   if (!order) return <Navigate to="/seguimiento" replace />
 
@@ -17,7 +19,7 @@ export default function OrderConfirmationPage() {
         </p>
 
         <a
-          href={whatsappUrl(orderWhatsappMessage(order))}
+          href={whatsappUrl(whatsappNumber, orderWhatsappMessage(order))}
           target="_blank"
           rel="noopener noreferrer"
           className="font-impact tracking-widest text-center bg-[#25D366] text-void px-6 py-4 hover:brightness-110 transition"

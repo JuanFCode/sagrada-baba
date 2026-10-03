@@ -3,14 +3,20 @@ import { useAsync } from '../../lib/useAsync'
 import { formatPrice } from '../../lib/format'
 import Button from '../../components/ui/Button'
 import StatusMessage from '../../components/ui/StatusMessage'
-import { CATEGORIES } from '../catalog/categories'
+import { listCategories } from '../store/store.api'
 import { deleteProduct, listProducts, updateProduct } from '../catalog/products.api'
 import ProductImage from '../catalog/ProductImage'
 import AdminLayout from './AdminLayout'
 import ProductFormModal from './ProductFormModal'
 import { useNotice } from './useNotice'
 
-const loadAll = () => listProducts({ includeInactive: true })
+const loadAll = async () => {
+  const [products, categories] = await Promise.all([
+    listProducts({ includeInactive: true }),
+    listCategories({ includeInactive: true }),
+  ])
+  return { products, categories }
+}
 
 function StockLabel({ stock }) {
   if (stock == null) return <span className="text-bruma">sin control de stock</span>
@@ -20,7 +26,9 @@ function StockLabel({ stock }) {
 
 // editing: undefined = modal cerrado, null = producto nuevo, objeto = edición.
 export default function AdminProductsPage() {
-  const { data: products, loading, error, reload } = useAsync(loadAll)
+  const { data, loading, error, reload } = useAsync(loadAll)
+  const products = data?.products
+  const categories = useMemo(() => data?.categories ?? [], [data])
   const [query, setQuery] = useState('')
   const [editing, setEditing] = useState(undefined)
   const [notice, notify] = useNotice()
@@ -28,11 +36,10 @@ export default function AdminProductsPage() {
   const groups = useMemo(() => {
     const term = query.trim().toLowerCase()
     const visible = (products ?? []).filter((p) => !term || p.name.toLowerCase().includes(term))
-    return CATEGORIES.map((category) => ({
-      ...category,
-      items: visible.filter((p) => p.category === category.key),
-    })).filter((group) => group.items.length > 0)
-  }, [products, query])
+    return categories
+      .map((category) => ({ ...category, items: visible.filter((p) => p.category === category.slug) }))
+      .filter((group) => group.items.length > 0)
+  }, [products, categories, query])
 
   function handleSaved(product) {
     setEditing(undefined)
@@ -81,9 +88,9 @@ export default function AdminProductsPage() {
       {products && groups.length === 0 && <p className="text-bruma">No hay productos que coincidan.</p>}
 
       {groups.map((group) => (
-        <section key={group.key} className="mb-10">
+        <section key={group.slug} className="mb-10">
           <h2 className="font-impact tracking-widest text-bruma mb-3">
-            {group.label.toUpperCase()} ({group.items.length})
+            {group.name.toUpperCase()} ({group.items.length})
           </h2>
           <ul className="divide-y divide-paper/10 border border-paper/10">
             {group.items.map((product) => (
@@ -96,7 +103,9 @@ export default function AdminProductsPage() {
                 </div>
                 <div className="flex-1 min-w-40">
                   <p className="text-paper truncate">
+                    {product.featured && <span className="mr-2 text-resina" title="Destacado">★</span>}
                     {product.name}
+                    {product.brand && <span className="ml-2 font-mono text-[11px] text-bruma">{product.brand}</span>}
                     {!product.active && <span className="ml-2 font-mono text-[10px] text-bruma">(OCULTO)</span>}
                   </p>
                   <p className="font-mono text-xs">
@@ -124,7 +133,12 @@ export default function AdminProductsPage() {
       ))}
 
       {editing !== undefined && (
-        <ProductFormModal product={editing} onClose={() => setEditing(undefined)} onSaved={handleSaved} />
+        <ProductFormModal
+          product={editing}
+          categories={categories}
+          onClose={() => setEditing(undefined)}
+          onSaved={handleSaved}
+        />
       )}
     </AdminLayout>
   )

@@ -22,7 +22,7 @@ const ACTION_LABELS = {
 }
 
 function customerWhatsappUrl(order) {
-  return whatsappUrl(`Hola ${order.customerName}! Te escribimos de Sagrada Baba sobre tu pedido #${order.number}.`, order.phone)
+  return whatsappUrl(order.phone, `Hola ${order.customerName}! Te escribimos de Sagrada Baba sobre tu pedido #${order.number}.`)
 }
 
 export default function AdminOrdersPage() {

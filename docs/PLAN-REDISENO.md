@@ -28,7 +28,7 @@ Se aplica con la paleta propia (void / ritual / glow / brasa / resina).
 
 ## 2. Plan por fases
 
-### Fase 1 — ahora
+### Fase 1 — ✅ implementada (octubre 2026)
 **Datos (migración)**
 - `Category`: slug, nombre, descripción, imagen, orden, activa → reemplaza la lista fija en código.
 - `Product`: + `brand`, `compareAtPrice` (precio antes de oferta), `featured`.

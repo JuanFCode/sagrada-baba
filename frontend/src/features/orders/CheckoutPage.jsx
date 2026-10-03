@@ -9,12 +9,14 @@ import { selectSubtotal, useCartStore } from '../cart/cart.store'
 import { listProducts } from '../catalog/products.api'
 import { createOrder } from './orders.api'
 import { PAYMENT_METHODS } from './order-labels'
+import { useSettings } from '../store/store.store'
 
 export default function CheckoutPage() {
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
   const { items, sync, clear } = useCartStore()
   const subtotal = useCartStore(selectSubtotal)
+  const { shippingFee } = useSettings()
 
   const [values, setValues] = useState({
     customerName: user?.name ?? '',
@@ -130,8 +132,14 @@ export default function CheckoutPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-bruma">Domicilio</span>
-              <span>Se confirma por WhatsApp</span>
+              <span>{shippingFee > 0 ? formatPrice(shippingFee) : 'Se confirma por WhatsApp'}</span>
             </div>
+            {shippingFee > 0 && (
+              <div className="flex justify-between text-base pt-1">
+                <span>Total</span>
+                <span className="text-brasa">{formatPrice(subtotal + shippingFee)}</span>
+              </div>
+            )}
           </div>
 
           <label className="flex items-start gap-3 text-sm text-bruma cursor-pointer">

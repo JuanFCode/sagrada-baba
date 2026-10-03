@@ -17,10 +17,15 @@ Todo lo sensible vive en variables de entorno, nunca en el código:
 | `DATABASE_URL`        | Render + `.env.production` | Conexión a Neon. Agregar `sslmode=verify-full` |
 | `JWT_SECRET`          | Render (autogenerado)   | Firma de sesiones. Cambiarlo cierra todas las sesiones |
 | `CORS_ORIGIN`         | Render                  | Dominio del sitio, ej. `https://sagradababa.netlify.app` |
-| `SHIPPING_FEE`        | Render                  | Costo fijo de domicilio en pesos (0 = a convenir) |
+| `PUBLIC_URL`          | Render                  | URL pública del API |
+| `STORAGE_DRIVER`      | Render                  | `s3` en producción (el disco de Render se borra en cada deploy) |
+| `S3_*`                | Render                  | Bucket para las fotos que se suben desde el admin (ver abajo) |
 | `TZ`                  | Render                  | `America/Bogota` (para "pedidos de hoy")        |
 | `VITE_API_URL`        | Netlify                 | `https://<api>/api`                             |
-| `VITE_WHATSAPP_NUMBER`| Netlify                 | Número del negocio con indicativo, ej. `573147704404` |
+| `VITE_WHATSAPP_NUMBER`| Netlify                 | Respaldo si el API no responde. El número real se edita en Admin → Ajustes |
+
+Anuncio superior, WhatsApp, redes sociales y costo de domicilio **se editan desde el admin**
+(Admin → Ajustes), no con variables de entorno.
 
 Para cambiar de cuenta/proveedor (otra base, otro Render, otro dominio) solo se
 actualizan estas variables; no hay que tocar código.
@@ -32,16 +37,32 @@ Hay que marcarla como que ya tiene la migración inicial antes del primer deploy
 
 ```bash
 cd backend
-npm run db:status:prod      # debe listar 0_init y 2026..._cart_and_orders como pendientes
+npm run db:status:prod      # debe listar 0_init, cart_and_orders y storefront como pendientes
 npm run db:baseline:prod    # marca 0_init como aplicada (no cambia datos)
-npm run db:migrate:prod     # aplica cart_and_orders: tablas de pedidos, stock, etc.
+npm run db:migrate:prod     # aplica pedidos/stock y tienda (categorías, galería, banners, ajustes)
 ```
 
 > Seguro con los datos actuales (verificado 2026-10-03: 0 pedidos, 1 usuario, 21 productos).
 > Los productos existentes quedan con `stock = null` (sin control) y `active = true`.
+> La migración `storefront` crea las 4 categorías actuales (verificado: vape-nic, vape-thc,
+> dest-nic, dest-thc) antes de enlazarlas, así que ningún producto queda huérfano.
 > Haz un **backup** desde el panel de Neon antes (Branches → Create branch).
 
 Si te saltas este paso, el deploy en Render falla en `migrate deploy` (sin tocar datos).
+
+## Paso 1.5 — Bucket para imágenes
+
+Las fotos que se suben desde el admin necesitan un almacenamiento permanente.
+Cualquier proveedor compatible con S3 sirve. Opción gratis recomendada: **Cloudflare R2**
+(10 GB gratis, sin costo de descarga).
+
+1. Cloudflare → R2 → Create bucket `sagrada-baba`.
+2. Settings → Public access → activar dominio público `r2.dev` (o conectar uno propio). Esa URL es `S3_PUBLIC_URL`.
+3. R2 → Manage API tokens → Create token (Object Read & Write sobre el bucket).
+   Copiar Access Key ID, Secret y el endpoint `https://<cuenta>.r2.cloudflarestorage.com` (`S3_ENDPOINT`).
+4. Pegar esas variables en Render.
+
+Alternativa: Supabase Storage (bucket público + "S3 access keys" en Project Settings → Storage).
 
 ## Paso 2 — Backend (Render)
 

@@ -1,7 +1,9 @@
-// Título centrado de las secciones claras del inicio.
+import Reveal from '../../components/ui/Reveal'
+
+// Título centrado de las secciones del inicio (aparece al hacer scroll).
 export default function HomeHeading({ eyebrow, title, dark = false }) {
   return (
-    <div className="text-center mb-12">
+    <Reveal className="text-center mb-12">
       {eyebrow && (
         <p className={`font-heavy font-extrabold uppercase tracking-[0.2em] text-sm ${dark ? 'text-lime' : 'text-cosmos'}`}>{eyebrow}</p>
       )}
@@ -10,6 +12,6 @@ export default function HomeHeading({ eyebrow, title, dark = false }) {
       >
         {title}
       </h2>
-    </div>
+    </Reveal>
   )
 }

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { formatPrice } from '../../lib/format'
 import Button from '../../components/ui/Button'
 import ProductImage from '../catalog/ProductImage'
+import Babi from '../../components/brand/Babi'
 import QuantityInput from './QuantityInput'
 import { MAX_QUANTITY, selectSubtotal, useCartStore } from './cart.store'
 
@@ -43,7 +44,8 @@ export default function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 text-center">
-            <p className="text-bruma">Tu carrito está vacío.</p>
+            <Babi className="h-36 w-auto" trackPointer={false} />
+            <p className="text-bruma">Tu carrito está vacío. Babi espera tu pedido.</p>
             <Link to="/catalogo" onClick={close} className="font-impact tracking-widest text-sm text-resina hover:text-paper">
               VER CATÁLOGO
             </Link>

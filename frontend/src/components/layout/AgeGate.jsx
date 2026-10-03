@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Wordmark from '../brand/Wordmark'
+import Babi from '../brand/Babi'
 
 const STORAGE_KEY = 'sagrada-baba-age-ok'
 
@@ -38,7 +39,8 @@ export default function AgeGate() {
         aria-labelledby="age-title"
         className="max-w-md w-full rounded-3xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur-xl"
       >
-        <Wordmark className="mx-auto h-28 w-auto" />
+        <Babi className="mx-auto -mt-28 h-40 w-auto drop-shadow-[0_15px_30px_rgba(124,58,237,0.5)]" />
+        <Wordmark className="mx-auto mt-2 h-24 w-auto" />
         {denied ? (
           <p className="mt-6 font-heavy text-white/70">Lo sentimos, este sitio es solo para mayores de 18 años.</p>
         ) : (

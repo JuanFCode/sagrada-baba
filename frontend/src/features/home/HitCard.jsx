@@ -11,7 +11,7 @@ export default function HitCard({ product, categoryName }) {
   const discount = discountPercent(product)
 
   return (
-    <article className="group relative flex flex-col rounded-3xl bg-white p-3 md:p-4 shadow-[0_10px_30px_rgba(15,10,40,0.08)] hover:shadow-[0_18px_40px_rgba(107,43,217,0.22)] transition-shadow">
+    <article className="group relative h-full flex flex-col rounded-3xl bg-white p-3 md:p-4 shadow-[0_10px_30px_rgba(15,10,40,0.08)] hover:shadow-[0_18px_40px_rgba(107,43,217,0.22)] transition-shadow">
       <Link to={`/producto/${product.slug}`} className="block">
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-ink">
           <ProductImage

@@ -12,6 +12,7 @@ const bannerSchema = z.object({
   ctaUrl: optionalText(500),
   sortOrder,
   active: z.boolean().optional(),
+  showMascot: z.boolean().optional(),
 });
 
 const createBannerSchema = bannerSchema;

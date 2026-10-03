@@ -79,6 +79,8 @@ model Banner {
   ctaUrl    String?
   sortOrder Int      @default(0)
   active    Boolean  @default(true)
+  /// Muestra a Babi (la mascota animada) sobre la imagen del banner
+  showMascot Boolean @default(false)
   createdAt DateTime @default(now())
 }
 

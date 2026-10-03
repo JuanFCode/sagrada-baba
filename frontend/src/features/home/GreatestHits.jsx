@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Reveal from '../../components/ui/Reveal'
 import HomeHeading from './HomeHeading'
 import HitCard from './HitCard'
 
@@ -15,8 +16,10 @@ export default function GreatestHits({ products, categories }) {
       <div className="max-w-7xl mx-auto">
         <HomeHeading eyebrow="✦ Lo que más se pide ✦" title="Grandes éxitos" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {ordered.map((product) => (
-            <HitCard key={product.slug} product={product} categoryName={categoryName(product.category)} />
+          {ordered.map((product, i) => (
+            <Reveal key={product.slug} delay={(i % 4) * 90} className="h-full">
+              <HitCard product={product} categoryName={categoryName(product.category)} />
+            </Reveal>
           ))}
         </div>
         <div className="mt-12 text-center">

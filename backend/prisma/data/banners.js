@@ -8,6 +8,7 @@ module.exports = [
     ctaLabel: 'Ver tienda',
     ctaUrl: '/catalogo',
     sortOrder: 1,
+    showMascot: true,
   },
   {
     title: 'Vint 50K',

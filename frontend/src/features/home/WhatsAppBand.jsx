@@ -1,5 +1,6 @@
 import { whatsappUrl } from '../../lib/config'
 import { useSettings } from '../store/store.store'
+import Reveal from '../../components/ui/Reveal'
 import HomeHeading from './HomeHeading'
 
 const STEPS = [
@@ -20,11 +21,11 @@ export default function WhatsAppBand() {
         <HomeHeading dark eyebrow="Así de fácil" title="Pide en 3 pasos" />
         <ol className="grid md:grid-cols-3 gap-4">
           {STEPS.map(([title, text], i) => (
-            <li key={title} className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6 text-white">
+            <Reveal as="li" key={title} delay={i * 120} className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6 text-white">
               <span className="font-heavy font-black italic text-5xl text-lime">{i + 1}</span>
               <p className="mt-2 font-heavy font-black uppercase text-xl">{title}</p>
               <p className="mt-1 text-white/70">{text}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
         <div className="mt-12 text-center">

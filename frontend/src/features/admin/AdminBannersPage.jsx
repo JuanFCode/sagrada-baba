@@ -21,6 +21,7 @@ function BannerForm({ banner, onClose, onSaved }) {
     ctaUrl: banner?.ctaUrl ?? '',
     sortOrder: banner?.sortOrder ?? 0,
     active: banner?.active ?? true,
+    showMascot: banner?.showMascot ?? false,
   })
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -66,6 +67,10 @@ function BannerForm({ banner, onClose, onSaved }) {
             Activo
           </label>
         </div>
+        <label className="flex items-center gap-3 text-paper cursor-pointer">
+          <input type="checkbox" name="showMascot" checked={values.showMascot} onChange={handleChange} className="accent-glow h-4 w-4" />
+          Mostrar a Babi (mascota animada) sobre la imagen
+        </label>
         {error && <p className="text-brasa text-sm font-mono">{error}</p>}
         <div className="flex justify-end gap-3">
           <Button type="button" variant="outline" onClick={onClose}>
@@ -113,7 +118,7 @@ export default function AdminBannersPage() {
             </div>
             <div className="flex items-center justify-between gap-2 p-3">
               <p className="font-mono text-xs text-bruma">
-                #{banner.sortOrder} {banner.active ? '' : '· INACTIVO'} {banner.ctaUrl && `· → ${banner.ctaUrl}`}
+                #{banner.sortOrder} {banner.active ? '' : '· INACTIVO'} {banner.showMascot && '· CON BABI'} {banner.ctaUrl && `· → ${banner.ctaUrl}`}
               </p>
               <div className="flex gap-2">
                 <Button variant="outline" size="sm" onClick={() => setEditing(banner)}>

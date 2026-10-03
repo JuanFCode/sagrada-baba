@@ -9,6 +9,8 @@ const DEFAULTS = {
   instagramUrl: '',
   tiktokUrl: '',
   shippingFee: 0,
+  // Imagen PNG (fondo transparente) del personaje del hero. Vacío = astronauta vectorial.
+  heroCharacterImage: '',
 };
 
 const urlOrEmpty = z.union([z.literal(''), z.string().trim().url('Enlace inválido.')]);
@@ -23,6 +25,7 @@ const updateSettingsSchema = z
     instagramUrl: urlOrEmpty,
     tiktokUrl: urlOrEmpty,
     shippingFee: z.coerce.number().int().min(0, 'El domicilio no puede ser negativo.'),
+    heroCharacterImage: z.string().trim().max(500),
   })
   .partial();
 

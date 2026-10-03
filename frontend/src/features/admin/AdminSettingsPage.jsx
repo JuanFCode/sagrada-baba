@@ -8,6 +8,7 @@ import { getSettings, listSubscribers, updateSettings } from '../store/store.api
 import { useStore } from '../store/store.store'
 import AdminLayout from './AdminLayout'
 import { useNotice } from './useNotice'
+import { ImageUploader } from './ImageUploader'
 
 function SettingsForm({ initial }) {
   const setStoreSettings = useStore((state) => state.setSettings)
@@ -63,6 +64,16 @@ function SettingsForm({ initial }) {
       <div className="grid sm:grid-cols-2 gap-4">
         <TextField label="Instagram" name="instagramUrl" type="url" placeholder="https://instagram.com/…" value={values.instagramUrl} onChange={handleChange} />
         <TextField label="TikTok" name="tiktokUrl" type="url" placeholder="https://tiktok.com/@…" value={values.tiktokUrl} onChange={handleChange} />
+      </div>
+      <div className="flex flex-col gap-2">
+        <ImageUploader
+          label="Personaje del inicio (PNG con fondo transparente)"
+          value={values.heroCharacterImage}
+          onChange={(heroCharacterImage) => setValues((prev) => ({ ...prev, heroCharacterImage }))}
+        />
+        <span className="font-mono text-[11px] text-bruma">
+          Reemplaza al astronauta del banner principal y recibe las mismas animaciones. Vacío = astronauta por defecto.
+        </span>
       </div>
       {notice && <p className={`font-mono text-sm ${notice.type === 'error' ? 'text-brasa' : 'text-resina'}`}>{notice.text}</p>}
       <div>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { imageUrl } from '../../lib/format'
-import Oracle from '../../components/brand/Oracle'
+import HeroCrew from './HeroCrew'
 
 const AUTOPLAY_MS = 7000
 const WORD_STAGGER_MS = 90
@@ -58,8 +58,8 @@ function AnimatedTitle({ text }) {
 }
 
 // Hero a pantalla completa con banners administrables.
-// - `subtitle` se muestra como etiqueta píldora; `showMascot` agrega al oráculo (personaje).
-// - Parallax: el fondo y el personaje se desplazan en sentidos opuestos siguiendo el puntero.
+// - `subtitle` se muestra como etiqueta píldora; `showMascot` agrega los personajes (platillo + astronauta).
+// - Parallax: el fondo y los personajes se desplazan en sentidos opuestos siguiendo el puntero.
 export default function HeroCarousel({ banners }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -111,13 +111,7 @@ export default function HeroCarousel({ banners }) {
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/30" />
 
-            {banner.showMascot && (
-              <div className="absolute left-1/2 -translate-x-1/2 top-[24%] h-[34vh] md:left-[54%] md:translate-x-0 md:top-[12%] md:h-[60vh] aspect-[400/480] [mask-image:linear-gradient(to_bottom,black_72%,transparent_96%)] transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*28px),calc(var(--my)*20px))]">
-                <div className="hero-pop h-full" style={{ animationDelay: '500ms' }}>
-                  <Oracle className="h-full w-full" />
-                </div>
-              </div>
-            )}
+            {banner.showMascot && <HeroCrew />}
 
             <div className="absolute inset-x-0 bottom-0 z-10 px-6 md:px-16 lg:px-24 pb-16 md:pb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
               <div>

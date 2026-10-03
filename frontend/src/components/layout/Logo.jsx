@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import Wordmark from '../brand/Wordmark'
 
-const SIZES = {
-  md: 'h-12 md:h-14',
-  lg: 'h-24',
-}
-
+// md: header (versión compacta, sin anillo ni destellos). lg: footer (completa con lema).
 export default function Logo({ size = 'md', className = '' }) {
   return (
     <Link to="/" aria-label="Sagrada Baba, inicio" className={`block ${className}`}>
-      <Wordmark className={`${SIZES[size]} w-auto drop-shadow-[0_0_14px_rgba(192,38,211,0.35)]`} />
+      {size === 'lg' ? (
+        <Wordmark tagline className="h-36 w-auto text-white/80" />
+      ) : (
+        <Wordmark compact className="h-12 md:h-14 w-auto" />
+      )}
     </Link>
   )
 }

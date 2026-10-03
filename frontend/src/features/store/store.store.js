@@ -8,6 +8,7 @@ const FALLBACK_SETTINGS = {
   instagramUrl: '',
   tiktokUrl: '',
   shippingFee: 0,
+  heroCharacterImage: '',
 }
 
 // Datos globales de la tienda: ajustes y categorías activas. Se cargan una vez al iniciar.

@@ -11,6 +11,8 @@ const DEFAULTS = {
   shippingFee: 0,
   // Imagen PNG (fondo transparente) del personaje del hero. Vacío = astronauta vectorial.
   heroCharacterImage: '',
+  // Hasta 3 personajes (PNG/WebP transparentes) para la sección "La tripulación" del inicio.
+  crewImages: [],
 };
 
 const urlOrEmpty = z.union([z.literal(''), z.string().trim().url('Enlace inválido.')]);
@@ -26,12 +28,25 @@ const updateSettingsSchema = z
     tiktokUrl: urlOrEmpty,
     shippingFee: z.coerce.number().int().min(0, 'El domicilio no puede ser negativo.'),
     heroCharacterImage: z.string().trim().max(500),
+    crewImages: z.array(z.string().trim().min(1).max(500)).max(3, 'Máximo 3 personajes.'),
   })
   .partial();
 
 // En la base todo se guarda como texto; aquí se devuelve con el tipo del default.
 function parse(key, raw) {
-  return typeof DEFAULTS[key] === 'number' ? Number(raw) : raw;
+  if (typeof DEFAULTS[key] === 'number') return Number(raw);
+  if (Array.isArray(DEFAULTS[key])) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return DEFAULTS[key];
+    }
+  }
+  return raw;
+}
+
+function serialize(value) {
+  return Array.isArray(value) ? JSON.stringify(value) : String(value);
 }
 
 async function getAll() {
@@ -44,8 +59,8 @@ async function update(data) {
     Object.entries(data).map(([key, value]) =>
       prisma.setting.upsert({
         where: { key },
-        update: { value: String(value) },
-        create: { key, value: String(value) },
+        update: { value: serialize(value) },
+        create: { key, value: serialize(value) },
       })
     )
   );

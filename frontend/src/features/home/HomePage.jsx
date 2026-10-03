@@ -11,6 +11,7 @@ import LineupSection from './LineupSection'
 import BrandMarquee from './BrandMarquee'
 import WhatsAppBand from './WhatsAppBand'
 import ZodiacSection from './ZodiacSection'
+import CrewSection from './CrewSection'
 import GreatestHits from './GreatestHits'
 import NewsletterBand from './NewsletterBand'
 
@@ -36,6 +37,7 @@ export default function HomePage() {
       <Header overlay />
       <main className="font-heavy">
         <HeroCarousel banners={banners ?? []} />
+        <CrewSection />
         <LineupSection categories={categories} />
         <ZodiacSection products={products ?? []} categories={categories} />
         <GreatestHits products={products ?? []} categories={categories} />

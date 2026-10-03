@@ -12,7 +12,7 @@ before(async () => {
 });
 
 after(async () => {
-  await prisma.setting.deleteMany({ where: { key: 'shippingFee' } });
+  await prisma.setting.deleteMany({ where: { key: { in: ['shippingFee', 'crewImages'] } } });
   await cleanup();
 });
 
@@ -98,6 +98,10 @@ test('ajustes: defaults públicos y el domicilio se aplica a los pedidos', async
 
   const updated = await api().put('/api/settings').set(auth(admin.token)).send({ shippingFee: '7000' });
   assert.equal(updated.body.settings.shippingFee, 7000);
+
+  const crew = await api().put('/api/settings').set(auth(admin.token)).send({ crewImages: ['/a.webp', '/b.webp'] });
+  assert.deepEqual(crew.body.settings.crewImages, ['/a.webp', '/b.webp']);
+  assert.equal((await api().put('/api/settings').set(auth(admin.token)).send({ crewImages: ['1', '2', '3', '4'] })).status, 400);
 
   const product = await createProduct({ price: 10000 });
   const order = await api().post('/api/orders').send(orderPayload([{ slug: product.slug, quantity: 1 }]));

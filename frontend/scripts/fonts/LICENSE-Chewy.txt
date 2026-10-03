@@ -1,0 +1,2 @@
+Chewy (c) Sideshow — Apache License 2.0. https://www.apache.org/licenses/LICENSE-2.0
+Usada solo para generar los trazos del logo (scripts/build-logo-paths.mjs).

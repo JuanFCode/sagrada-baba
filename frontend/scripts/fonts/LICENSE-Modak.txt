@@ -1,2 +1,0 @@
-Modak (c) 2014 Ek Type — SIL Open Font License 1.1. https://openfontlicense.org
-Usada solo para generar los trazos del logo (scripts/build-logo-paths.mjs).

@@ -8,7 +8,7 @@ import { getSettings, listSubscribers, updateSettings } from '../store/store.api
 import { useStore } from '../store/store.store'
 import AdminLayout from './AdminLayout'
 import { useNotice } from './useNotice'
-import { ImageUploader } from './ImageUploader'
+import { GalleryUploader, ImageUploader } from './ImageUploader'
 
 function SettingsForm({ initial }) {
   const setStoreSettings = useStore((state) => state.setSettings)
@@ -73,6 +73,17 @@ function SettingsForm({ initial }) {
         />
         <span className="font-mono text-[11px] text-bruma">
           Reemplaza al astronauta del banner principal y recibe las mismas animaciones. Vacío = astronauta por defecto.
+        </span>
+      </div>
+      <div className="flex flex-col gap-2">
+        <GalleryUploader
+          label="La tripulación (personajes frente al logo)"
+          max={3}
+          value={values.crewImages ?? []}
+          onChange={(crewImages) => setValues((prev) => ({ ...prev, crewImages }))}
+        />
+        <span className="font-mono text-[11px] text-bruma">
+          PNG con fondo transparente, de cuerpo entero. La sección aparece en el inicio cuando hay al menos uno.
         </span>
       </div>
       {notice && <p className={`font-mono text-sm ${notice.type === 'error' ? 'text-brasa' : 'text-resina'}`}>{notice.text}</p>}

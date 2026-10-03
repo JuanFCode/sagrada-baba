@@ -1,14 +1,15 @@
 const express = require('express');
 const cors = require('cors');
-
-const authRoutes = require('./routes/auth.routes');
-const productsRoutes = require('./routes/products.routes');
-const { errorHandler } = require('./middleware/errorHandler');
+const env = require('./config/env');
+const authRoutes = require('./modules/auth/auth.routes');
+const productsRoutes = require('./modules/products/products.routes');
+const { notFound, errorHandler } = require('./middleware/error-handler');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(cors({ origin: env.corsOrigins }));
+app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'sagrada-baba-api' });
@@ -17,10 +18,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productsRoutes);
 
-app.use((req, res) => {
-  res.status(404).json({ error: 'Ruta no encontrada.' });
-});
-
+app.use(notFound);
 app.use(errorHandler);
 
 module.exports = app;

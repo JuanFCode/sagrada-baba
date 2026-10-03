@@ -1,26 +1,27 @@
 // Carrusel inicial del inicio. Se edita desde el admin (pestaña Banners).
+// `subtitle` se muestra como la etiqueta píldora verde sobre el título.
 module.exports = [
   {
-    title: 'EL RITUAL EMPIEZA AQUÍ',
-    subtitle: 'Vapes, baterías y destilados con entrega discreta y pago contra entrega.',
+    title: 'La babosa sagrada',
+    subtitle: 'Bienvenido al ritual',
     image: 'logo-premium.jpeg',
-    ctaLabel: 'VER CATÁLOGO',
-    ctaUrl: '/#catalogo',
+    ctaLabel: 'Ver tienda',
+    ctaUrl: '/catalogo',
     sortOrder: 1,
   },
   {
-    title: 'VINT 50K',
-    subtitle: '50.000 puffs de pura potencia. La edición élite de los desechables.',
+    title: 'Vint 50K',
+    subtitle: 'Edición élite',
     image: 'product-vint-50k.jpeg',
-    ctaLabel: 'COMPRAR',
+    ctaLabel: 'Comprar',
     ctaUrl: '/producto/vn5',
     sortOrder: 2,
   },
   {
-    title: 'DESTILADOS TOP TIER',
-    subtitle: 'Desechables de 2 ml y concentrados para los más experimentados.',
+    title: 'Destilados top tier',
+    subtitle: 'Solo para expertos',
     image: 'product-sluggers.jpeg',
-    ctaLabel: 'EXPLORAR',
+    ctaLabel: 'Explorar',
     ctaUrl: '/categoria/dest-thc',
     sortOrder: 3,
   },

@@ -5,7 +5,7 @@ export default function AnnouncementBar() {
   if (!announcement) return null
 
   return (
-    <div className="bg-brasa text-void text-center font-impact tracking-widest text-xs md:text-sm px-4 py-2">
+    <div className="bg-lime text-ink text-center font-heavy font-black italic uppercase text-xs md:text-sm px-4 py-2">
       {announcement}
     </div>
   )

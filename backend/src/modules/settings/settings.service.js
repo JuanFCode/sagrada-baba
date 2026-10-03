@@ -4,7 +4,7 @@ const prisma = require('../../lib/prisma');
 // Valores por defecto: aplican mientras el admin no los cambie.
 // Para agregar un ajuste nuevo basta con sumarlo aquí y en el schema.
 const DEFAULTS = {
-  announcement: 'Pago contra entrega · Entregas discretas · Pide por WhatsApp',
+  announcement: '',
   whatsappNumber: '573147704404',
   instagramUrl: '',
   tiktokUrl: '',

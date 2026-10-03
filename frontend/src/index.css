@@ -9,10 +9,19 @@
   --color-bruma: #a99cc4;
   --color-paper: #efe9f7;
 
+  /* Inicio estilo deportivo: secciones claras + acentos tomados del logo de la babosa */
+  --color-ink: #0b0a12;
+  --color-cloud: #f2f3f8;
+  --color-lime: #d6ff3d;
+  --color-gold: #ffb81c;
+  --color-slime: #3fbf5a;
+  --color-cosmos: #6b2bd9;
+
   --font-display: "Cinzel Decorative", Georgia, serif;
   --font-impact: "Bebas Neue", "Arial Narrow", sans-serif;
   --font-body: "Rajdhani", -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --font-heavy: "Montserrat", "Arial Black", sans-serif;
 }
 
 * {
@@ -48,4 +57,18 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Cinta de marcas que se desplaza en bucle (sección "Marcas") */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
 }

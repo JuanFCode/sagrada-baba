@@ -44,7 +44,7 @@ export default function CartDrawer() {
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 text-center">
             <p className="text-bruma">Tu carrito está vacío.</p>
-            <Link to="/#catalogo" onClick={close} className="font-impact tracking-widest text-sm text-resina hover:text-paper">
+            <Link to="/catalogo" onClick={close} className="font-impact tracking-widest text-sm text-resina hover:text-paper">
               VER CATÁLOGO
             </Link>
           </div>

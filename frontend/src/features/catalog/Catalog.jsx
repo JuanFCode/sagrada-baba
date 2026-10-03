@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAsync } from '../../lib/useAsync'
 import StatusMessage from '../../components/ui/StatusMessage'
 import { useCategories } from '../store/store.store'
@@ -8,12 +9,19 @@ import ProductGrid from './ProductGrid'
 
 const ALL = ''
 
-// "Todo el catálogo" del inicio: pestañas por categoría + búsqueda por nombre o marca.
+// Catálogo completo (/catalogo): pestañas por categoría + búsqueda por nombre o marca.
 export default function Catalog() {
   const categories = useCategories()
   const [activeCategory, setActiveCategory] = useState(ALL)
   const [query, setQuery] = useState('')
   const { data: allProducts, loading, error, reload } = useAsync(listProducts)
+  const [searchParams] = useSearchParams()
+  const searchRef = useRef(null)
+
+  // /catalogo?buscar=1 (lupa del header) enfoca el buscador.
+  useEffect(() => {
+    if (searchParams.has('buscar')) searchRef.current?.focus()
+  }, [searchParams])
 
   const products = useMemo(() => {
     const term = query.trim().toLowerCase()
@@ -27,9 +35,9 @@ export default function Catalog() {
   const tabs = [{ slug: ALL, name: 'Todo' }, ...categories]
 
   return (
-    <section id="catalogo" className="px-5 md:px-10 py-24 scroll-mt-28">
+    <section className="px-5 md:px-10 py-16 md:py-20">
       <div className="max-w-7xl mx-auto">
-        <SectionTitle eyebrow="EL ALTAR" title="TODO EL CATÁLOGO" />
+        <SectionTitle eyebrow="LA TIENDA" title="TODO EL CATÁLOGO" />
 
         <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-10">
           <div className="flex flex-wrap gap-2 flex-1">
@@ -51,6 +59,7 @@ export default function Catalog() {
             ))}
           </div>
           <input
+            ref={searchRef}
             type="search"
             placeholder="Buscar producto o marca…"
             value={query}

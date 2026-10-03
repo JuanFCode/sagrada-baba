@@ -15,7 +15,7 @@ export default function MyOrdersPage() {
       {orders?.length === 0 && (
         <p className="text-bruma">
           Aún no tienes pedidos.{' '}
-          <Link to="/#catalogo" className="text-resina hover:text-paper">
+          <Link to="/catalogo" className="text-resina hover:text-paper">
             Ver catálogo
           </Link>
         </p>

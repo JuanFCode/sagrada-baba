@@ -11,6 +11,7 @@ import { useStore } from './features/store/store.store'
 // Páginas secundarias se descargan solo al visitarlas.
 const ProductDetailPage = lazy(() => import('./features/catalog/ProductDetailPage'))
 const CategoryPage = lazy(() => import('./features/catalog/CategoryPage'))
+const CatalogPage = lazy(() => import('./features/catalog/CatalogPage'))
 const InfoPage = lazy(() => import('./features/info/InfoPage'))
 const LoginPage = lazy(() => import('./features/auth/LoginPage'))
 const RegisterPage = lazy(() => import('./features/auth/RegisterPage'))
@@ -42,6 +43,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/producto/:slug" element={<ProductDetailPage />} />
+          <Route path="/catalogo" element={<CatalogPage />} />
           <Route path="/categoria/:slug" element={<CategoryPage />} />
           <Route path="/info" element={<InfoPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />

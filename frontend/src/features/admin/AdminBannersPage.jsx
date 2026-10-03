@@ -46,7 +46,7 @@ function BannerForm({ banner, onClose, onSaved }) {
     <Modal title={banner ? 'Editar banner' : 'Nuevo banner'} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <TextField label="Título" name="title" required placeholder="EL RITUAL EMPIEZA AQUÍ" value={values.title} onChange={handleChange} />
-        <TextField label="Subtítulo" name="subtitle" value={values.subtitle} onChange={handleChange} />
+        <TextField label="Etiqueta (píldora verde)" name="subtitle" placeholder="NUEVO DROP" value={values.subtitle} onChange={handleChange} />
         <ImageUploader label="Imagen (horizontal)" value={values.image} onChange={(image) => setValues((prev) => ({ ...prev, image }))} aspect="aspect-video" />
         <div className="grid sm:grid-cols-2 gap-4">
           <TextField label="Texto del botón" name="ctaLabel" placeholder="COMPRAR" value={values.ctaLabel} onChange={handleChange} />

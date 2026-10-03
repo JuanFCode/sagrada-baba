@@ -62,7 +62,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <PageLayout eyebrow="CHECKOUT" title="Tu carrito está vacío" width="md">
-        <Link to="/#catalogo" className="font-impact tracking-widest text-sm text-resina hover:text-paper">
+        <Link to="/catalogo" className="font-impact tracking-widest text-sm text-resina hover:text-paper">
           ← VER CATÁLOGO
         </Link>
       </PageLayout>

@@ -1,49 +1,45 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAsync } from '../../lib/useAsync'
 import Header from '../../components/layout/Header'
 import Footer from '../../components/layout/Footer'
 import { useCategories } from '../store/store.store'
 import { listBanners } from '../store/store.api'
-import Catalog from '../catalog/Catalog'
-import ProductGrid from '../catalog/ProductGrid'
 import { listProducts } from '../catalog/products.api'
 import HeroCarousel from './HeroCarousel'
-import CategoryShowcase from './CategoryShowcase'
-import Benefits from './Benefits'
-import SectionTitle from './SectionTitle'
+import LineupSection from './LineupSection'
+import BrandMarquee from './BrandMarquee'
+import WhatsAppBand from './WhatsAppBand'
+import GreatestHits from './GreatestHits'
+import NewsletterBand from './NewsletterBand'
 
-const loadFeatured = () => listProducts({ featured: true })
-
+// Inicio con la estructura del referente: hero → línea → marcas → pasos → éxitos → newsletter.
 export default function HomePage() {
   const { hash } = useLocation()
   const categories = useCategories()
   const { data: banners } = useAsync(listBanners)
-  const { data: featured } = useAsync(loadFeatured)
+  const { data: products } = useAsync(listProducts)
 
-  // Permite enlazar a /#catalogo desde otras páginas.
+  const brands = useMemo(
+    () => [...new Set((products ?? []).map((p) => p.brand).filter(Boolean))],
+    [products]
+  )
+
+  // Permite enlazar a /#exitos desde el menú.
   useEffect(() => {
-    if (hash) document.querySelector(hash)?.scrollIntoView()
-  }, [hash])
+    if (hash && products) document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
+  }, [hash, products])
 
   return (
     <>
-      <Header />
-      <main className="bg-void">
+      <Header overlay />
+      <main className="font-heavy">
         <HeroCarousel banners={banners ?? []} />
-        <Benefits />
-
-        {featured?.length > 0 && (
-          <section className="px-5 md:px-10 py-24">
-            <div className="max-w-7xl mx-auto">
-              <SectionTitle eyebrow="LOS MÁS BUSCADOS" title="DESTACADOS" />
-              <ProductGrid products={featured} />
-            </div>
-          </section>
-        )}
-
-        <CategoryShowcase categories={categories} />
-        <Catalog />
+        <LineupSection categories={categories} />
+        <BrandMarquee brands={brands} />
+        <WhatsAppBand />
+        <GreatestHits products={products ?? []} categories={categories} />
+        <NewsletterBand />
       </main>
       <Footer />
     </>

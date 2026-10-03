@@ -16,6 +16,8 @@ function toFormValues(product) {
     image: product?.image ?? '',
     description: product?.description ?? '',
     specs: specsToText(product?.specs),
+    stock: product?.stock ?? '',
+    active: product?.active ?? true,
   }
 }
 
@@ -26,7 +28,8 @@ export default function ProductFormModal({ product, onClose, onSaved }) {
   const [saving, setSaving] = useState(false)
 
   function handleChange(event) {
-    setValues((prev) => ({ ...prev, [event.target.name]: event.target.value }))
+    const { name, type, value, checked } = event.target
+    setValues((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
   }
 
   async function handleSubmit(event) {
@@ -69,6 +72,24 @@ export default function ProductFormModal({ product, onClose, onSaved }) {
                 </option>
               ))}
             </select>
+          </label>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 items-start">
+          <TextField
+            label="Stock"
+            name="stock"
+            type="number"
+            min="0"
+            step="1"
+            placeholder="Sin control"
+            hint="Vacío = siempre disponible."
+            value={values.stock}
+            onChange={handleChange}
+          />
+          <label className="flex items-center gap-3 mt-8 text-paper cursor-pointer">
+            <input type="checkbox" name="active" checked={values.active} onChange={handleChange} className="accent-glow h-4 w-4" />
+            Visible en el catálogo
           </label>
         </div>
 

@@ -1,7 +1,8 @@
 import api from '../../lib/api'
 
-export async function listProducts() {
-  const { data } = await api.get('/products')
+// { includeInactive: true } solo tiene efecto para administradores.
+export async function listProducts(params) {
+  const { data } = await api.get('/products', { params })
   return data.products
 }
 

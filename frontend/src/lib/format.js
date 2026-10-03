@@ -13,3 +13,13 @@ export function imageUrl(image) {
   if (!image) return null
   return /^(https?:)?\/\//.test(image) || image.startsWith('/') ? image : `/images/${image}`
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat('es-CO', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'America/Bogota',
+})
+
+export function formatDateTime(value) {
+  return dateTimeFormatter.format(new Date(value))
+}

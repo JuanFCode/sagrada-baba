@@ -1,0 +1,22 @@
+export default function QuantityInput({ value, onChange, max }) {
+  const button = 'h-9 w-9 flex items-center justify-center text-paper hover:text-brasa disabled:opacity-30'
+  return (
+    <div className="inline-flex items-center border border-paper/20 font-mono">
+      <button type="button" aria-label="Quitar uno" className={button} onClick={() => onChange(value - 1)}>
+        −
+      </button>
+      <span className="w-8 text-center text-sm" aria-live="polite">
+        {value}
+      </span>
+      <button
+        type="button"
+        aria-label="Agregar uno"
+        className={button}
+        disabled={max != null && value >= max}
+        onClick={() => onChange(value + 1)}
+      >
+        +
+      </button>
+    </div>
+  )
+}

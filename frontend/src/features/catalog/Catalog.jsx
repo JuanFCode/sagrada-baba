@@ -11,13 +11,17 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function Catalog() {
   const [activeCategory, setActiveCategory] = useState(CATEGORIES[0].key)
+  const [query, setQuery] = useState('')
   const { data: allProducts, loading, error, reload } = useAsync(listProducts)
   const gridRef = useRef(null)
 
-  const products = useMemo(
-    () => (allProducts ?? []).filter((product) => product.category === activeCategory),
-    [allProducts, activeCategory]
-  )
+  // Con búsqueda se ignora la categoría: busca en todo el catálogo.
+  const products = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    return (allProducts ?? []).filter((product) =>
+      term ? product.name.toLowerCase().includes(term) : product.category === activeCategory
+    )
+  }, [allProducts, activeCategory, query])
 
   useEffect(() => {
     const cards = gridRef.current?.querySelectorAll('.product-card-item')
@@ -47,13 +51,24 @@ export default function Catalog() {
         <p className="font-impact text-resina text-xs tracking-[0.3em] mb-3">EL ALTAR</p>
         <h2 className="font-display text-3xl md:text-5xl text-paper mb-10">Catálogo completo</h2>
 
+        <input
+          type="search"
+          placeholder="Buscar producto…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="w-full md:w-96 mb-6 bg-void border border-paper/20 px-4 py-3 text-paper focus:outline-none focus:border-glow"
+        />
+
         <div className="flex flex-wrap gap-3 mb-12">
           {CATEGORIES.map((category) => (
             <button
               key={category.key}
-              onClick={() => setActiveCategory(category.key)}
+              onClick={() => {
+                setActiveCategory(category.key)
+                setQuery('')
+              }}
               className={`font-impact text-sm tracking-widest px-5 py-2 border transition-colors ${
-                activeCategory === category.key
+                !query && activeCategory === category.key
                   ? 'border-brasa text-brasa'
                   : 'border-paper/20 text-bruma hover:border-paper/50 hover:text-paper'
               }`}
@@ -64,6 +79,9 @@ export default function Catalog() {
         </div>
 
         <StatusMessage loading={loading} error={error} onRetry={reload} loadingText="Cargando catálogo…" />
+        {allProducts && products.length === 0 && (
+          <p className="text-bruma">{query ? `No encontramos productos con “${query}”.` : 'No hay productos en esta categoría.'}</p>
+        )}
 
         <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {products.map((product) => (

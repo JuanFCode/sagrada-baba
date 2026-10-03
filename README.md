@@ -1,6 +1,6 @@
 # Sagrada Baba
 
-Catálogo web con panel de administración.
+Tienda web: catálogo, carrito, pedidos (con cierre por WhatsApp) y panel de administración.
 
 | Carpeta     | Qué es                                                        |
 |-------------|---------------------------------------------------------------|
@@ -18,8 +18,9 @@ Requisitos: Node.js 20.6 o superior.
 cd backend
 npm install
 cp .env.example .env        # completar JWT_SECRET (ver comentario en el archivo)
-npm run db:dev              # Postgres local (queda corriendo en segundo plano)
-npm run setup               # crea tablas + carga los 20 productos
+npm run db:dev              # Postgres local en segundo plano; copia las URLs TCP
+                            # que imprime (base y shadow) a DATABASE_URL / SHADOW_DATABASE_URL
+npm run setup               # aplica migraciones + carga los 20 productos
 npm run admin:create        # crea tu usuario administrador
 npm run dev                 # http://localhost:4000
 
@@ -29,25 +30,44 @@ npm install
 npm run dev                 # http://localhost:5173
 ```
 
-- Catálogo: <http://localhost:5173>
+- Tienda: <http://localhost:5173>
 - Panel admin: <http://localhost:5173/admin> (entrar con el usuario admin)
+- Tests del backend: `cd backend && npm test`
+
+## Flujo de compra
+
+1. Cliente agrega productos al carrito (se guarda en su navegador, no necesita cuenta).
+2. En `/checkout` deja datos de entrega y forma de pago, y confirma ser mayor de 18.
+3. El servidor recalcula precios, valida y descuenta stock, y crea el pedido (`#1001`, `#1002`…).
+4. La confirmación abre WhatsApp con el resumen para coordinar domicilio y pago.
+5. El admin gestiona el pedido en `/admin/pedidos`: Pendiente → Confirmado → En camino → Entregado
+   (o Cancelado, que devuelve el stock). El cliente lo consulta en `/seguimiento` con número + celular.
 
 ## API
 
-| Método | Ruta                   | Acceso  | Descripción                         |
-|--------|------------------------|---------|-------------------------------------|
-| GET    | `/api/health`          | público | Estado del servicio                 |
-| GET    | `/api/products`        | público | Lista (`?category=vape-nic` filtra) |
-| GET    | `/api/products/:slug`  | público | Un producto                         |
-| POST   | `/api/products`        | admin   | Crear                               |
-| PUT    | `/api/products/:slug`  | admin   | Editar (campos parciales)           |
-| DELETE | `/api/products/:slug`  | admin   | Eliminar                            |
-| POST   | `/api/auth/register`   | público | Crear cuenta → `{ token, user }`    |
-| POST   | `/api/auth/login`      | público | Iniciar sesión → `{ token, user }`  |
-| GET    | `/api/auth/me`         | usuario | Usuario actual                      |
+| Método | Ruta                          | Acceso   | Descripción                                    |
+|--------|-------------------------------|----------|------------------------------------------------|
+| GET    | `/api/health`                 | público  | Estado del servicio                            |
+| GET    | `/api/products`               | público  | Lista activos (`?category=`; admin: `?includeInactive=true`) |
+| GET    | `/api/products/:slug`         | público  | Un producto                                    |
+| POST   | `/api/products`               | admin    | Crear                                          |
+| PUT    | `/api/products/:slug`         | admin    | Editar (campos parciales, incluye `stock` y `active`) |
+| DELETE | `/api/products/:slug`         | admin    | Eliminar (409 si tiene pedidos: desactivarlo)  |
+| POST   | `/api/orders`                 | público  | Crear pedido (con sesión queda ligado al usuario) |
+| GET    | `/api/orders/track/:number`   | público  | Seguimiento, requiere `?phone=`                |
+| GET    | `/api/orders/mine`            | usuario  | Pedidos del usuario                            |
+| GET    | `/api/orders`                 | admin    | Lista (`?status=&q=&page=&pageSize=`)          |
+| GET    | `/api/orders/stats`           | admin    | Ventas, pedidos por estado, top y stock bajo   |
+| GET    | `/api/orders/:id`             | admin    | Un pedido                                      |
+| PATCH  | `/api/orders/:id/status`      | admin    | Cambiar estado `{ status }`                    |
+| POST   | `/api/auth/register`          | público  | Crear cuenta → `{ token, user }`               |
+| POST   | `/api/auth/login`             | público  | Iniciar sesión → `{ token, user }`             |
+| GET    | `/api/auth/me`                | usuario  | Usuario actual                                 |
+| PATCH  | `/api/auth/me`                | usuario  | Actualizar `name` / `phone`                    |
 
 Autenticación: header `Authorization: Bearer <token>`.
 Errores: siempre `{ "error": "mensaje" }` con el código HTTP correspondiente.
+Login, registro y creación de pedidos tienen límite de intentos por IP (429).
 
 ## Entornos
 

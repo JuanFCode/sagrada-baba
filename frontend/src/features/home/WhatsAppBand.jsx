@@ -8,14 +8,14 @@ const STEPS = [
   ['Paga al recibir', 'Efectivo o transferencia, entrega discreta.'],
 ]
 
-// Banda oscura con el logo de fondo (en el lugar del localizador de tiendas del referente).
+// Banda oscura con fondo cósmico (en el lugar del localizador de tiendas del referente).
 export default function WhatsAppBand() {
   const { whatsappNumber } = useSettings()
 
   return (
     <section className="relative overflow-hidden bg-ink px-5 md:px-10 py-24 md:py-32">
-      <img src="/images/logo-premium.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-35 blur-[2px] scale-110" />
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/50 to-ink/90" />
+      <img src="/images/cosmos-hero.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/40 to-ink/90" />
       <div className="relative max-w-5xl mx-auto">
         <HomeHeading dark eyebrow="Así de fácil" title="Pide en 3 pasos" />
         <ol className="grid md:grid-cols-3 gap-4">

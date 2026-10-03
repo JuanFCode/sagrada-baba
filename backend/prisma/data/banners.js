@@ -2,9 +2,9 @@
 // `subtitle` se muestra como la etiqueta píldora verde sobre el título.
 module.exports = [
   {
-    title: 'La babosa sagrada',
-    subtitle: 'Bienvenido al ritual',
-    image: 'logo-premium.jpeg',
+    title: 'El universo es tu ritual',
+    subtitle: 'Alinea tus astros',
+    image: 'cosmos-hero.webp',
     ctaLabel: 'Ver tienda',
     ctaUrl: '/catalogo',
     sortOrder: 1,

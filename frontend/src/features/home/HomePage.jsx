@@ -10,10 +10,11 @@ import HeroCarousel from './HeroCarousel'
 import LineupSection from './LineupSection'
 import BrandMarquee from './BrandMarquee'
 import WhatsAppBand from './WhatsAppBand'
+import ZodiacSection from './ZodiacSection'
 import GreatestHits from './GreatestHits'
 import NewsletterBand from './NewsletterBand'
 
-// Inicio con la estructura del referente: hero → línea → marcas → pasos → éxitos → newsletter.
+// Inicio: hero → línea → horóscopo → éxitos → marcas → pasos → newsletter (claro/oscuro alternados).
 export default function HomePage() {
   const { hash } = useLocation()
   const categories = useCategories()
@@ -36,9 +37,10 @@ export default function HomePage() {
       <main className="font-heavy">
         <HeroCarousel banners={banners ?? []} />
         <LineupSection categories={categories} />
+        <ZodiacSection products={products ?? []} categories={categories} />
+        <GreatestHits products={products ?? []} categories={categories} />
         <BrandMarquee brands={brands} />
         <WhatsAppBand />
-        <GreatestHits products={products ?? []} categories={categories} />
         <NewsletterBand />
       </main>
       <Footer />

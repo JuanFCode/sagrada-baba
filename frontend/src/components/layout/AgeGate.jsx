@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Button from '../ui/Button'
+import Wordmark from '../brand/Wordmark'
 
 const STORAGE_KEY = 'sagrada-baba-age-ok'
 
@@ -28,25 +28,32 @@ export default function AgeGate() {
     setConfirmed(true)
   }
 
+  const pill = 'rounded-full px-6 py-3 font-heavy font-black uppercase transition-colors'
+
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-void/95 backdrop-blur-md px-6">
-      <div role="dialog" aria-modal="true" aria-labelledby="age-title" className="max-w-md w-full border border-paper/10 bg-ritual p-8 text-center">
-        <p className="font-display text-2xl text-paper">
-          SAGRADA <span className="text-brasa">BABA</span>
-        </p>
+    <div className="bg-stars fixed inset-0 z-[60] flex items-center justify-center bg-ink/95 backdrop-blur-md px-6">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="age-title"
+        className="max-w-md w-full rounded-3xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur-xl"
+      >
+        <Wordmark className="mx-auto h-28 w-auto" />
         {denied ? (
-          <p className="mt-6 text-bruma">Lo sentimos, este sitio es solo para mayores de 18 años.</p>
+          <p className="mt-6 font-heavy text-white/70">Lo sentimos, este sitio es solo para mayores de 18 años.</p>
         ) : (
           <>
-            <h2 id="age-title" className="mt-6 font-impact tracking-widest text-xl text-paper">
-              ¿ERES MAYOR DE 18 AÑOS?
+            <h2 id="age-title" className="mt-6 font-heavy font-black italic uppercase text-2xl text-white">
+              ¿Eres mayor de 18 años?
             </h2>
-            <p className="mt-3 text-sm text-bruma">Este sitio contiene productos de nicotina y vapeo para adultos.</p>
+            <p className="mt-2 font-heavy text-sm text-white/60">Este sitio contiene productos de nicotina y vapeo para adultos.</p>
             <div className="mt-8 grid grid-cols-2 gap-3">
-              <Button variant="outline" onClick={() => setDenied(true)}>
-                NO
-              </Button>
-              <Button onClick={confirm}>SÍ, SOY MAYOR</Button>
+              <button onClick={() => setDenied(true)} className={`${pill} border-2 border-white/40 text-white hover:border-white`}>
+                No
+              </button>
+              <button onClick={confirm} className={`${pill} bg-lime text-ink hover:bg-white`}>
+                Sí, soy mayor
+              </button>
             </div>
           </>
         )}

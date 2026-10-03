@@ -72,3 +72,46 @@ body {
 .animate-marquee {
   animation: marquee 30s linear infinite;
 }
+
+/* Cielo estrellado reutilizable para secciones oscuras (dos capas que titilan desfasadas).
+   Va en @layer components para que utilidades como `fixed`/`relative` sigan mandando;
+   el elemento debe tener position (relative, fixed…). */
+@layer components {
+  .bg-stars {
+    isolation: isolate;
+  }
+
+  .bg-stars::before,
+  .bg-stars::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent),
+      radial-gradient(1px 1px at 120px 80px, #fff 50%, transparent),
+      radial-gradient(1.5px 1.5px at 200px 160px, #ffe08a 50%, transparent),
+      radial-gradient(1px 1px at 60px 190px, #fff 50%, transparent),
+      radial-gradient(2px 2px at 260px 40px, #fff 50%, transparent),
+      radial-gradient(1px 1px at 300px 220px, #d8ccff 50%, transparent);
+    background-size: 320px 260px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+
+  .bg-stars::after {
+    background-size: 470px 390px;
+    background-position: 140px 90px;
+    animation-delay: -2s;
+    opacity: 0.7;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}

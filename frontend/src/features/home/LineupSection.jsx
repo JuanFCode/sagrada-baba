@@ -9,7 +9,7 @@ export default function LineupSection({ categories }) {
   return (
     <section className="bg-cloud px-5 md:px-10 py-20 md:py-28">
       <div className="max-w-7xl mx-auto">
-        <HomeHeading eyebrow="Elige tu ritual" title="La línea Sagrada" />
+        <HomeHeading eyebrow="✦ Elige tu órbita ✦" title="La línea Sagrada" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {categories.map((category) => (
             <Link
@@ -18,9 +18,9 @@ export default function LineupSection({ categories }) {
               className="group flex flex-col rounded-3xl bg-white p-4 md:p-5 shadow-[0_10px_30px_rgba(15,10,40,0.08)] hover:shadow-[0_18px_40px_rgba(107,43,217,0.22)] hover:-translate-y-1 transition-all"
             >
               <div className="aspect-square overflow-hidden rounded-2xl bg-ink">
-                {/* Sin foto propia, la categoría usa el emblema de la babosa. */}
+                {/* Sin foto propia, la categoría usa el fondo cósmico de la marca. */}
                 <img
-                  src={imageUrl(category.image || 'logo-premium.jpeg')}
+                  src={imageUrl(category.image || 'cosmos-hero.webp')}
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"

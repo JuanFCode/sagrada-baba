@@ -9,7 +9,7 @@ const SIZES = {
 export default function Logo({ size = 'md', className = '' }) {
   return (
     <Link to="/" aria-label="Sagrada Baba, inicio" className={`block ${className}`}>
-      <Wordmark className={`${SIZES[size]} w-auto drop-shadow-[0_0_14px_rgba(180,156,255,0.35)]`} />
+      <Wordmark className={`${SIZES[size]} w-auto drop-shadow-[0_0_14px_rgba(192,38,211,0.35)]`} />
     </Link>
   )
 }

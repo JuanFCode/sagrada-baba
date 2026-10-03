@@ -116,155 +116,189 @@ body {
   }
 }
 
-/* ---------- Babi, la mascota (components/brand/Babi.jsx) ---------- */
-.babi {
-  --px: 0px;
-  --py: 0px;
+/* ---------- Baba, el oráculo cósmico (components/brand/Oracle.jsx) ---------- */
+.oracle {
+  --gx: 0px;
+  --gy: 0px;
   overflow: visible;
 }
 
-.babi :where(.babi-float, .babi-shadow, .babi-eye, .babi-halo, .babi-drip, .babi-star) {
+.oracle :where(.oracle-float, .oracle-aura, .oracle-eye, .oracle-third-eye, .oracle-third-glow, .oracle-crown, .oracle-spark) {
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.babi-float {
-  animation: babi-float 4s ease-in-out infinite;
+.oracle-float {
+  animation: oracle-float 7s ease-in-out infinite;
 }
 
-.babi-shadow {
-  animation: babi-shadow 4s ease-in-out infinite;
+.oracle-aura {
+  animation: oracle-breathe 5s ease-in-out infinite;
 }
 
-.babi-eye {
-  animation: babi-blink 5.5s infinite;
-}
-
-.babi-pupil {
-  transform: translate(var(--px), var(--py));
-  transition: transform 0.15s ease-out;
-}
-
-.babi-halo {
-  animation: babi-halo 5s ease-in-out infinite;
-}
-
-.babi-star {
-  animation: babi-twinkle 2.4s ease-in-out infinite;
-}
-
-.babi-arm {
+.oracle-mandala,
+.oracle-mandala-reverse {
   transform-box: view-box;
-  transform-origin: 246px 228px;
-  animation: babi-wave 6s ease-in-out infinite;
+  transform-origin: 200px 180px;
+  animation: oracle-spin 90s linear infinite;
 }
 
-.babi:hover .babi-arm {
-  animation-duration: 1.4s;
+.oracle-mandala-reverse {
+  animation-duration: 60s;
+  animation-direction: reverse;
 }
 
-.babi-drip {
-  transform-origin: top center;
-  animation: babi-drip 3.4s ease-in infinite;
+.oracle-eye {
+  animation: oracle-blink 9s ease-in-out infinite;
 }
 
-@keyframes babi-float {
+.oracle-glint {
+  transform: translate(var(--gx), var(--gy));
+  transition: transform 0.25s ease-out;
+}
+
+.oracle-third-eye {
+  animation: oracle-third 8s ease-in-out infinite;
+}
+
+.oracle-third-glow {
+  animation: oracle-glow 8s ease-in-out infinite;
+}
+
+.oracle-crown {
+  animation: oracle-crown 7s ease-in-out infinite;
+}
+
+.oracle-earring {
+  transform-box: view-box;
+  animation: oracle-sway 4s ease-in-out infinite;
+}
+
+.oracle-smoke {
+  stroke-dasharray: 160 450;
+  animation: oracle-smoke 7s linear infinite;
+}
+
+.oracle-smoke-2 {
+  animation-delay: -2.5s;
+  animation-duration: 8s;
+}
+
+.oracle-smoke-3 {
+  stroke-dasharray: 40 200;
+  animation-duration: 5s;
+}
+
+.oracle-spark {
+  animation: oracle-spark 3.5s ease-in-out infinite;
+}
+
+@keyframes oracle-float {
   0%,
   100% {
-    transform: translateY(0) rotate(-2deg);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-18px) rotate(2deg);
+    transform: translateY(-10px);
   }
 }
 
-@keyframes babi-shadow {
+@keyframes oracle-breathe {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: scale(0.72);
-    opacity: 0.18;
-  }
-}
-
-@keyframes babi-blink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(1);
-  }
-  94% {
-    transform: scaleY(0.08);
-  }
-  96% {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes babi-halo {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-7deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(7deg);
-  }
-}
-
-@keyframes babi-twinkle {
-  0%,
-  100% {
-    transform: scale(1) rotate(0);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.25) rotate(45deg);
+    transform: scale(0.92);
     opacity: 0.75;
   }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
 }
 
-@keyframes babi-wave {
+@keyframes oracle-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oracle-blink {
   0%,
-  60%,
+  88%,
   100% {
-    transform: rotate(0);
+    transform: scaleY(1);
   }
-  66% {
-    transform: rotate(-22deg);
+  91% {
+    transform: scaleY(0.1);
   }
-  72% {
-    transform: rotate(12deg);
-  }
-  78% {
-    transform: rotate(-22deg);
-  }
-  84% {
-    transform: rotate(8deg);
+  94% {
+    transform: scaleY(1);
   }
 }
 
-@keyframes babi-drip {
-  0% {
-    transform: translateY(-14px) scale(0.2);
-    opacity: 0;
-  }
-  25% {
-    transform: translateY(-6px) scale(0.6);
-    opacity: 1;
-  }
-  55% {
-    transform: translateY(0) scale(1);
-  }
-  85% {
-    transform: translateY(40px) scale(0.9);
-    opacity: 1;
-  }
+/* El tercer ojo se cierra lento y se abre brillando */
+@keyframes oracle-third {
+  0%,
   100% {
-    transform: translateY(52px) scale(0.6);
-    opacity: 0;
+    transform: scaleY(1);
+  }
+  40%,
+  55% {
+    transform: scaleY(0.05);
+  }
+  70% {
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes oracle-glow {
+  0%,
+  35%,
+  100% {
+    opacity: 0.35;
+  }
+  70% {
+    opacity: 1;
+  }
+}
+
+@keyframes oracle-crown {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
+
+@keyframes oracle-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes oracle-smoke {
+  from {
+    stroke-dashoffset: 610;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes oracle-spark {
+  0%,
+  100% {
+    transform: scale(0.4) rotate(0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1) rotate(45deg);
+    opacity: 1;
   }
 }
 

@@ -6,7 +6,7 @@ import OrderStatusBadge from './OrderStatusBadge'
 // Se usa en confirmación, seguimiento, "mis pedidos" y el panel admin.
 export default function OrderDetails({ order, actions = null }) {
   return (
-    <article className="border border-paper/10 bg-ritual/30">
+    <article className="rounded-3xl border border-paper/10 bg-ritual/30">
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-paper/10">
         <div>
           <p className="font-impact tracking-widest text-paper text-lg">PEDIDO #{order.number}</p>

@@ -3,7 +3,11 @@
 // Las categorías las crea la migración 20261003100000_storefront.
 const prisma = require('../src/lib/prisma');
 const { serializeSpecs } = require('../src/modules/products/products.service');
-const PRODUCTS = require('./data/products');
+const PRODUCTS = [
+  ...require('./data/products'),
+  ...require('./data/sluggers-vapes'),
+  ...require('./data/sluggers-prerolls'),
+];
 const BANNERS = require('./data/banners');
 
 async function main() {
@@ -11,8 +15,14 @@ async function main() {
   for (const product of PRODUCTS) {
     const exists = await prisma.product.findUnique({ where: { slug: product.slug } });
     if (exists) continue;
+    const { images = [], ...fields } = product;
     await prisma.product.create({
-      data: { ...product, featured: Boolean(product.has3dModel), specs: serializeSpecs(product.specs) },
+      data: {
+        ...fields,
+        featured: Boolean(product.has3dModel),
+        specs: serializeSpecs(product.specs),
+        images: { create: images.map((url, sortOrder) => ({ url, sortOrder })) },
+      },
     });
     created += 1;
   }

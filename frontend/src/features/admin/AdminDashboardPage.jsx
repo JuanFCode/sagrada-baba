@@ -8,7 +8,7 @@ import AdminLayout from './AdminLayout'
 
 function StatCard({ label, value, highlight = false }) {
   return (
-    <div className="border border-paper/10 bg-ritual/30 p-5">
+    <div className="rounded-3xl border border-paper/10 bg-ritual/30 p-5">
       <p className="font-mono text-[11px] tracking-widest text-bruma uppercase">{label}</p>
       <p className={`mt-2 font-impact text-3xl tracking-wide ${highlight ? 'text-brasa' : 'text-paper'}`}>{value}</p>
     </div>
@@ -17,7 +17,7 @@ function StatCard({ label, value, highlight = false }) {
 
 function Panel({ title, children }) {
   return (
-    <section className="border border-paper/10 bg-ritual/30 p-5">
+    <section className="rounded-3xl border border-paper/10 bg-ritual/30 p-5">
       <h2 className="font-impact tracking-widest text-bruma mb-4">{title}</h2>
       {children}
     </section>

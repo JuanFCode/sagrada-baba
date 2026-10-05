@@ -110,9 +110,10 @@ export default function AdminBannersPage() {
 
       <ul className="grid sm:grid-cols-2 gap-4">
         {banners?.map((banner) => (
-          <li key={banner.id} className={`border border-paper/10 bg-ritual/30 ${banner.active ? '' : 'opacity-50'}`}>
+          <li key={banner.id} className={`rounded-3xl border border-paper/10 bg-ritual/30 ${banner.active ? '' : 'opacity-50'}`}>
             <div className="relative aspect-video overflow-hidden">
-              <img src={imageUrl(banner.image)} alt="" className="h-full w-full object-cover" />
+              {/* Banners de video: se muestra su póster (.webp con el mismo nombre) */}
+              <img src={imageUrl(banner.image).replace(/\.(mp4|webm)$/i, '.webp')} alt="" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-void to-transparent" />
               <p className="absolute bottom-3 left-4 right-4 font-impact text-3xl tracking-wide text-paper leading-none">{banner.title}</p>
             </div>

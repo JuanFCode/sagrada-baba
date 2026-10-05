@@ -113,7 +113,7 @@ export default function CheckoutPage() {
           </fieldset>
         </div>
 
-        <aside className="border border-paper/10 bg-ritual/40 p-6 flex flex-col gap-4 lg:sticky lg:top-28">
+        <aside className="rounded-3xl border border-paper/10 bg-ritual/40 p-6 flex flex-col gap-4 lg:sticky lg:top-28">
           <h2 className="font-impact tracking-widest text-paper">RESUMEN</h2>
           <ul className="divide-y divide-paper/10 text-sm">
             {items.map((item) => (

@@ -8,7 +8,7 @@ const FALLBACK_SETTINGS = {
   instagramUrl: '',
   tiktokUrl: '',
   shippingFee: 0,
-  heroCharacterImage: '',
+  heroCharacterImage: 'personaje-principal.webp',
   crewImages: [],
 }
 

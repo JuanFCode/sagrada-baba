@@ -5,8 +5,8 @@ import Catalog from './Catalog'
 export default function CatalogPage() {
   return (
     <>
-      <Header />
-      <main className="min-h-screen bg-void">
+      <Header overlay />
+      <main className="min-h-screen bg-black">
         <Catalog />
       </main>
       <Footer />

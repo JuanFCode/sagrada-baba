@@ -4,6 +4,7 @@ import { useAsync } from '../../lib/useAsync'
 import { imageUrl } from '../../lib/format'
 import Header from '../../components/layout/Header'
 import Footer from '../../components/layout/Footer'
+import SceneBanner from '../../components/layout/SceneBanner'
 import StatusMessage from '../../components/ui/StatusMessage'
 import { useCategories, useStore } from '../store/store.store'
 import { listProducts } from './products.api'
@@ -46,28 +47,13 @@ export default function CategoryPage() {
 
   return (
     <>
-      <Header />
+      <Header overlay />
       <main className="bg-void">
-        <section className="relative h-[38vh] min-h-[280px] overflow-hidden border-b border-paper/10">
-          {category?.image && (
-            <img src={imageUrl(category.image)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-void via-void/60 to-void/20" />
-          <div className="relative h-full max-w-7xl mx-auto px-5 md:px-10 flex flex-col justify-end pb-10">
-            <p className="font-mono text-xs text-bruma">
-              <Link to="/" className="hover:text-paper">
-                Inicio
-              </Link>{' '}
-              / {category?.name}
-            </p>
-            <h1 className="mt-2 font-impact text-7xl md:text-9xl tracking-wide text-paper leading-[0.85]">
-              {category?.name.toUpperCase()}
-            </h1>
-            {category?.description && <p className="mt-3 max-w-xl text-bruma text-lg">{category.description}</p>}
-          </div>
-        </section>
+        <SceneBanner eyebrow="Categoría" title={category?.name} image={category?.image ? imageUrl(category.image) : undefined}>
+          {category?.description && <p className="mt-4 max-w-xl text-white/85 text-lg font-semibold drop-shadow">{category.description}</p>}
+        </SceneBanner>
 
-        <section className="max-w-7xl mx-auto px-5 md:px-10 py-10">
+        <section className="max-w-7xl mx-auto px-5 md:px-10 pt-6 pb-16">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div className="flex flex-wrap gap-2">
               {brands.length > 1 &&
@@ -75,8 +61,8 @@ export default function CategoryPage() {
                   <button
                     key={b || 'all'}
                     onClick={() => setBrand(b)}
-                    className={`font-mono text-xs px-3 py-1.5 border ${
-                      brand === b ? 'border-brasa text-brasa' : 'border-paper/20 text-bruma hover:text-paper'
+                    className={`rounded-full font-heavy font-bold text-xs px-4 py-2 border ${
+                      brand === b ? 'border-lime bg-lime text-ink' : 'border-paper/20 text-bruma hover:text-paper'
                     }`}
                   >
                     {b || 'Todas las marcas'}
@@ -88,7 +74,7 @@ export default function CategoryPage() {
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="bg-void border border-paper/20 px-3 py-2 text-paper focus:outline-none focus:border-glow"
+                className="rounded-full bg-white/5 border border-paper/20 px-4 py-2 text-paper focus:outline-none focus:border-glow"
               >
                 {SORTS.map((option) => (
                   <option key={option.value} value={option.value}>

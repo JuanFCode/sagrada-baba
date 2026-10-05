@@ -112,7 +112,7 @@ export default function AdminOrdersPage() {
                       href={customerWhatsappUrl(order)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-impact tracking-widest text-xs px-3 py-2 border border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-void transition-colors"
+                      className="font-impact tracking-widest text-xs px-3 py-2 border border-glow/60 text-glow hover:bg-glow hover:text-white transition-colors"
                     >
                       WHATSAPP CLIENTE
                     </a>
@@ -127,7 +127,7 @@ export default function AdminOrdersPage() {
             <li key={order.id}>
               <button
                 onClick={() => setExpanded(order.id)}
-                className="w-full flex flex-wrap items-center gap-x-6 gap-y-1 p-4 text-left border border-paper/10 bg-ritual/30 hover:border-paper/30 transition-colors"
+                className="w-full flex flex-wrap items-center gap-x-6 gap-y-1 p-4 text-left rounded-3xl border border-paper/10 bg-ritual/30 hover:border-paper/30 transition-colors"
               >
                 <span className="font-impact tracking-widest text-paper">#{order.number}</span>
                 <OrderStatusBadge status={order.status} />

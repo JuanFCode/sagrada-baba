@@ -22,7 +22,7 @@ export default function OrderConfirmationPage() {
           href={whatsappUrl(whatsappNumber, orderWhatsappMessage(order))}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-impact tracking-widest text-center bg-[#25D366] text-void px-6 py-4 hover:brightness-110 transition"
+          className="rounded-full font-heavy font-extrabold uppercase text-center bg-glow text-white px-6 py-4 shadow-lg hover:brightness-110 transition"
         >
           ENVIAR PEDIDO POR WHATSAPP
         </a>

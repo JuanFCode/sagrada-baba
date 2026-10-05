@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Wordmark from '../brand/Wordmark'
-import Astronaut from '../brand/Astronaut'
 
 const STORAGE_KEY = 'sagrada-baba-age-ok'
 
@@ -39,8 +38,7 @@ export default function AgeGate() {
         aria-labelledby="age-title"
         className="max-w-md w-full rounded-3xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur-xl"
       >
-        <Astronaut className="mx-auto -mt-32 h-44 w-auto" />
-        <Wordmark tagline className="mx-auto mt-4 w-full max-w-xs h-auto text-white/80" />
+        <Wordmark tagline className="mx-auto w-full max-w-xs text-white/80" />
         {denied ? (
           <p className="mt-6 font-heavy text-white/70">Lo sentimos, este sitio es solo para mayores de 18 años.</p>
         ) : (

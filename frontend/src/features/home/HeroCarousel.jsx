@@ -5,6 +5,42 @@ import HeroCrew from './HeroCrew'
 
 const AUTOPLAY_MS = 7000
 const WORD_STAGGER_MS = 90
+const VIDEO_RE = /\.(mp4|webm)$/i
+
+// Fondo del banner: imagen, o video (mp4/webm) en bucle y sin sonido. El póster del
+// video es la imagen .webp con el mismo nombre. Al activarse el slide arranca desde 0
+// y reporta su duración para que el autoplay espere a que termine.
+function BannerMedia({ src, active, onDuration }) {
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    if (active) {
+      video.currentTime = 0
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }, [active])
+
+  const className = `h-full w-full object-cover transition-transform duration-[8000ms] ease-out ${active ? 'scale-105' : 'scale-100'}`
+  if (!VIDEO_RE.test(src)) return <img src={src} alt="" className={className} />
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      poster={src.replace(VIDEO_RE, '.webp')}
+      muted
+      loop
+      playsInline
+      preload={active ? 'auto' : 'metadata'}
+      onLoadedMetadata={(event) => onDuration(event.currentTarget.duration * 1000)}
+      className={className}
+    />
+  )
+}
 
 function CtaButton({ banner, delay }) {
   if (!banner.ctaLabel || !banner.ctaUrl) return null
@@ -58,19 +94,22 @@ function AnimatedTitle({ text }) {
 }
 
 // Hero a pantalla completa con banners administrables.
-// - `subtitle` se muestra como etiqueta píldora; `showMascot` agrega los personajes (platillo + astronauta).
+// - `subtitle` se muestra como etiqueta píldora; `showMascot` agrega la escena animada (logo + personaje + niebla).
 // - Parallax: el fondo y los personajes se desplazan en sentidos opuestos siguiendo el puntero.
 export default function HeroCarousel({ banners }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [durations, setDurations] = useState({})
   const sectionRef = useRef(null)
   const count = banners.length
+  // Los videos se quedan lo que duran; las imágenes, AUTOPLAY_MS.
+  const slideMs = Math.max(AUTOPLAY_MS, durations[banners[index]?.id] ?? 0)
 
   useEffect(() => {
     if (count < 2 || paused) return
-    const timer = setInterval(() => setIndex((i) => (i + 1) % count), AUTOPLAY_MS)
-    return () => clearInterval(timer)
-  }, [count, paused])
+    const timer = setTimeout(() => setIndex((i) => (i + 1) % count), slideMs)
+    return () => clearTimeout(timer)
+  }, [count, paused, index, slideMs])
 
   function handlePointerMove(event) {
     const section = sectionRef.current
@@ -103,20 +142,23 @@ export default function HeroCarousel({ banners }) {
           >
             {/* Fondo con parallax suave */}
             <div className="absolute -inset-8 transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-16px))]">
-              <img
+              <BannerMedia
                 src={imageUrl(banner.image)}
-                alt=""
-                className={`h-full w-full object-cover transition-transform duration-[8000ms] ease-out ${active ? 'scale-105' : 'scale-100'}`}
+                active={active}
+                onDuration={(ms) => setDurations((prev) => ({ ...prev, [banner.id]: ms }))}
               />
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/30" />
 
             {banner.showMascot && <HeroCrew />}
 
-            <div className="absolute inset-x-0 bottom-0 z-10 px-6 md:px-16 lg:px-24 pb-16 md:pb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+            <div className={`absolute inset-x-0 bottom-0 z-10 px-6 md:px-16 lg:px-24 pb-16 md:pb-20 flex flex-col gap-8 ${
+                // Con escena, el botón va bajo el título para dejar libre al personaje (derecha).
+                banner.showMascot ? 'md:gap-6' : 'md:flex-row md:items-end md:justify-between'
+              }`}>
               <div>
                 {banner.subtitle && (
-                  <span className="hero-item inline-block -skew-x-6 rounded-lg bg-gradient-to-r from-lime via-lime to-yellow-300 px-4 md:px-5 py-1.5 font-heavy font-black italic uppercase text-base md:text-2xl text-ink shadow-lg">
+                  <span className="hero-item inline-block -skew-x-6 rounded-lg bg-gradient-to-r from-lime via-lime to-fuchsia-300 px-4 md:px-5 py-1.5 font-heavy font-black italic uppercase text-base md:text-2xl text-ink shadow-lg">
                     {banner.subtitle}
                   </span>
                 )}
@@ -147,7 +189,7 @@ export default function HeroCarousel({ banners }) {
                   <span
                     key={`${index}-${paused}`}
                     className={`absolute inset-y-0 left-0 bg-white ${paused ? 'w-full' : 'w-0 animate-[hero-progress_linear_forwards]'}`}
-                    style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                    style={{ animationDuration: `${slideMs}ms` }}
                   />
                 )}
               </button>

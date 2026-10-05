@@ -9,8 +9,8 @@ const DEFAULTS = {
   instagramUrl: '',
   tiktokUrl: '',
   shippingFee: 0,
-  // Imagen PNG (fondo transparente) del personaje del hero. Vacío = astronauta vectorial.
-  heroCharacterImage: '',
+  // Imagen PNG/WebP (fondo transparente) del personaje del hero. Vacío = astronauta vectorial.
+  heroCharacterImage: 'personaje-principal.webp',
   // Hasta 3 personajes (PNG/WebP transparentes) para la sección "La tripulación" del inicio.
   crewImages: [],
 };

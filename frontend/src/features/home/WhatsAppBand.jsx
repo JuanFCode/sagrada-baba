@@ -33,7 +33,7 @@ export default function WhatsAppBand() {
             href={whatsappUrl(whatsappNumber, 'Hola! Quiero hacer un pedido.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full bg-[#25D366] px-10 py-4 font-heavy font-black uppercase text-lg text-ink shadow-xl hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-3 rounded-full bg-glow px-10 py-4 font-heavy font-black uppercase text-lg text-white shadow-xl hover:scale-105 transition-transform"
           >
             Escríbenos por WhatsApp
           </a>

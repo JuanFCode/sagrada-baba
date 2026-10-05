@@ -4,7 +4,7 @@ export const ORDER_STATUS = {
   PENDING: { label: 'Pendiente', className: 'text-resina border-resina/40' },
   CONFIRMED: { label: 'Confirmado', className: 'text-glow border-glow/50' },
   SHIPPED: { label: 'En camino', className: 'text-paper border-paper/40' },
-  DELIVERED: { label: 'Entregado', className: 'text-emerald-400 border-emerald-400/40' },
+  DELIVERED: { label: 'Entregado', className: 'text-sky-300 border-sky-300/40' },
   CANCELLED: { label: 'Cancelado', className: 'text-bruma border-bruma/30 line-through' },
 }
 

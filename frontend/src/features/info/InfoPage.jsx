@@ -11,7 +11,7 @@ const SCHEDULE = [
 
 function Block({ title, children }) {
   return (
-    <section className="border border-paper/10 bg-ritual/30 p-6 md:p-8">
+    <section className="rounded-3xl border border-paper/10 bg-ritual/30 p-6 md:p-8">
       <h2 className="font-impact text-3xl tracking-wide text-brasa">{title}</h2>
       <div className="mt-3 text-bruma leading-relaxed">{children}</div>
     </section>
@@ -58,7 +58,7 @@ export default function InfoPage() {
         href={whatsappUrl(whatsappNumber, 'Hola! Tengo una pregunta.')}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-10 inline-block font-impact tracking-widest text-lg bg-[#25D366] text-void px-8 py-4 hover:brightness-110"
+        className="mt-10 inline-block rounded-full font-heavy font-extrabold uppercase text-base bg-glow text-white px-8 py-4 shadow-lg hover:brightness-110"
       >
         ESCRÍBENOS POR WHATSAPP
       </a>

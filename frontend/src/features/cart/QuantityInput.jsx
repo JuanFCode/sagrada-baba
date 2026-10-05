@@ -1,7 +1,7 @@
 export default function QuantityInput({ value, onChange, max }) {
   const button = 'h-9 w-9 flex items-center justify-center text-paper hover:text-brasa disabled:opacity-30'
   return (
-    <div className="inline-flex items-center border border-paper/20 font-mono">
+    <div className="inline-flex items-center rounded-full border border-paper/20 px-1 font-mono">
       <button type="button" aria-label="Quitar uno" className={button} onClick={() => onChange(value - 1)}>
         −
       </button>

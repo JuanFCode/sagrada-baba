@@ -3,77 +3,176 @@ import { useSearchParams } from 'react-router-dom'
 import { useAsync } from '../../lib/useAsync'
 import StatusMessage from '../../components/ui/StatusMessage'
 import { useCategories } from '../store/store.store'
-import SectionTitle from '../home/SectionTitle'
 import { listProducts } from './products.api'
 import ProductGrid from './ProductGrid'
 
 const ALL = ''
+const STRAINS = ['HYBRID', 'INDICA', 'SATIVA']
 
-// Catálogo completo (/catalogo): pestañas por categoría + búsqueda por nombre o marca.
+const SORTS = {
+  default: { label: 'Destacados', compare: null },
+  price_asc: { label: 'Precio: menor a mayor', compare: (a, b) => a.price - b.price },
+  price_desc: { label: 'Precio: mayor a menor', compare: (a, b) => b.price - a.price },
+  name: { label: 'Nombre (A-Z)', compare: (a, b) => a.name.localeCompare(b.name, 'es') },
+}
+
+const pill = 'rounded-full border font-heavy font-extrabold uppercase text-sm px-5 py-2.5 transition-colors'
+const pillOff = 'border-white/70 text-white hover:border-lime hover:text-lime'
+const pillOn = 'border-white bg-white text-ink italic'
+
+// Catálogo completo (/catalogo), estilo "lineup": título centrado, pestañas por
+// categoría, contador de resultados y panel de filtros (búsqueda, tipo, marca y orden).
 export default function Catalog() {
   const categories = useCategories()
   const [activeCategory, setActiveCategory] = useState(ALL)
   const [query, setQuery] = useState('')
-  const { data: allProducts, loading, error, reload } = useAsync(listProducts)
+  const [brand, setBrand] = useState('')
+  const [strain, setStrain] = useState('')
+  const [sort, setSort] = useState('default')
   const [searchParams] = useSearchParams()
+  const [filtersOpen, setFiltersOpen] = useState(searchParams.has('buscar'))
+  const { data: allProducts, loading, error, reload } = useAsync(listProducts)
   const searchRef = useRef(null)
 
-  // /catalogo?buscar=1 (lupa del header) enfoca el buscador.
+  // /catalogo?buscar=1 (lupa del header) abre los filtros y enfoca el buscador.
   useEffect(() => {
-    if (searchParams.has('buscar')) searchRef.current?.focus()
+    if (searchParams.has('buscar')) {
+      setFiltersOpen(true)
+      searchRef.current?.focus()
+    }
   }, [searchParams])
+
+  const brands = useMemo(
+    () => [...new Set((allProducts ?? []).map((p) => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')),
+    [allProducts]
+  )
 
   const products = useMemo(() => {
     const term = query.trim().toLowerCase()
-    return (allProducts ?? []).filter((product) =>
-      term
-        ? `${product.name} ${product.brand ?? ''}`.toLowerCase().includes(term)
-        : activeCategory === ALL || product.category === activeCategory
+    const filtered = (allProducts ?? []).filter(
+      (product) =>
+        (activeCategory === ALL || product.category === activeCategory) &&
+        (!brand || product.brand === brand) &&
+        (!strain || product.tag === strain) &&
+        (!term || `${product.name} ${product.brand ?? ''}`.toLowerCase().includes(term))
     )
-  }, [allProducts, activeCategory, query])
+    const { compare } = SORTS[sort]
+    return compare ? [...filtered].sort(compare) : filtered
+  }, [allProducts, activeCategory, brand, strain, query, sort])
 
   const tabs = [{ slug: ALL, name: 'Todo' }, ...categories]
+  const activeFilters = [query.trim(), brand, strain, sort !== 'default'].filter(Boolean).length
 
   return (
-    <section className="px-5 md:px-10 py-16 md:py-20">
+    <section className="px-5 md:px-10 pt-32 md:pt-40 pb-20 md:pb-28">
       <div className="max-w-7xl mx-auto">
-        <SectionTitle eyebrow="LA TIENDA" title="TODO EL CATÁLOGO" />
+        <h1 className="text-center font-space uppercase text-white text-4xl sm:text-5xl md:text-7xl leading-none">
+          Conoce el lineup
+        </h1>
 
-        <div className="flex flex-col lg:flex-row lg:items-center gap-4 mb-10">
-          <div className="flex flex-wrap gap-2 flex-1">
+        <div className="mt-12 md:mt-16 flex flex-col lg:flex-row lg:items-center gap-5">
+          <div className="flex flex-wrap gap-2 md:gap-3 flex-1">
             {tabs.map((tab) => (
-              <button
-                key={tab.slug}
-                onClick={() => {
-                  setActiveCategory(tab.slug)
-                  setQuery('')
-                }}
-                className={`font-impact text-base tracking-widest px-5 py-2 border transition-colors ${
-                  !query && activeCategory === tab.slug
-                    ? 'border-brasa bg-brasa text-void'
-                    : 'border-paper/20 text-bruma hover:border-paper/50 hover:text-paper'
-                }`}
-              >
-                {tab.name.toUpperCase()}
+              <button key={tab.slug} onClick={() => setActiveCategory(tab.slug)} className={`${pill} ${activeCategory === tab.slug ? pillOn : pillOff}`}>
+                {tab.name}
               </button>
             ))}
           </div>
-          <input
-            ref={searchRef}
-            type="search"
-            placeholder="Buscar producto o marca…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full lg:w-80 bg-void border border-paper/20 px-4 py-3 text-paper focus:outline-none focus:border-glow"
-          />
+          <div className="flex items-center justify-between lg:justify-end gap-5 md:gap-6">
+            {allProducts && (
+              <p className="font-space uppercase text-white text-lg md:text-xl tracking-widest whitespace-nowrap" aria-live="polite">
+                {products.length} {products.length === 1 ? 'resultado' : 'resultados'}
+              </p>
+            )}
+            <button
+              onClick={() => setFiltersOpen((open) => !open)}
+              aria-expanded={filtersOpen}
+              className={`${pill} ${filtersOpen ? pillOn : pillOff}`}
+            >
+              Filtros{activeFilters > 0 && ` (${activeFilters})`}
+            </button>
+          </div>
         </div>
 
-        <StatusMessage loading={loading} error={error} onRetry={reload} loadingText="Cargando catálogo…" />
-        {allProducts && products.length === 0 && (
-          <p className="text-bruma">{query ? `No encontramos productos con “${query}”.` : 'No hay productos en esta categoría.'}</p>
+        {filtersOpen && (
+          <div className="mt-6 grid gap-5 rounded-3xl border border-white/20 bg-white/5 p-5 md:p-6 md:grid-cols-[1fr_auto] md:items-end">
+            <div className="flex flex-col gap-4">
+              <input
+                ref={searchRef}
+                type="search"
+                placeholder="Buscar producto o marca…"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="w-full rounded-full bg-black/40 border border-white/30 px-5 py-3 text-white placeholder:text-bruma focus:outline-none focus:border-lime"
+              />
+              <div className="flex flex-wrap gap-2">
+                {['', ...STRAINS].map((s) => (
+                  <button
+                    key={s || 'all'}
+                    onClick={() => setStrain(s)}
+                    className={`rounded-full border px-4 py-1.5 font-heavy font-extrabold uppercase text-xs ${
+                      strain === s ? 'border-white bg-white text-ink italic' : 'border-white/30 text-bruma hover:text-white'
+                    }`}
+                  >
+                    {s || 'Todos los tipos'}
+                  </button>
+                ))}
+              </div>
+              {brands.length > 1 && (
+                <div className="flex flex-wrap gap-2">
+                  {['', ...brands].map((b) => (
+                    <button
+                      key={b || 'all'}
+                      onClick={() => setBrand(b)}
+                      className={`rounded-full border px-4 py-1.5 font-heavy font-bold text-xs ${
+                        brand === b ? 'border-lime bg-lime text-ink' : 'border-white/30 text-bruma hover:text-white'
+                      }`}
+                    >
+                      {b || 'Todas las marcas'}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-3 font-heavy font-bold text-xs uppercase text-bruma">
+                Ordenar
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value)}
+                  className="rounded-full bg-black/40 border border-white/30 px-4 py-2.5 text-white normal-case focus:outline-none focus:border-lime"
+                >
+                  {Object.entries(SORTS).map(([value, option]) => (
+                    <option key={value} value={value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {activeFilters > 0 && (
+                <button
+                  onClick={() => {
+                    setQuery('')
+                    setBrand('')
+                    setStrain('')
+                    setSort('default')
+                  }}
+                  className="font-heavy font-bold text-xs uppercase text-lime hover:text-white"
+                >
+                  Limpiar
+                </button>
+              )}
+            </div>
+          </div>
         )}
 
-        <ProductGrid products={products} />
+        <div className="mt-10 md:mt-14">
+          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText="Cargando catálogo…" />
+          {allProducts && products.length === 0 && (
+            <p className="text-bruma">{query ? `No encontramos productos con “${query}”.` : 'No hay productos con estos filtros.'}</p>
+          )}
+          <ProductGrid products={products} />
+        </div>
       </div>
     </section>
   )

@@ -6,9 +6,9 @@ export default function Logo({ size = 'md', className = '' }) {
   return (
     <Link to="/" aria-label="Sagrada Baba, inicio" className={`block ${className}`}>
       {size === 'lg' ? (
-        <Wordmark tagline className="h-24 w-auto text-white/80" />
+        <Wordmark tagline className="w-48 text-white/80" />
       ) : (
-        <Wordmark className="h-10 md:h-12 w-auto" />
+        <Wordmark className="h-12 md:h-14 w-auto" />
       )}
     </Link>
   )

@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { formatPrice } from '../../lib/format'
+import { formatPrice, imageUrl } from '../../lib/format'
 import Button from '../../components/ui/Button'
 import ProductImage from '../catalog/ProductImage'
-import Ufo from '../../components/brand/Ufo'
+import { useSettings } from '../store/store.store'
 import QuantityInput from './QuantityInput'
 import { MAX_QUANTITY, selectSubtotal, useCartStore } from './cart.store'
 
@@ -11,6 +11,7 @@ export default function CartDrawer() {
   const navigate = useNavigate()
   const { items, isOpen, close, setQuantity, remove } = useCartStore()
   const subtotal = useCartStore(selectSubtotal)
+  const { heroCharacterImage } = useSettings()
 
   useEffect(() => {
     if (!isOpen) return
@@ -36,18 +37,22 @@ export default function CartDrawer() {
         className="relative h-full w-full max-w-md bg-ritual border-l border-paper/10 flex flex-col"
       >
         <header className="flex items-center justify-between px-6 py-5 border-b border-paper/10">
-          <h2 className="font-display text-xl text-paper">Tu carrito</h2>
-          <button onClick={close} className="font-mono text-sm text-bruma hover:text-paper">
+          <h2 className="font-impact text-xl text-paper">Tu carrito</h2>
+          <button onClick={close} className="font-heavy font-bold text-xs text-bruma hover:text-paper">
             CERRAR ✕
           </button>
         </header>
 
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-4 px-6 text-center">
-            <Ufo className="h-40 w-auto" />
-            <p className="text-bruma">Tu carrito está vacío. El platillo espera algo para abducir.</p>
-            <Link to="/catalogo" onClick={close} className="font-impact tracking-widest text-sm text-resina hover:text-paper">
-              VER CATÁLOGO
+            <img src={imageUrl(heroCharacterImage || 'personaje-principal.webp')} alt="" className="ritual-float h-48 w-auto drop-shadow-[0_18px_20px_rgba(0,0,0,0.4)]" />
+            <p className="text-bruma">Tu carrito está vacío. Arma tu ritual.</p>
+            <Link
+              to="/catalogo"
+              onClick={close}
+              className="rounded-full bg-lime px-6 py-3 font-heavy font-extrabold uppercase text-sm text-ink hover:bg-white transition-colors"
+            >
+              Ver catálogo
             </Link>
           </div>
         ) : (
@@ -55,7 +60,7 @@ export default function CartDrawer() {
             <ul className="flex-1 overflow-y-auto divide-y divide-paper/10">
               {items.map((item) => (
                 <li key={item.slug} className="flex gap-4 px-6 py-4">
-                  <div className="h-20 w-20 shrink-0 flex items-center justify-center overflow-hidden bg-void">
+                  <div className="h-20 w-20 shrink-0 flex items-center justify-center overflow-hidden rounded-2xl bg-void">
                     <ProductImage product={item} className="h-full w-full object-cover" emojiClassName="text-3xl" />
                   </div>
                   <div className="flex-1 min-w-0">

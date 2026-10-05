@@ -1,32 +1,50 @@
 import { imageUrl } from '../../lib/format'
-import Astronaut from '../../components/brand/Astronaut'
-import Ufo from '../../components/brand/Ufo'
+import Wordmark from '../../components/brand/Wordmark'
+import SceneFog from '../../components/brand/SceneFog'
 import { useSettings } from '../store/store.store'
 
-// Personajes del hero: platillo volador abduciendo un vape + astronauta a la deriva.
-// Si en Ajustes hay una imagen de personaje (PNG/WebP transparente, ej. un render 3D),
-// reemplaza al astronauta vectorial y recibe la misma animación.
+// Escena animada del hero (banners con `showMascot`), inspirada en el video de la marca:
+// el logo flota arriba, el personaje (Ajustes → Personaje del inicio) se balancea
+// fumando de la pipa y la niebla se arremolina por el suelo.
 // Cada capa tiene su propia intensidad de parallax (variables --mx/--my del hero).
+const PIPE_PUFFS = [0, 1, 2, 3, 4, 5]
+
 export default function HeroCrew() {
   const { heroCharacterImage } = useSettings()
 
   return (
     <>
-      <div className="absolute right-[4%] top-[17%] h-[30vh] md:left-[50%] md:right-auto md:top-[13%] md:h-[46vh] aspect-[340/420] transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*36px),calc(var(--my)*24px))]">
-        <div className="hero-pop h-full" style={{ animationDelay: '450ms' }}>
-          <Ufo className="h-full w-full drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]" />
+      {/* Logo flotante */}
+      <div className="absolute inset-x-0 top-[13%] md:top-[11%] flex justify-center transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-10px))]">
+        <div className="hero-drop w-[86vw] max-w-[620px] md:w-[46vw] md:max-w-[min(780px,90vh)]">
+          <div className="ritual-float">
+            <Wordmark className="w-full h-auto drop-shadow-[0_24px_30px_rgba(60,20,90,0.35)]" />
+          </div>
         </div>
       </div>
 
-      <div className="absolute left-[2%] top-[34%] h-[26vh] md:left-[24%] md:top-[22%] md:h-[38vh] aspect-[320/380] transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*18px),calc(var(--my)*12px))]">
-        <div className="hero-pop h-full" style={{ animationDelay: '700ms' }}>
-          {heroCharacterImage ? (
-            <img src={imageUrl(heroCharacterImage)} alt="" className="astro-drift-img h-full w-full object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]" />
-          ) : (
-            <Astronaut className="h-full w-full drop-shadow-[0_18px_30px_rgba(0,0,0,0.45)]" />
-          )}
+      {/* Personaje con humo de la pipa */}
+      {heroCharacterImage && (
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-[36%] h-[32%] md:left-auto md:translate-x-0 md:right-[8%] md:bottom-[4%] md:h-[60%] aspect-[900/1371] transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*26px),calc(var(--my)*14px))]">
+          <div className="hero-rise-in h-full">
+            <div className="ritual-sway relative h-full">
+              <span className="absolute left-[9.6%] top-[42%] w-[45%] aspect-square -translate-x-1/2 -translate-y-full" aria-hidden="true">
+                {PIPE_PUFFS.map((i) => (
+                  <span key={i} className="pipe-puff" style={{ animationDelay: `${i * 0.6}s` }} />
+                ))}
+              </span>
+              <img
+                src={imageUrl(heroCharacterImage)}
+                alt=""
+                className="relative h-full w-full object-contain drop-shadow-[0_24px_24px_rgba(20,30,40,0.35)]"
+              />
+            </div>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Niebla que se arremolina por el suelo */}
+      <SceneFog />
     </>
   )
 }

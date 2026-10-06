@@ -6,7 +6,7 @@ export default function Wordmark({ className = '', tagline = false }) {
       src="/images/logo-sagrada-baba.webp"
       alt="Sagrada Baba"
       width="1200"
-      height="567"
+      height="563"
       className={tagline ? 'w-full h-auto' : className}
     />
   )

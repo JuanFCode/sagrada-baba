@@ -67,11 +67,6 @@ export default function Footer() {
 
         <Column title="Ayuda">
           <li>
-            <Link to="/seguimiento" className={linkClass}>
-              Rastrear pedido
-            </Link>
-          </li>
-          <li>
             <Link to="/info" className={linkClass}>
               Pagos y entregas
             </Link>

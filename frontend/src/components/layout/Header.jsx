@@ -112,9 +112,6 @@ export default function Header({ overlay = false }) {
             Lo más pedido
           </Link>
           <CatalogDropdown categories={categories} />
-          <NavLink to="/seguimiento" className={navItem}>
-            Rastrear pedido
-          </NavLink>
           <NavLink to="/info" className={navItem}>
             Info
           </NavLink>
@@ -153,9 +150,6 @@ export default function Header({ overlay = false }) {
               {category.name}
             </Link>
           ))}
-          <Link to="/seguimiento" className="font-heavy font-black italic uppercase text-2xl text-white">
-            Rastrear pedido
-          </Link>
           <Link to="/info" className="font-heavy font-black italic uppercase text-2xl text-white">
             Info
           </Link>

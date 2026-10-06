@@ -74,6 +74,11 @@ export default function Footer() {
             </Link>
           </li>
           <li>
+            <Link to="/seguimiento" className={linkClass}>
+              {t('footer.track')}
+            </Link>
+          </li>
+          <li>
             <Link to={isAuthenticated ? '/mis-pedidos' : '/login'} className={linkClass}>
               {isAuthenticated ? t('footer.myOrders') : t('footer.signIn')}
             </Link>

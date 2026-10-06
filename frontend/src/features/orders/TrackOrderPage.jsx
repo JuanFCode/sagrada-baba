@@ -4,12 +4,14 @@ import TextField from '../../components/ui/TextField'
 import Button from '../../components/ui/Button'
 import { trackOrder } from './orders.api'
 import OrderDetails from './OrderDetails'
+import { useT } from '../../i18n/useT'
 
 export default function TrackOrderPage() {
   const [values, setValues] = useState({ number: '', phone: '' })
   const [order, setOrder] = useState(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const { t } = useT()
 
   function handleChange(event) {
     setValues((prev) => ({ ...prev, [event.target.name]: event.target.value }))
@@ -30,12 +32,12 @@ export default function TrackOrderPage() {
   }
 
   return (
-    <PageLayout eyebrow="SEGUIMIENTO" title="¿Dónde está mi pedido?" width="md">
+    <PageLayout eyebrow={t('track.eyebrow')} title={t('track.title')} width="md">
       <form onSubmit={handleSubmit} className="grid sm:grid-cols-[1fr_1fr_auto] gap-4 items-end mb-10">
-        <TextField label="Número de pedido" name="number" inputMode="numeric" placeholder="1001" required value={values.number} onChange={handleChange} />
-        <TextField label="Celular del pedido" name="phone" type="tel" placeholder="300 123 4567" required value={values.phone} onChange={handleChange} />
+        <TextField label={t('track.number')} name="number" inputMode="numeric" placeholder="1001" required value={values.number} onChange={handleChange} />
+        <TextField label={t('track.phone')} name="phone" type="tel" placeholder="300 123 4567" required value={values.phone} onChange={handleChange} />
         <Button type="submit" disabled={loading}>
-          {loading ? 'BUSCANDO…' : 'BUSCAR'}
+          {loading ? t('track.searching') : t('track.search')}
         </Button>
       </form>
 

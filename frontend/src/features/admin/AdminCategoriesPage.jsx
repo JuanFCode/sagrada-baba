@@ -18,6 +18,8 @@ function CategoryForm({ category, onClose, onSaved }) {
     name: category?.name ?? '',
     slug: '',
     description: category?.description ?? '',
+    nameEn: category?.nameEn ?? '',
+    descriptionEn: category?.descriptionEn ?? '',
     image: category?.image ?? '',
     sortOrder: category?.sortOrder ?? 0,
     active: category?.active ?? true,
@@ -62,6 +64,10 @@ function CategoryForm({ category, onClose, onSaved }) {
           />
         )}
         <TextField label="Descripción" name="description" as="textarea" rows={2} value={values.description} onChange={handleChange} />
+        <div className="grid sm:grid-cols-2 gap-4">
+          <TextField label="Name (English)" name="nameEn" placeholder="Vacío = igual al español" value={values.nameEn} onChange={handleChange} />
+          <TextField label="Description (English)" name="descriptionEn" value={values.descriptionEn} onChange={handleChange} />
+        </div>
         <ImageUploader label="Imagen" value={values.image} onChange={(image) => setValues((prev) => ({ ...prev, image }))} aspect="aspect-video" />
         <label className="flex items-center gap-3 text-paper cursor-pointer">
           <input type="checkbox" name="active" checked={values.active} onChange={handleChange} className="accent-glow h-4 w-4" />

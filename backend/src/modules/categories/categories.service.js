@@ -7,6 +7,8 @@ const { optionalText, requiredText, sortOrder } = require('../../lib/schemas');
 const categorySchema = z.object({
   name: requiredText('El nombre', 60),
   description: optionalText(300),
+  nameEn: optionalText(60),
+  descriptionEn: optionalText(300),
   image: optionalText(500),
   sortOrder,
   active: z.boolean().optional(),

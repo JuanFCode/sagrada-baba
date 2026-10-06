@@ -3,10 +3,12 @@ import { formatPrice } from '../../lib/format'
 import ProductImage from '../catalog/ProductImage'
 import { discountPercent } from '../catalog/pricing'
 import { useCartStore } from '../cart/cart.store'
+import { useT } from '../../i18n/useT'
 
 // Tarjeta clara de producto para el inicio: badge de categoría, foto, nombre, precio y botón redondo.
 export default function HitCard({ product, categoryName }) {
   const add = useCartStore((state) => state.add)
+  const { t, tx } = useT()
   const soldOut = product.stock === 0
   const discount = discountPercent(product)
 
@@ -30,7 +32,7 @@ export default function HitCard({ product, categoryName }) {
             </span>
           )}
         </div>
-        <h3 className="mt-4 px-1 font-heavy font-black uppercase text-base md:text-lg text-ink leading-tight tracking-tight">{product.name}</h3>
+        <h3 className="mt-4 px-1 font-heavy font-black uppercase text-base md:text-lg text-ink leading-tight tracking-tight">{tx(product, 'name')}</h3>
       </Link>
       <div className="mt-auto pt-2 px-1 flex items-center justify-between gap-2">
         <p className="font-heavy">
@@ -40,7 +42,7 @@ export default function HitCard({ product, categoryName }) {
         <button
           onClick={() => add(product)}
           disabled={soldOut}
-          aria-label={soldOut ? 'Agotado' : `Agregar ${product.name} al carrito`}
+          aria-label={soldOut ? t('hit.soldOut') : t('card.addAria', { name: tx(product, 'name') })}
           className="h-10 w-10 shrink-0 rounded-full bg-ink text-white font-heavy font-black text-xl flex items-center justify-center hover:bg-cosmos disabled:bg-zinc-300 transition-colors"
         >
           {soldOut ? '×' : '+'}

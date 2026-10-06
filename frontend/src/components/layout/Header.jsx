@@ -6,6 +6,8 @@ import CartButton from '../../features/cart/CartButton'
 import { useCategories, useSettings } from '../../features/store/store.store'
 import AnnouncementBar from './AnnouncementBar'
 import Logo from './Logo'
+import LangToggle from '../../i18n/LangToggle'
+import { useT } from '../../i18n/useT'
 
 const navItem = 'font-heavy font-extrabold uppercase text-[15px] tracking-tight text-white hover:text-lime transition-colors'
 
@@ -18,6 +20,7 @@ function Chevron() {
 }
 
 function CatalogDropdown({ categories }) {
+  const { t, tx } = useT()
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -31,7 +34,7 @@ function CatalogDropdown({ categories }) {
   return (
     <div ref={ref} className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <button className={`${navItem} flex items-center gap-1`} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        Catálogo <Chevron />
+        {t('nav.catalog')} <Chevron />
       </button>
       {open && (
         <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 z-50">
@@ -43,11 +46,11 @@ function CatalogDropdown({ categories }) {
                 onClick={() => setOpen(false)}
                 className="block rounded-xl px-4 py-2.5 font-heavy font-bold text-ink hover:bg-cloud"
               >
-                {category.name}
+                {tx(category, 'name')}
               </Link>
             ))}
             <Link to="/catalogo" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-2.5 font-heavy font-extrabold text-cosmos hover:bg-cloud">
-              Ver todo →
+              {t('nav.viewAll')}
             </Link>
           </div>
         </div>
@@ -58,6 +61,7 @@ function CatalogDropdown({ categories }) {
 
 // overlay: transparente sobre el hero (inicio) y oscuro al hacer scroll. Si no, oscuro fijo arriba.
 export default function Header({ overlay = false }) {
+  const { t, tx } = useT()
   const categories = useCategories()
   const { whatsappNumber } = useSettings()
   const { isAuthenticated, user } = useAuthStore()
@@ -77,7 +81,7 @@ export default function Header({ overlay = false }) {
   }, [overlay])
 
   const solid = !overlay || scrolled || menuOpen
-  const contact = whatsappUrl(whatsappNumber, 'Hola! Quiero hacer un pedido.')
+  const contact = whatsappUrl(whatsappNumber, t('wa.order'))
 
   return (
     <header className={`${overlay ? 'fixed' : 'sticky'} top-0 inset-x-0 z-40`}>
@@ -90,7 +94,7 @@ export default function Header({ overlay = false }) {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Menú"
+            aria-label={t('nav.menu')}
             aria-expanded={menuOpen}
             className="xl:hidden h-10 w-10 flex flex-col items-center justify-center gap-1.5"
           >
@@ -103,25 +107,26 @@ export default function Header({ overlay = false }) {
 
         <nav className="hidden xl:flex items-center gap-7">
           <NavLink to="/catalogo" className={navItem}>
-            Tienda
+            {t('nav.shop')}
           </NavLink>
           <Link
             to="/#exitos"
             className="font-heavy font-black italic uppercase text-[15px] bg-white text-ink px-3 py-1 rounded-md -skew-x-6 hover:bg-lime transition-colors"
           >
-            Lo más pedido
+            {t('nav.bestsellers')}
           </Link>
           <CatalogDropdown categories={categories} />
           <NavLink to="/info" className={navItem}>
-            Info
+            {t('nav.info')}
           </NavLink>
           <a href={contact} target="_blank" rel="noopener noreferrer" className={navItem}>
-            Contacto
+            {t('nav.contact')}
           </a>
         </nav>
 
         <div className="flex items-center gap-3 md:gap-4">
-          <button aria-label="Buscar" onClick={() => navigate('/catalogo?buscar=1')} className="hidden sm:block text-white hover:text-lime">
+          <LangToggle className="hidden sm:flex" />
+          <button aria-label={t('nav.search')} onClick={() => navigate('/catalogo?buscar=1')} className="hidden sm:block text-white hover:text-lime">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
@@ -132,36 +137,37 @@ export default function Header({ overlay = false }) {
             to={isAuthenticated ? (user?.isAdmin ? '/admin' : '/mis-pedidos') : '/registro'}
             className="hidden md:inline-block font-heavy font-extrabold uppercase text-sm text-white border-2 border-white rounded-full px-5 py-2 hover:bg-white hover:text-ink transition-colors"
           >
-            {isAuthenticated ? (user?.isAdmin ? 'Panel admin' : 'Mi cuenta') : 'Únete al ritual'}
+            {isAuthenticated ? (user?.isAdmin ? t('nav.admin') : t('nav.account')) : t('nav.join')}
           </Link>
         </div>
       </div>
 
       {menuOpen && (
         <nav className="xl:hidden bg-ink border-t border-white/10 px-6 py-6 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
+          <LangToggle className="self-start" />
           <Link to="/catalogo" className="font-heavy font-black italic uppercase text-2xl text-white">
-            Tienda
+            {t('nav.shop')}
           </Link>
           <Link to="/#exitos" className="font-heavy font-black italic uppercase text-2xl text-lime">
-            Lo más pedido
+            {t('nav.bestsellers')}
           </Link>
           {categories.map((category) => (
             <Link key={category.slug} to={`/categoria/${category.slug}`} className="font-heavy font-extrabold uppercase text-lg text-white/80 pl-4">
-              {category.name}
+              {tx(category, 'name')}
             </Link>
           ))}
           <Link to="/info" className="font-heavy font-black italic uppercase text-2xl text-white">
-            Info
+            {t('nav.info')}
           </Link>
           <Link
             to={isAuthenticated ? '/mis-pedidos' : '/registro'}
             className="mt-2 text-center font-heavy font-extrabold uppercase text-white border-2 border-white rounded-full px-5 py-3"
           >
-            {isAuthenticated ? 'Mi cuenta' : 'Únete al ritual'}
+            {isAuthenticated ? t('nav.account') : t('nav.join')}
           </Link>
           {!isAuthenticated && (
             <Link to="/login" className="text-center font-heavy font-bold text-white/70">
-              Ya tengo cuenta · Ingresar
+              {t('nav.haveAccount')}
             </Link>
           )}
         </nav>

@@ -19,6 +19,10 @@ function toFormValues(product, categories) {
     images: product?.images ?? [],
     description: product?.description ?? '',
     specs: specsToText(product?.specs),
+    nameEn: product?.nameEn ?? '',
+    tagEn: product?.tagEn ?? '',
+    descriptionEn: product?.descriptionEn ?? '',
+    specsEn: specsToText(product?.specsEn),
     stock: product?.stock ?? '',
     active: product?.active ?? true,
     featured: product?.featured ?? false,
@@ -51,7 +55,7 @@ export default function ProductFormModal({ product, categories, onClose, onSaved
     event.preventDefault()
     setError('')
     setSaving(true)
-    const payload = { ...values, specs: textToSpecs(values.specs) }
+    const payload = { ...values, specs: textToSpecs(values.specs), specsEn: textToSpecs(values.specsEn) }
     try {
       const saved = product ? await updateProduct(product.slug, payload) : await createProduct(payload)
       onSaved(saved)
@@ -141,6 +145,28 @@ export default function ProductFormModal({ product, categories, onClose, onSaved
           value={values.specs}
           onChange={handleChange}
         />
+
+        {/* Versión en inglés de la tienda (ES | EN). Vacío = se muestra el español. */}
+        <details className="rounded-2xl border border-paper/15 p-4" open={Boolean(values.nameEn || values.descriptionEn)}>
+          <summary className="cursor-pointer font-heavy font-extrabold uppercase text-sm text-paper">English (opcional)</summary>
+          <div className="mt-4 flex flex-col gap-4">
+            <div className="grid sm:grid-cols-[2fr_1fr] gap-4">
+              <TextField label="Name" name="nameEn" placeholder="Vacío = igual al español" value={values.nameEn} onChange={handleChange} />
+              <TextField label="Tag" name="tagEn" placeholder="NEW, TOP SELLER…" value={values.tagEn} onChange={handleChange} />
+            </div>
+            <TextField label="Description" name="descriptionEn" as="textarea" rows={3} value={values.descriptionEn} onChange={handleChange} />
+            <TextField
+              label="Specs"
+              name="specsEn"
+              as="textarea"
+              rows={4}
+              placeholder={'Puffs: 5,000\nFlavor: Mango'}
+              hint="Una por línea, formato Key: value."
+              value={values.specsEn}
+              onChange={handleChange}
+            />
+          </div>
+        </details>
 
         {error && <p className="text-brasa text-sm font-mono">{error}</p>}
 

@@ -1,6 +1,9 @@
+import { useT } from '../../i18n/useT'
+
 // Logo "sagrada baba" de letras de felpa morada (render 3D con fondo transparente).
 // `tagline` agrega el lema debajo; toma el color de `currentColor`.
 export default function Wordmark({ className = '', tagline = false }) {
+  const { t } = useT()
   const logo = (
     <img
       src="/images/logo-sagrada-baba.webp"
@@ -16,7 +19,7 @@ export default function Wordmark({ className = '', tagline = false }) {
     <div className={`flex flex-col items-center ${className}`}>
       {logo}
       <span className="mt-1 font-heavy font-extrabold text-[0.65rem] tracking-[0.6em] pl-[0.6em] whitespace-nowrap">
-        SIENTE EL RITUAL
+        {t('tagline')}
       </span>
     </div>
   )

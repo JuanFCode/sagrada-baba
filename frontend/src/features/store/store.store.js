@@ -4,6 +4,7 @@ import { getSettings, listCategories } from './store.api'
 // Defaults mientras carga (o si el API está dormido): la tienda nunca queda sin WhatsApp.
 const FALLBACK_SETTINGS = {
   announcement: '',
+  announcementEn: '',
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '573147704404',
   instagramUrl: '',
   tiktokUrl: '',

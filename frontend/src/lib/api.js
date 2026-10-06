@@ -1,5 +1,7 @@
 import axios from 'axios'
 import { useAuthStore } from '../features/auth/auth.store'
+import { translate } from '../i18n/useT'
+import { useLangStore } from '../i18n/lang.store'
 
 // En desarrollo '/api' pasa por el proxy de Vite (vite.config.js).
 // En producción define VITE_API_URL, ej: https://sagrada-baba-api.onrender.com/api
@@ -20,7 +22,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && useAuthStore.getState().token) {
       useAuthStore.getState().logout()
     }
-    const message = error.response?.data?.error || 'No se pudo conectar con el servidor.'
+    const message = error.response?.data?.error || translate(useLangStore.getState().lang, 'error.network')
     return Promise.reject(new Error(message))
   }
 )

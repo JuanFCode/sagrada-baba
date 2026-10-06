@@ -4,6 +4,7 @@ import { useAuthStore } from '../../features/auth/auth.store'
 import { useCategories, useSettings } from '../../features/store/store.store'
 import NewsletterForm from '../../features/home/NewsletterForm'
 import Logo from './Logo'
+import { useT } from '../../i18n/useT'
 
 function Column({ title, children }) {
   return (
@@ -17,12 +18,13 @@ function Column({ title, children }) {
 const linkClass = 'hover:text-lime transition-colors'
 
 export default function Footer() {
+  const { t, tx } = useT()
   const categories = useCategories()
   const { whatsappNumber, instagramUrl, tiktokUrl } = useSettings()
   const { isAuthenticated, logout } = useAuthStore()
 
   const socials = [
-    ['WhatsApp', whatsappUrl(whatsappNumber, 'Hola!')],
+    ['WhatsApp', whatsappUrl(whatsappNumber, t('wa.hello'))],
     ['Instagram', instagramUrl],
     ['TikTok', tiktokUrl],
   ].filter(([, url]) => url)
@@ -33,7 +35,7 @@ export default function Footer() {
         <div>
           <Logo size="lg" />
           <p className="mt-6 text-sm text-white/60 max-w-xs">
-            Vapes, baterías, destilados y accesorios. Entregas discretas y pago contra entrega.
+            {t('footer.about')}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {socials.map(([label, url]) => (
@@ -50,51 +52,51 @@ export default function Footer() {
           </div>
         </div>
 
-        <Column title="Tienda">
+        <Column title={t('footer.shop')}>
           {categories.map((category) => (
             <li key={category.slug}>
               <Link to={`/categoria/${category.slug}`} className={linkClass}>
-                {category.name}
+                {tx(category, 'name')}
               </Link>
             </li>
           ))}
           <li>
             <Link to="/catalogo" className={linkClass}>
-              Ver todo
+              {t('footer.viewAll')}
             </Link>
           </li>
         </Column>
 
-        <Column title="Ayuda">
+        <Column title={t('footer.help')}>
           <li>
             <Link to="/info" className={linkClass}>
-              Pagos y entregas
+              {t('footer.payments')}
             </Link>
           </li>
           <li>
             <Link to={isAuthenticated ? '/mis-pedidos' : '/login'} className={linkClass}>
-              {isAuthenticated ? 'Mis pedidos' : 'Ingresar'}
+              {isAuthenticated ? t('footer.myOrders') : t('footer.signIn')}
             </Link>
           </li>
           {isAuthenticated && (
             <li>
               <button onClick={logout} className={linkClass}>
-                Cerrar sesión
+                {t('footer.signOut')}
               </button>
             </li>
           )}
         </Column>
 
         <div>
-          <h3 className="font-heavy font-black uppercase text-white tracking-tight mb-4">Únete al ritual</h3>
-          <p className="text-sm text-white/60 mb-4">Lanzamientos y promos antes que nadie.</p>
+          <h3 className="font-heavy font-black uppercase text-white tracking-tight mb-4">{t('footer.join')}</h3>
+          <p className="text-sm text-white/60 mb-4">{t('footer.joinText')}</p>
           <NewsletterForm />
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto mt-16 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-3 justify-between text-xs text-white/40">
-        <p>© {new Date().getFullYear()} Sagrada Baba. Todos los derechos reservados.</p>
-        <p>Venta exclusiva a mayores de 18 años. Los productos con nicotina generan adicción.</p>
+        <p>© {new Date().getFullYear()} Sagrada Baba. {t('footer.rights')}</p>
+        <p>{t('footer.legal')}</p>
       </div>
     </footer>
   )

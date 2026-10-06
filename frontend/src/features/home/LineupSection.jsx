@@ -2,15 +2,17 @@ import { Link } from 'react-router-dom'
 import { imageUrl } from '../../lib/format'
 import Reveal from '../../components/ui/Reveal'
 import HomeHeading from './HomeHeading'
+import { useT } from '../../i18n/useT'
 
 // "La línea": una tarjeta por categoría, fondo claro, esquinas redondeadas y sombra.
 export default function LineupSection({ categories }) {
+  const { t, tx } = useT()
   if (categories.length === 0) return null
 
   return (
     <section className="bg-cloud px-5 md:px-10 py-20 md:py-28">
       <div className="max-w-7xl mx-auto">
-        <HomeHeading eyebrow="✦ Elige tu órbita ✦" title="La línea Sagrada" />
+        <HomeHeading eyebrow={t('lineup.eyebrow')} title={t('lineup.title')} />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {categories.map((category, i) => (
             <Reveal key={category.slug} delay={i * 90}>
@@ -28,13 +30,13 @@ export default function LineupSection({ categories }) {
                   />
                 </div>
                 <h3 className="mt-5 font-heavy font-black italic uppercase text-xl md:text-2xl text-ink tracking-tight">
-                  {category.name}
+                  {tx(category, 'name')}
                 </h3>
                 {category.description && (
-                  <p className="mt-2 text-sm text-zinc-500 leading-snug flex-1">{category.description}</p>
+                  <p className="mt-2 text-sm text-zinc-500 leading-snug flex-1">{tx(category, 'description')}</p>
                 )}
                 <span className="mt-4 font-heavy font-extrabold uppercase text-sm text-cosmos group-hover:text-ink">
-                  Ver todo →
+                  {t('lineup.viewAll')}
                 </span>
               </Link>
             </Reveal>

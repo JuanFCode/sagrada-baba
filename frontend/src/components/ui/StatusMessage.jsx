@@ -1,11 +1,13 @@
 import Button from './Button'
+import { useT } from '../../i18n/useT'
 
 // Estado de carga / error reutilizable para cualquier vista que pida datos.
-export default function StatusMessage({ loading, error, onRetry, loadingText = 'Cargando…' }) {
+export default function StatusMessage({ loading, error, onRetry, loadingText }) {
+  const { t } = useT()
   if (loading) {
     return (
       <p className="font-mono text-sm text-bruma animate-pulse">
-        {loadingText} <span className="opacity-70">(si el servidor estaba dormido puede tardar ~1 min)</span>
+        {loadingText ?? t('status.loading')} <span className="opacity-70">{t('status.slow')}</span>
       </p>
     )
   }
@@ -15,7 +17,7 @@ export default function StatusMessage({ loading, error, onRetry, loadingText = '
         <p className="font-mono text-sm text-brasa">{error.message}</p>
         {onRetry && (
           <Button variant="outline" onClick={onRetry}>
-            REINTENTAR
+            {t('status.retry')}
           </Button>
         )}
       </div>

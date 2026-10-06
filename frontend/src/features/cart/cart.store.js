@@ -24,6 +24,7 @@ export const useCartStore = create(
           const line = {
             slug: product.slug,
             name: product.name,
+            nameEn: product.nameEn ?? null,
             price: product.price,
             image: product.image,
             emoji: product.emoji,

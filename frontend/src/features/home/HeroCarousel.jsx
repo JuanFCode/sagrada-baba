@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { imageUrl } from '../../lib/format'
 import HeroCrew from './HeroCrew'
+import { useT } from '../../i18n/useT'
 
 const AUTOPLAY_MS = 7000
 const WORD_STAGGER_MS = 90
@@ -43,6 +44,7 @@ function BannerMedia({ src, active, onDuration }) {
 }
 
 function CtaButton({ banner, delay }) {
+  const { tx } = useT()
   if (!banner.ctaLabel || !banner.ctaUrl) return null
   const props = {
     className:
@@ -51,20 +53,21 @@ function CtaButton({ banner, delay }) {
   }
   return /^https?:\/\//.test(banner.ctaUrl) ? (
     <a href={banner.ctaUrl} target="_blank" rel="noopener noreferrer" {...props}>
-      {banner.ctaLabel}
+      {tx(banner, 'ctaLabel')}
     </a>
   ) : (
     <Link to={banner.ctaUrl} {...props}>
-      {banner.ctaLabel}
+      {tx(banner, 'ctaLabel')}
     </Link>
   )
 }
 
 function Arrow({ direction, onClick }) {
+  const { t } = useT()
   return (
     <button
       onClick={onClick}
-      aria-label={direction === 'left' ? 'Anterior' : 'Siguiente'}
+      aria-label={direction === 'left' ? t('hero.prev') : t('hero.next')}
       className={`absolute top-1/2 -translate-y-1/2 ${direction === 'left' ? 'left-4 md:left-8' : 'right-4 md:right-8'} z-20 h-12 w-12 md:h-14 md:w-14 rounded-full bg-white text-ink shadow-lg flex items-center justify-center hover:scale-110 active:scale-95 transition-transform`}
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
@@ -97,6 +100,7 @@ function AnimatedTitle({ text }) {
 // - `subtitle` se muestra como etiqueta píldora; `showMascot` agrega la escena animada (logo + personaje + niebla).
 // - Parallax: el fondo y los personajes se desplazan en sentidos opuestos siguiendo el puntero.
 export default function HeroCarousel({ banners }) {
+  const { t, tx } = useT()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [durations, setDurations] = useState({})
@@ -133,7 +137,7 @@ export default function HeroCarousel({ banners }) {
     >
       {banners.map((banner, i) => {
         const active = i === index
-        const titleWords = banner.title.split(' ').length
+        const titleWords = tx(banner, 'title').split(' ').length
         return (
           <div
             key={banner.id}
@@ -159,10 +163,10 @@ export default function HeroCarousel({ banners }) {
               <div>
                 {banner.subtitle && (
                   <span className="hero-item inline-block -skew-x-6 rounded-lg bg-gradient-to-r from-lime via-lime to-fuchsia-300 px-4 md:px-5 py-1.5 font-heavy font-black italic uppercase text-base md:text-2xl text-ink shadow-lg">
-                    {banner.subtitle}
+                    {tx(banner, 'subtitle')}
                   </span>
                 )}
-                <AnimatedTitle text={banner.title} />
+                <AnimatedTitle text={tx(banner, 'title')} />
               </div>
               <div className="shrink-0">
                 <CtaButton banner={banner} delay={300 + titleWords * WORD_STAGGER_MS} />
@@ -180,7 +184,7 @@ export default function HeroCarousel({ banners }) {
             {banners.map((banner, i) => (
               <button
                 key={banner.id}
-                aria-label={`Ir al banner ${i + 1}`}
+                aria-label={t('hero.goTo', { n: i + 1 })}
                 onClick={() => go(i)}
                 className={`relative h-2 overflow-hidden rounded-full transition-all ${i === index ? 'w-10 bg-white/30' : 'w-2 bg-white/50 hover:bg-white/80'}`}
               >

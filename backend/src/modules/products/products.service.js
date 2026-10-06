@@ -30,6 +30,7 @@ function toPublicProduct(product) {
   return {
     ...product,
     specs: parseSpecs(product.specs),
+    specsEn: parseSpecs(product.specsEn),
     images: (product.images ?? []).map((image) => image.url),
   };
 }
@@ -89,6 +90,7 @@ async function create({ images, ...data }) {
       ...data,
       slug: await uniqueSlug(data.name),
       specs: serializeSpecs(data.specs),
+      specsEn: serializeSpecs(data.specsEn),
       // Producto nuevo: no hay galería previa que borrar, solo se crea.
       images: images?.length ? { create: galleryWrite(images).create } : undefined,
     },
@@ -102,7 +104,7 @@ async function update(slug, { images, ...data }) {
   assertValidOffer(data.price ?? current.price, data.compareAtPrice !== undefined ? data.compareAtPrice : current.compareAtPrice);
   const product = await prisma.product.update({
     where: { slug },
-    data: { ...data, specs: serializeSpecs(data.specs), images: galleryWrite(images) },
+    data: { ...data, specs: serializeSpecs(data.specs), specsEn: serializeSpecs(data.specsEn), images: galleryWrite(images) },
     include: INCLUDE,
   });
   return toPublicProduct(product);

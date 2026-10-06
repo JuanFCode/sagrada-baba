@@ -1,7 +1,10 @@
 import { useSettings } from '../../features/store/store.store'
+import { useT } from '../../i18n/useT'
 
 export default function AnnouncementBar() {
-  const { announcement } = useSettings()
+  const { tx } = useT()
+  const settings = useSettings()
+  const announcement = tx(settings, 'announcement')
   if (!announcement) return null
 
   return (

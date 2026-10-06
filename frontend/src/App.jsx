@@ -7,6 +7,7 @@ import CartDrawer from './features/cart/CartDrawer'
 import AgeGate from './components/layout/AgeGate'
 import WhatsAppButton from './components/layout/WhatsAppButton'
 import { useStore } from './features/store/store.store'
+import { useLangStore } from './i18n/lang.store'
 
 // Páginas secundarias se descargan solo al visitarlas.
 const ProductDetailPage = lazy(() => import('./features/catalog/ProductDetailPage'))
@@ -36,6 +37,12 @@ export default function App() {
   useEffect(() => {
     loadStore()
   }, [loadStore])
+
+  // Idioma del documento (lectores de pantalla, traductores del navegador).
+  const lang = useLangStore((state) => state.lang)
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
 
   return (
     <>

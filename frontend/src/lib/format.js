@@ -14,12 +14,12 @@ export function imageUrl(image) {
   return /^(https?:)?\/\//.test(image) || image.startsWith('/') ? image : `/images/${image}`
 }
 
-const dateTimeFormatter = new Intl.DateTimeFormat('es-CO', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
-  timeZone: 'America/Bogota',
-})
+const DATE_OPTIONS = { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Bogota' }
+const dateTimeFormatters = {
+  es: new Intl.DateTimeFormat('es-CO', DATE_OPTIONS),
+  en: new Intl.DateTimeFormat('en-US', DATE_OPTIONS),
+}
 
-export function formatDateTime(value) {
-  return dateTimeFormatter.format(new Date(value))
+export function formatDateTime(value, lang = 'es') {
+  return (dateTimeFormatters[lang] ?? dateTimeFormatters.es).format(new Date(value))
 }

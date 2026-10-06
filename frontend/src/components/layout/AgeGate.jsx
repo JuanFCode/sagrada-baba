@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Wordmark from '../brand/Wordmark'
+import { useT } from '../../i18n/useT'
 
 const STORAGE_KEY = 'sagrada-baba-age-ok'
 
@@ -16,6 +17,7 @@ function wasConfirmed() {
 export default function AgeGate() {
   const [confirmed, setConfirmed] = useState(wasConfirmed)
   const [denied, setDenied] = useState(false)
+  const { t } = useT()
 
   if (confirmed) return null
 
@@ -40,19 +42,19 @@ export default function AgeGate() {
       >
         <Wordmark tagline className="mx-auto w-full max-w-xs text-white/80" />
         {denied ? (
-          <p className="mt-6 font-heavy text-white/70">Lo sentimos, este sitio es solo para mayores de 18 años.</p>
+          <p className="mt-6 font-heavy text-white/70">{t('age.denied')}</p>
         ) : (
           <>
             <h2 id="age-title" className="mt-6 font-heavy font-black italic uppercase text-2xl text-white">
-              ¿Eres mayor de 18 años?
+              {t('age.question')}
             </h2>
-            <p className="mt-2 font-heavy text-sm text-white/60">Este sitio contiene productos de nicotina y vapeo para adultos.</p>
+            <p className="mt-2 font-heavy text-sm text-white/60">{t('age.text')}</p>
             <div className="mt-8 grid grid-cols-2 gap-3">
               <button onClick={() => setDenied(true)} className={`${pill} border-2 border-white/40 text-white hover:border-white`}>
-                No
+                {t('age.no')}
               </button>
               <button onClick={confirm} className={`${pill} bg-lime text-ink hover:bg-white`}>
-                Sí, soy mayor
+                {t('age.yes')}
               </button>
             </div>
           </>

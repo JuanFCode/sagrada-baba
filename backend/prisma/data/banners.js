@@ -3,8 +3,10 @@
 module.exports = [
   {
     title: 'Bienvenido al ritual',
+    titleEn: 'Welcome to the ritual',
     image: 'ritual-escena.webp',
     ctaLabel: 'Ver tienda',
+    ctaLabelEn: 'Shop now',
     ctaUrl: '/catalogo',
     sortOrder: 1,
     showMascot: true,

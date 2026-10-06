@@ -5,6 +5,7 @@ const prisma = require('../../lib/prisma');
 // Para agregar un ajuste nuevo basta con sumarlo aquí y en el schema.
 const DEFAULTS = {
   announcement: '',
+  announcementEn: '',
   whatsappNumber: '573147704404',
   instagramUrl: '',
   tiktokUrl: '',
@@ -20,6 +21,7 @@ const urlOrEmpty = z.union([z.literal(''), z.string().trim().url('Enlace inváli
 const updateSettingsSchema = z
   .object({
     announcement: z.string().trim().max(160),
+    announcementEn: z.string().trim().max(160),
     whatsappNumber: z
       .string()
       .transform((v) => v.replace(/\D/g, ''))

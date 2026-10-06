@@ -15,6 +15,11 @@ const productSchema = z.object({
   category: z.string({ error: 'La categoría es obligatoria.' }).trim().min(1, 'La categoría es obligatoria.'),
   description: z.string({ error: 'La descripción es obligatoria.' }).trim().min(1, 'La descripción es obligatoria.'),
   tag: optionalText(40),
+  // Inglés (opcional; vacío = se muestra el español)
+  nameEn: optionalText(120),
+  tagEn: optionalText(40),
+  descriptionEn: optionalText(4000),
+  specsEn: z.record(z.string(), z.string()).nullish(),
   emoji: optionalText(16),
   image: optionalText(500),
   // Galería adicional (sin la portada), en orden.

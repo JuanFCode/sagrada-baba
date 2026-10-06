@@ -18,6 +18,9 @@ function BannerForm({ banner, onClose, onSaved }) {
     subtitle: banner?.subtitle ?? '',
     image: banner?.image ?? '',
     ctaLabel: banner?.ctaLabel ?? '',
+    titleEn: banner?.titleEn ?? '',
+    subtitleEn: banner?.subtitleEn ?? '',
+    ctaLabelEn: banner?.ctaLabelEn ?? '',
     ctaUrl: banner?.ctaUrl ?? '',
     sortOrder: banner?.sortOrder ?? 0,
     active: banner?.active ?? true,
@@ -47,7 +50,12 @@ function BannerForm({ banner, onClose, onSaved }) {
     <Modal title={banner ? 'Editar banner' : 'Nuevo banner'} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
         <TextField label="Título" name="title" required placeholder="EL RITUAL EMPIEZA AQUÍ" value={values.title} onChange={handleChange} />
-        <TextField label="Etiqueta (píldora verde)" name="subtitle" placeholder="NUEVO DROP" value={values.subtitle} onChange={handleChange} />
+        <TextField label="Etiqueta (píldora)" name="subtitle" placeholder="NUEVO DROP" value={values.subtitle} onChange={handleChange} />
+        <div className="grid sm:grid-cols-3 gap-4">
+          <TextField label="Title (English)" name="titleEn" value={values.titleEn} onChange={handleChange} />
+          <TextField label="Tag (English)" name="subtitleEn" value={values.subtitleEn} onChange={handleChange} />
+          <TextField label="Button (English)" name="ctaLabelEn" value={values.ctaLabelEn} onChange={handleChange} />
+        </div>
         <ImageUploader label="Imagen (horizontal)" value={values.image} onChange={(image) => setValues((prev) => ({ ...prev, image }))} aspect="aspect-video" />
         <div className="grid sm:grid-cols-2 gap-4">
           <TextField label="Texto del botón" name="ctaLabel" placeholder="COMPRAR" value={values.ctaLabel} onChange={handleChange} />

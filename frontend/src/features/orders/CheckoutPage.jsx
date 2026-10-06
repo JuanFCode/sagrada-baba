@@ -10,6 +10,7 @@ import { listProducts } from '../catalog/products.api'
 import { createOrder } from './orders.api'
 import { PAYMENT_METHODS } from './order-labels'
 import { useSettings } from '../store/store.store'
+import { useT } from '../../i18n/useT'
 
 export default function CheckoutPage() {
   const navigate = useNavigate()
@@ -17,6 +18,7 @@ export default function CheckoutPage() {
   const { items, sync, clear } = useCartStore()
   const subtotal = useCartStore(selectSubtotal)
   const { shippingFee } = useSettings()
+  const { t, tx } = useT()
 
   const [values, setValues] = useState({
     customerName: user?.name ?? '',
@@ -61,41 +63,41 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <PageLayout eyebrow="CHECKOUT" title="Tu carrito está vacío" width="md">
+      <PageLayout eyebrow={t('checkout.eyebrow')} title={t('checkout.empty')} width="md">
         <Link to="/catalogo" className="font-impact tracking-widest text-sm text-resina hover:text-paper">
-          ← VER CATÁLOGO
+          {t('checkout.back')}
         </Link>
       </PageLayout>
     )
   }
 
   return (
-    <PageLayout eyebrow="CHECKOUT" title="Finalizar pedido" width="xl">
+    <PageLayout eyebrow={t('checkout.eyebrow')} title={t('checkout.title')} width="xl">
       <form onSubmit={handleSubmit} className="grid lg:grid-cols-[1fr_380px] gap-10 items-start">
         <div className="flex flex-col gap-8">
           <fieldset className="flex flex-col gap-5">
-            <legend className="font-impact tracking-widest text-bruma mb-4">1. TUS DATOS</legend>
-            <TextField label="Nombre completo" name="customerName" autoComplete="name" required value={values.customerName} onChange={handleChange} />
+            <legend className="font-impact tracking-widest text-bruma mb-4">{t('checkout.step1')}</legend>
+            <TextField label={t('checkout.name')} name="customerName" autoComplete="name" required value={values.customerName} onChange={handleChange} />
             <div className="grid sm:grid-cols-2 gap-5">
-              <TextField label="Celular / WhatsApp" name="phone" type="tel" autoComplete="tel" required placeholder="300 123 4567" value={values.phone} onChange={handleChange} />
-              <TextField label="Correo (opcional)" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} />
+              <TextField label={t('checkout.phone')} name="phone" type="tel" autoComplete="tel" required placeholder="300 123 4567" value={values.phone} onChange={handleChange} />
+              <TextField label={t('checkout.email')} name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} />
             </div>
           </fieldset>
 
           <fieldset className="flex flex-col gap-5">
-            <legend className="font-impact tracking-widest text-bruma mb-4">2. ENTREGA</legend>
-            <TextField label="Dirección" name="address" autoComplete="street-address" required placeholder="Calle 00 # 00-00, apto 000" value={values.address} onChange={handleChange} />
+            <legend className="font-impact tracking-widest text-bruma mb-4">{t('checkout.step2')}</legend>
+            <TextField label={t('checkout.address')} name="address" autoComplete="street-address" required placeholder={t('checkout.addressPh')} value={values.address} onChange={handleChange} />
             <div className="grid sm:grid-cols-2 gap-5">
-              <TextField label="Barrio (opcional)" name="neighborhood" value={values.neighborhood} onChange={handleChange} />
-              <TextField label="Ciudad" name="city" autoComplete="address-level2" required value={values.city} onChange={handleChange} />
+              <TextField label={t('checkout.neighborhood')} name="neighborhood" value={values.neighborhood} onChange={handleChange} />
+              <TextField label={t('checkout.city')} name="city" autoComplete="address-level2" required value={values.city} onChange={handleChange} />
             </div>
-            <TextField label="Notas (opcional)" name="notes" as="textarea" rows={2} placeholder="Indicaciones para el domiciliario, horario preferido…" value={values.notes} onChange={handleChange} />
+            <TextField label={t('checkout.notes')} name="notes" as="textarea" rows={2} placeholder={t('checkout.notesPh')} value={values.notes} onChange={handleChange} />
           </fieldset>
 
           <fieldset>
-            <legend className="font-impact tracking-widest text-bruma mb-4">3. PAGO</legend>
+            <legend className="font-impact tracking-widest text-bruma mb-4">{t('checkout.step3')}</legend>
             <div className="grid sm:grid-cols-2 gap-3">
-              {Object.entries(PAYMENT_METHODS).map(([value, label]) => (
+              {Object.keys(PAYMENT_METHODS).map((value) => (
                 <label
                   key={value}
                   className={`flex items-center gap-3 border px-4 py-3 cursor-pointer transition-colors ${
@@ -103,23 +105,23 @@ export default function CheckoutPage() {
                   }`}
                 >
                   <input type="radio" name="paymentMethod" value={value} checked={values.paymentMethod === value} onChange={handleChange} className="accent-glow" />
-                  {label}
+                  {t(`payment.${value}`)}
                 </label>
               ))}
             </div>
             {values.paymentMethod === 'BANK_TRANSFER' && (
-              <p className="mt-3 font-mono text-xs text-bruma">Te enviaremos los datos de la cuenta por WhatsApp al confirmar.</p>
+              <p className="mt-3 font-mono text-xs text-bruma">{t('checkout.transferNote')}</p>
             )}
           </fieldset>
         </div>
 
         <aside className="rounded-3xl border border-paper/10 bg-ritual/40 p-6 flex flex-col gap-4 lg:sticky lg:top-28">
-          <h2 className="font-impact tracking-widest text-paper">RESUMEN</h2>
+          <h2 className="font-impact tracking-widest text-paper">{t('checkout.summary')}</h2>
           <ul className="divide-y divide-paper/10 text-sm">
             {items.map((item) => (
               <li key={item.slug} className="flex justify-between gap-3 py-2">
                 <span className="text-paper">
-                  <span className="font-mono text-bruma">{item.quantity} ×</span> {item.name}
+                  <span className="font-mono text-bruma">{item.quantity} ×</span> {tx(item, 'name')}
                 </span>
                 <span className="font-mono whitespace-nowrap">{formatPrice(item.price * item.quantity)}</span>
               </li>
@@ -127,16 +129,16 @@ export default function CheckoutPage() {
           </ul>
           <div className="border-t border-paper/10 pt-3 font-mono text-sm space-y-1">
             <div className="flex justify-between">
-              <span className="text-bruma">Subtotal</span>
+              <span className="text-bruma">{t('order.subtotal')}</span>
               <span>{formatPrice(subtotal)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-bruma">Domicilio</span>
-              <span>{shippingFee > 0 ? formatPrice(shippingFee) : 'Se confirma por WhatsApp'}</span>
+              <span className="text-bruma">{t('order.shipping')}</span>
+              <span>{shippingFee > 0 ? formatPrice(shippingFee) : t('checkout.shippingTbd')}</span>
             </div>
             {shippingFee > 0 && (
               <div className="flex justify-between text-base pt-1">
-                <span>Total</span>
+                <span>{t('order.total')}</span>
                 <span className="text-brasa">{formatPrice(subtotal + shippingFee)}</span>
               </div>
             )}
@@ -144,16 +146,16 @@ export default function CheckoutPage() {
 
           <label className="flex items-start gap-3 text-sm text-bruma cursor-pointer">
             <input type="checkbox" name="ageConfirmed" required checked={values.ageConfirmed} onChange={handleChange} className="mt-1 accent-glow" />
-            Confirmo que soy mayor de 18 años.
+            {t('checkout.age')}
           </label>
 
           {error && <p className="text-brasa text-sm font-mono">{error}</p>}
 
           <Button type="submit" disabled={submitting}>
-            {submitting ? 'ENVIANDO…' : 'CONFIRMAR PEDIDO'}
+            {submitting ? t('checkout.sending') : t('checkout.submit')}
           </Button>
           <p className="font-mono text-[11px] text-bruma">
-            Al confirmar, guardamos tu pedido y te llevamos a WhatsApp para coordinar la entrega.
+            {t('checkout.footnote')}
           </p>
         </aside>
       </form>

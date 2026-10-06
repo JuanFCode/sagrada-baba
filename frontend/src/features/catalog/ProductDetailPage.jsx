@@ -14,6 +14,7 @@ import PriceTag from './PriceTag'
 import { discountPercent } from './pricing'
 import ProductGallery from './ProductGallery'
 import ProductGrid from './ProductGrid'
+import { useT } from '../../i18n/useT'
 
 const RELATED_COUNT = 4
 
@@ -27,6 +28,7 @@ async function loadProductWithRelated(slug) {
 export default function ProductDetailPage() {
   const { slug } = useParams()
   const categories = useCategories()
+  const { t, tx } = useT()
   const { data, loading, error, reload } = useAsync(() => loadProductWithRelated(slug), [slug])
   const [quantity, setQuantity] = useState(1)
   const product = data?.product
@@ -39,20 +41,20 @@ export default function ProductDetailPage() {
         <div className="max-w-7xl mx-auto">
           <p className="font-heavy text-sm text-white/60 mb-8">
             <Link to="/" className="hover:text-white">
-              Inicio
+              {t('crumb.home')}
             </Link>
             {category && (
               <>
                 {' > '}
                 <Link to={`/categoria/${category.slug}`} className="text-white hover:text-lime">
-                  {category.name}
+                  {tx(category, 'name')}
                 </Link>
               </>
             )}
-            {product && ` > ${product.name}`}
+            {product && ` > ${tx(product, 'name')}`}
           </p>
 
-          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText="Cargando producto…" />
+          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText={t('product.loading')} />
 
           {product && (
             <>
@@ -63,7 +65,7 @@ export default function ProductDetailPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     {product.tag && (
                       <span className="rounded-xl border-2 border-white px-4 py-1 font-heavy font-black italic uppercase text-lg md:text-xl text-white tracking-wide">
-                        {product.tag}
+                        {tx(product, 'tag')}
                       </span>
                     )}
                     {discountPercent(product) > 0 && (
@@ -71,13 +73,13 @@ export default function ProductDetailPage() {
                     )}
                   </div>
                   {product.brand && <p className="mt-5 font-heavy font-bold uppercase text-xs tracking-widest text-white/60">{product.brand}</p>}
-                  <h1 className="mt-1 font-space uppercase text-4xl md:text-6xl text-white leading-[0.95]">{product.name}</h1>
+                  <h1 className="mt-1 font-space uppercase text-4xl md:text-6xl text-white leading-[0.95]">{tx(product, 'name')}</h1>
                   <div className="mt-5">
                     <PriceTag product={product} size="lg" />
                   </div>
 
                   {product.stock != null && product.stock > 0 && product.stock <= 3 && (
-                    <p className="mt-2 font-heavy font-bold text-xs text-lime">¡Últimas {product.stock} unidades!</p>
+                    <p className="mt-2 font-heavy font-bold text-xs text-lime">{t('product.lastUnits', { count: product.stock })}</p>
                   )}
 
                   <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -91,16 +93,16 @@ export default function ProductDetailPage() {
                     <AddToCartButton product={product} quantity={quantity} className="flex-1 sm:flex-none" />
                   </div>
 
-                  <p className="mt-8 max-w-xl whitespace-pre-line text-white/85 text-lg leading-relaxed">{product.description}</p>
+                  <p className="mt-8 max-w-xl whitespace-pre-line text-white/85 text-lg leading-relaxed">{tx(product, 'description')}</p>
 
-                  {product.specs && <StatsTable specs={product.specs} />}
+                  {product.specs && <StatsTable specs={tx(product, 'specs')} />}
                 </div>
               </div>
 
               {data.related.length > 0 && (
                 <section className="mt-24">
                   <SectionTitle
-                    title="TAMBIÉN TE PUEDE GUSTAR"
+                    title={t('product.related')}
                     linkTo={category ? `/categoria/${category.slug}` : undefined}
                   />
                   <ProductGrid products={data.related} />
@@ -117,10 +119,11 @@ export default function ProductDetailPage() {
 
 // Tabla "STATS" (estilo sluggers.com): pestaña con degradado y filas etiqueta | valor.
 function StatsTable({ specs }) {
+  const { t } = useT()
   return (
     <div className="mt-10 max-w-xl">
       <span className="inline-block rounded-t-2xl bg-gradient-to-r from-yellow-200 via-pink-300 to-fuchsia-400 px-6 pt-2 pb-1.5 font-space uppercase text-xl text-ink">
-        Stats
+        {t('product.stats')}
       </span>
       <dl className="overflow-hidden rounded-2xl rounded-tl-none border-2 border-white/80">
         {Object.entries(specs).map(([key, value]) => (

@@ -4,6 +4,7 @@ import { useCategories } from '../store/store.store'
 import ProductImage from './ProductImage'
 import PriceTag from './PriceTag'
 import { discountPercent } from './pricing'
+import { useT } from '../../i18n/useT'
 
 // Tarjeta estilo "lineup" (sluggers.com): el producto (foto recortada, sin fondo)
 // flota sobre un cielo estrellado dentro de un marco redondeado; debajo, el tipo en
@@ -11,9 +12,10 @@ import { discountPercent } from './pricing'
 export default function ProductCard({ product }) {
   const categories = useCategories()
   const add = useCartStore((state) => state.add)
+  const { t, tx } = useT()
   const discount = discountPercent(product)
   const soldOut = product.stock === 0
-  const label = product.tag ?? categories.find((c) => c.slug === product.category)?.name
+  const label = tx(product, 'tag') ?? tx(categories.find((c) => c.slug === product.category), 'name')
   const href = `/producto/${product.slug}`
 
   return (
@@ -24,7 +26,7 @@ export default function ProductCard({ product }) {
       >
         {(discount > 0 || soldOut) && (
           <span className="absolute top-4 left-4 z-10 font-heavy font-black text-[11px] bg-white text-ink px-2.5 py-0.5 rounded-md">
-            {soldOut ? 'AGOTADO' : `-${discount}%`}
+            {soldOut ? t('cart.soldOut') : `-${discount}%`}
           </span>
         )}
         <div className="absolute inset-0 flex items-center justify-center">
@@ -41,7 +43,7 @@ export default function ProductCard({ product }) {
           {label && <p className="font-heavy font-extrabold italic uppercase text-xs md:text-sm text-white/70">{label}</p>}
           <h3 className="mt-1 font-space uppercase text-base md:text-2xl text-white leading-tight">
             <Link to={href} className="hover:text-glow">
-              {product.name}
+              {tx(product, 'name')}
             </Link>
           </h3>
           <div className="mt-1">
@@ -52,7 +54,7 @@ export default function ProductCard({ product }) {
           type="button"
           onClick={() => add(product, 1)}
           disabled={soldOut}
-          aria-label={`Agregar ${product.name} al carrito`}
+          aria-label={t('card.addAria', { name: tx(product, 'name') })}
           className="mt-1 h-10 w-10 md:h-11 md:w-11 shrink-0 rounded-full border border-white/60 text-white text-2xl leading-none flex items-center justify-center hover:bg-white hover:border-white hover:text-ink transition-colors disabled:opacity-30 disabled:pointer-events-none"
         >
           +

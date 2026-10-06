@@ -5,15 +5,17 @@ import StatusMessage from '../../components/ui/StatusMessage'
 import { useCategories } from '../store/store.store'
 import { listProducts } from './products.api'
 import ProductGrid from './ProductGrid'
+import { useT } from '../../i18n/useT'
 
 const ALL = ''
 const STRAINS = ['HYBRID', 'INDICA', 'SATIVA']
 
+// La etiqueta de cada orden es la clave `sort.<valor>` del diccionario.
 const SORTS = {
-  default: { label: 'Destacados', compare: null },
-  price_asc: { label: 'Precio: menor a mayor', compare: (a, b) => a.price - b.price },
-  price_desc: { label: 'Precio: mayor a menor', compare: (a, b) => b.price - a.price },
-  name: { label: 'Nombre (A-Z)', compare: (a, b) => a.name.localeCompare(b.name, 'es') },
+  default: null,
+  price_asc: (a, b) => a.price - b.price,
+  price_desc: (a, b) => b.price - a.price,
+  name: (a, b) => a.name.localeCompare(b.name, 'es'),
 }
 
 const pill = 'rounded-full border font-heavy font-extrabold uppercase text-sm px-5 py-2.5 transition-colors'
@@ -24,6 +26,7 @@ const pillOn = 'border-white bg-white text-ink italic'
 // categoría, contador de resultados y panel de filtros (búsqueda, tipo, marca y orden).
 export default function Catalog() {
   const categories = useCategories()
+  const { t, tx } = useT()
   const [activeCategory, setActiveCategory] = useState(ALL)
   const [query, setQuery] = useState('')
   const [brand, setBrand] = useState('')
@@ -56,32 +59,32 @@ export default function Catalog() {
         (!strain || product.tag === strain) &&
         (!term || `${product.name} ${product.brand ?? ''}`.toLowerCase().includes(term))
     )
-    const { compare } = SORTS[sort]
+    const compare = SORTS[sort]
     return compare ? [...filtered].sort(compare) : filtered
   }, [allProducts, activeCategory, brand, strain, query, sort])
 
-  const tabs = [{ slug: ALL, name: 'Todo' }, ...categories]
+  const tabs = [{ slug: ALL, name: t('catalog.all') }, ...categories]
   const activeFilters = [query.trim(), brand, strain, sort !== 'default'].filter(Boolean).length
 
   return (
     <section className="px-5 md:px-10 pt-32 md:pt-40 pb-20 md:pb-28">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-center font-space uppercase text-white text-4xl sm:text-5xl md:text-7xl leading-none">
-          Conoce el lineup
+          {t('catalog.title')}
         </h1>
 
         <div className="mt-12 md:mt-16 flex flex-col lg:flex-row lg:items-center gap-5">
           <div className="flex flex-wrap gap-2 md:gap-3 flex-1">
             {tabs.map((tab) => (
               <button key={tab.slug} onClick={() => setActiveCategory(tab.slug)} className={`${pill} ${activeCategory === tab.slug ? pillOn : pillOff}`}>
-                {tab.name}
+                {tx(tab, 'name')}
               </button>
             ))}
           </div>
           <div className="flex items-center justify-between lg:justify-end gap-5 md:gap-6">
             {allProducts && (
               <p className="font-space uppercase text-white text-lg md:text-xl tracking-widest whitespace-nowrap" aria-live="polite">
-                {products.length} {products.length === 1 ? 'resultado' : 'resultados'}
+                {t(products.length === 1 ? 'catalog.result' : 'catalog.results', { count: products.length })}
               </p>
             )}
             <button
@@ -89,7 +92,7 @@ export default function Catalog() {
               aria-expanded={filtersOpen}
               className={`${pill} ${filtersOpen ? pillOn : pillOff}`}
             >
-              Filtros{activeFilters > 0 && ` (${activeFilters})`}
+              {t('catalog.filters')}{activeFilters > 0 && ` (${activeFilters})`}
             </button>
           </div>
         </div>
@@ -100,7 +103,7 @@ export default function Catalog() {
               <input
                 ref={searchRef}
                 type="search"
-                placeholder="Buscar producto o marca…"
+                placeholder={t('catalog.search')}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full rounded-full bg-black/40 border border-white/30 px-5 py-3 text-white placeholder:text-bruma focus:outline-none focus:border-lime"
@@ -114,7 +117,7 @@ export default function Catalog() {
                       strain === s ? 'border-white bg-white text-ink italic' : 'border-white/30 text-bruma hover:text-white'
                     }`}
                   >
-                    {s || 'Todos los tipos'}
+                    {s || t('catalog.allTypes')}
                   </button>
                 ))}
               </div>
@@ -128,7 +131,7 @@ export default function Catalog() {
                         brand === b ? 'border-lime bg-lime text-ink' : 'border-white/30 text-bruma hover:text-white'
                       }`}
                     >
-                      {b || 'Todas las marcas'}
+                      {b || t('catalog.allBrands')}
                     </button>
                   ))}
                 </div>
@@ -136,15 +139,15 @@ export default function Catalog() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <label className="flex items-center gap-3 font-heavy font-bold text-xs uppercase text-bruma">
-                Ordenar
+                {t('catalog.sort')}
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value)}
                   className="rounded-full bg-black/40 border border-white/30 px-4 py-2.5 text-white normal-case focus:outline-none focus:border-lime"
                 >
-                  {Object.entries(SORTS).map(([value, option]) => (
+                  {Object.keys(SORTS).map((value) => (
                     <option key={value} value={value}>
-                      {option.label}
+                      {t(`sort.${value}`)}
                     </option>
                   ))}
                 </select>
@@ -159,7 +162,7 @@ export default function Catalog() {
                   }}
                   className="font-heavy font-bold text-xs uppercase text-lime hover:text-white"
                 >
-                  Limpiar
+                  {t('catalog.clear')}
                 </button>
               )}
             </div>
@@ -167,9 +170,9 @@ export default function Catalog() {
         )}
 
         <div className="mt-10 md:mt-14">
-          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText="Cargando catálogo…" />
+          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText={t('catalog.loading')} />
           {allProducts && products.length === 0 && (
-            <p className="text-bruma">{query ? `No encontramos productos con “${query}”.` : 'No hay productos con estos filtros.'}</p>
+            <p className="text-bruma">{query ? t('catalog.noMatch', { query }) : t('catalog.noFilter')}</p>
           )}
           <ProductGrid products={products} />
         </div>

@@ -12,21 +12,36 @@ const BANNERS = require('./data/banners');
 
 async function main() {
   let created = 0;
+  let translated = 0;
   for (const product of PRODUCTS) {
     const exists = await prisma.product.findUnique({ where: { slug: product.slug } });
-    if (exists) continue;
+    if (exists) {
+      // Productos que ya existían: solo se llena el inglés que falte (no pisa el admin).
+      const english = {
+        ...(!exists.nameEn && product.nameEn && { nameEn: product.nameEn }),
+        ...(!exists.tagEn && product.tagEn && { tagEn: product.tagEn }),
+        ...(!exists.descriptionEn && product.descriptionEn && { descriptionEn: product.descriptionEn }),
+        ...(!exists.specsEn && product.specsEn && { specsEn: serializeSpecs(product.specsEn) }),
+      };
+      if (Object.keys(english).length > 0) {
+        await prisma.product.update({ where: { id: exists.id }, data: english });
+        translated += 1;
+      }
+      continue;
+    }
     const { images = [], ...fields } = product;
     await prisma.product.create({
       data: {
         ...fields,
         featured: Boolean(product.has3dModel),
         specs: serializeSpecs(product.specs),
+        specsEn: serializeSpecs(product.specsEn),
         images: { create: images.map((url, sortOrder) => ({ url, sortOrder })) },
       },
     });
     created += 1;
   }
-  console.log(`Productos: ${created} creados, ${PRODUCTS.length - created} ya existían.`);
+  console.log(`Productos: ${created} creados, ${PRODUCTS.length - created} ya existían (${translated} con inglés agregado).`);
 
   // Banners de ejemplo solo en una base sin banners.
   if ((await prisma.banner.count()) === 0) {

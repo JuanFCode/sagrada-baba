@@ -18,9 +18,11 @@ model User {
 }
 
 model Category {
-  slug        String    @id
-  name        String
-  description String?
+  slug          String    @id
+  name          String
+  nameEn        String?
+  description   String?
+  descriptionEn String?
   image       String?
   sortOrder   Int       @default(0)
   active      Boolean   @default(true)
@@ -31,6 +33,8 @@ model Product {
   id             String         @id @default(cuid())
   slug           String         @unique
   name           String
+  /// Traducciones al inglés (opcionales: si faltan se muestra el español)
+  nameEn         String?
   brand          String?
   price          Int
   /// Precio "antes" para mostrar oferta tachada. null = sin oferta.
@@ -42,7 +46,10 @@ model Product {
   category       String
   categoryRef    Category       @relation(fields: [category], references: [slug], onUpdate: Cascade)
   tag            String?
+  tagEn          String?
+  descriptionEn  String?
   specs          String? // JSON guardado como texto
+  specsEn        String? // JSON guardado como texto
   has3dModel     Boolean        @default(false)
   modelUrl       String?
   /// null = sin control de inventario (siempre disponible)
@@ -73,9 +80,12 @@ model ProductImage {
 model Banner {
   id        String   @id @default(cuid())
   title     String
+  titleEn   String?
   subtitle  String?
+  subtitleEn String?
   image     String
   ctaLabel  String?
+  ctaLabelEn String?
   ctaUrl    String?
   sortOrder Int      @default(0)
   active    Boolean  @default(true)

@@ -9,17 +9,15 @@ import StatusMessage from '../../components/ui/StatusMessage'
 import { useCategories, useStore } from '../store/store.store'
 import { listProducts } from './products.api'
 import ProductGrid from './ProductGrid'
+import { useT } from '../../i18n/useT'
 
-const SORTS = [
-  { value: 'default', label: 'Destacados' },
-  { value: 'newest', label: 'Más nuevos' },
-  { value: 'price_asc', label: 'Precio: menor a mayor' },
-  { value: 'price_desc', label: 'Precio: mayor a menor' },
-]
+// Etiquetas: claves `sort.<valor>` del diccionario.
+const SORTS = ['default', 'newest', 'price_asc', 'price_desc']
 
 export default function CategoryPage() {
   const { slug } = useParams()
   const categories = useCategories()
+  const { t, tx } = useT()
   const storeLoaded = useStore((state) => state.loaded)
   const category = categories.find((c) => c.slug === slug)
 
@@ -35,9 +33,9 @@ export default function CategoryPage() {
       <>
         <Header />
         <main className="min-h-screen px-6 py-24 text-center">
-          <p className="text-bruma">Esta categoría no existe.</p>
+          <p className="text-bruma">{t('category.missing')}</p>
           <Link to="/" className="mt-4 inline-block font-impact tracking-widest text-brasa">
-            VOLVER AL INICIO
+            {t('category.home')}
           </Link>
         </main>
         <Footer />
@@ -49,8 +47,8 @@ export default function CategoryPage() {
     <>
       <Header overlay />
       <main className="bg-void">
-        <SceneBanner eyebrow="Categoría" title={category?.name} image={category?.image ? imageUrl(category.image) : undefined}>
-          {category?.description && <p className="mt-4 max-w-xl text-white/85 text-lg font-semibold drop-shadow">{category.description}</p>}
+        <SceneBanner eyebrow={t('category.eyebrow')} title={tx(category, 'name')} image={category?.image ? imageUrl(category.image) : undefined}>
+          {category?.description && <p className="mt-4 max-w-xl text-white/85 text-lg font-semibold drop-shadow">{tx(category, 'description')}</p>}
         </SceneBanner>
 
         <section className="max-w-7xl mx-auto px-5 md:px-10 pt-6 pb-16">
@@ -65,28 +63,28 @@ export default function CategoryPage() {
                       brand === b ? 'border-lime bg-lime text-ink' : 'border-paper/20 text-bruma hover:text-paper'
                     }`}
                   >
-                    {b || 'Todas las marcas'}
+                    {b || t('catalog.allBrands')}
                   </button>
                 ))}
             </div>
             <label className="flex items-center gap-3 font-mono text-xs text-bruma">
-              ORDENAR
+              {t('category.sort')}
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
                 className="rounded-full bg-white/5 border border-paper/20 px-4 py-2 text-paper focus:outline-none focus:border-glow"
               >
-                {SORTS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
+                {SORTS.map((value) => (
+                  <option key={value} value={value}>
+                    {t(`sort.${value}`)}
                   </option>
                 ))}
               </select>
             </label>
           </div>
 
-          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText="Cargando productos…" />
-          {products && visible.length === 0 && <p className="text-bruma">Pronto tendremos productos aquí.</p>}
+          <StatusMessage loading={loading} error={error} onRetry={reload} loadingText={t('category.loading')} />
+          {products && visible.length === 0 && <p className="text-bruma">{t('category.empty')}</p>}
           <ProductGrid products={visible} />
         </section>
       </main>

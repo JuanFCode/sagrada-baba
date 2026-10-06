@@ -42,6 +42,13 @@ function SettingsForm({ initial }) {
         value={values.announcement}
         onChange={handleChange}
       />
+      <TextField
+        label="Anuncio superior (English)"
+        name="announcementEn"
+        hint="Se muestra cuando el visitante elige EN. Vacío = se usa el español."
+        value={values.announcementEn ?? ''}
+        onChange={handleChange}
+      />
       <div className="grid sm:grid-cols-2 gap-4">
         <TextField
           label="WhatsApp del negocio"

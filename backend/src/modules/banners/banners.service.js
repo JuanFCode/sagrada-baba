@@ -6,6 +6,9 @@ const { optionalText, requiredText, sortOrder } = require('../../lib/schemas');
 const bannerSchema = z.object({
   title: requiredText('El título', 80),
   subtitle: optionalText(160),
+  titleEn: optionalText(80),
+  subtitleEn: optionalText(160),
+  ctaLabelEn: optionalText(30),
   image: requiredText('La imagen', 500),
   ctaLabel: optionalText(30),
   // Ruta interna (/categoria/vape-nic) o enlace completo

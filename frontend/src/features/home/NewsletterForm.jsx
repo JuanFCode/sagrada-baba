@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { subscribe } from '../store/store.api'
+import { useT } from '../../i18n/useT'
 
 const VARIANTS = {
   // Footer oscuro
@@ -23,6 +24,7 @@ const VARIANTS = {
 export default function NewsletterForm({ variant = 'default' }) {
   const styles = VARIANTS[variant]
   const [email, setEmail] = useState('')
+  const { t } = useT()
   const [status, setStatus] = useState({ type: 'idle', message: '' })
 
   async function handleSubmit(event) {
@@ -31,7 +33,7 @@ export default function NewsletterForm({ variant = 'default' }) {
     try {
       await subscribe(email)
       setEmail('')
-      setStatus({ type: 'ok', message: '¡Listo! Ya estás en la lista.' })
+      setStatus({ type: 'ok', message: t('newsletter.ok') })
     } catch (err) {
       setStatus({ type: 'error', message: err.message })
     }
@@ -43,14 +45,14 @@ export default function NewsletterForm({ variant = 'default' }) {
         <input
           type="email"
           required
-          placeholder="tu@correo.com"
-          aria-label="Correo para el newsletter"
+          placeholder={t('newsletter.placeholder')}
+          aria-label={t('newsletter.aria')}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={styles.input}
         />
         <button type="submit" disabled={status.type === 'loading'} className={`${styles.button} transition-colors disabled:opacity-50`}>
-          Unirme
+          {t('newsletter.submit')}
         </button>
       </div>
       {status.message && <p className={`mt-3 font-heavy font-bold text-sm ${status.type === 'error' ? styles.error : styles.ok}`}>{status.message}</p>}

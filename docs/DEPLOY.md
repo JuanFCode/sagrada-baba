@@ -62,7 +62,21 @@ Cualquier proveedor compatible con S3 sirve. Opción gratis recomendada: **Cloud
    Copiar Access Key ID, Secret y el endpoint `https://<cuenta>.r2.cloudflarestorage.com` (`S3_ENDPOINT`).
 4. Pegar esas variables en Render.
 
-Alternativa: Supabase Storage (bucket público + "S3 access keys" en Project Settings → Storage).
+Alternativa sin tarjeta: **Supabase Storage** (1 GB gratis):
+
+1. supabase.com → New project (cualquier nombre; la base de Supabase no se usa).
+2. Storage → New bucket `sagrada-baba` → marcar **Public bucket**.
+3. Project Settings → Storage → **S3 Connection**: copiar `Endpoint` y `Region`;
+   en **S3 Access Keys** → New access key: copiar Access key ID y Secret.
+4. En Render:
+
+   | Variable | Valor |
+   |---|---|
+   | `S3_ENDPOINT` | `https://<ref>.supabase.co/storage/v1/s3` |
+   | `S3_REGION` | la región del proyecto, ej. `us-east-1` |
+   | `S3_BUCKET` | `sagrada-baba` |
+   | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | las del paso 3 |
+   | `S3_PUBLIC_URL` | `https://<ref>.supabase.co/storage/v1/object/public/sagrada-baba` |
 
 ## Paso 2 — Backend (Render)
 

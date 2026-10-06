@@ -1,0 +1,15 @@
+# Configuración de Netlify (tiene prioridad sobre lo que se llene en el panel).
+# El sitio es la app de Vite en frontend/: se construye y se publica frontend/dist.
+# VITE_API_URL (URL de la API en Render) se define en el panel de Netlify:
+# Project configuration → Environment variables.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# Rutas de la SPA (/catalogo, /producto/…, /admin) al recargar. Igual a
+# frontend/public/_redirects; aquí queda explícito por si se cambia la carpeta.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

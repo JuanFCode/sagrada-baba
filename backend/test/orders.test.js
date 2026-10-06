@@ -27,6 +27,20 @@ test('crea pedido como invitado con precios de la base, no del cliente', async (
   assert.ok(res.body.order.number >= 1001);
 });
 
+test('solo acepta transferencia bancaria (y la usa por defecto)', async () => {
+  const product = await createProduct();
+  const cash = await api()
+    .post('/api/orders')
+    .send(orderPayload([{ slug: product.slug, quantity: 1 }], { paymentMethod: 'CASH_ON_DELIVERY' }));
+  assert.equal(cash.status, 400);
+
+  const { paymentMethod, ...withoutMethod } = orderPayload([{ slug: product.slug, quantity: 1 }]);
+  const res = await api().post('/api/orders').send(withoutMethod);
+  assert.equal(res.status, 201);
+  assert.equal(res.body.order.paymentMethod, 'BANK_TRANSFER');
+  assert.equal(paymentMethod, 'BANK_TRANSFER');
+});
+
 test('junta líneas repetidas del mismo producto', async () => {
   const product = await createProduct();
   const res = await api()

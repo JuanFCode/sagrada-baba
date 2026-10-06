@@ -8,7 +8,6 @@ import { useAuthStore } from '../auth/auth.store'
 import { selectSubtotal, useCartStore } from '../cart/cart.store'
 import { listProducts } from '../catalog/products.api'
 import { createOrder } from './orders.api'
-import { PAYMENT_METHODS } from './order-labels'
 import { useSettings } from '../store/store.store'
 import { useT } from '../../i18n/useT'
 
@@ -28,7 +27,7 @@ export default function CheckoutPage() {
     neighborhood: '',
     city: '',
     notes: '',
-    paymentMethod: 'CASH_ON_DELIVERY',
+    paymentMethod: 'BANK_TRANSFER',
     ageConfirmed: false,
   })
   const [error, setError] = useState('')
@@ -96,22 +95,16 @@ export default function CheckoutPage() {
 
           <fieldset>
             <legend className="font-impact tracking-widest text-bruma mb-4">{t('checkout.step3')}</legend>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {Object.keys(PAYMENT_METHODS).map((value) => (
-                <label
-                  key={value}
-                  className={`flex items-center gap-3 border px-4 py-3 cursor-pointer transition-colors ${
-                    values.paymentMethod === value ? 'border-glow text-paper' : 'border-paper/20 text-bruma hover:border-paper/40'
-                  }`}
-                >
-                  <input type="radio" name="paymentMethod" value={value} checked={values.paymentMethod === value} onChange={handleChange} className="accent-glow" />
-                  {t(`payment.${value}`)}
-                </label>
-              ))}
+            {/* Única forma de pago: transferencia. Se paga antes del despacho. */}
+            <div className="rounded-2xl border border-glow/60 bg-glow/10 p-5">
+              <p className="font-heavy font-extrabold uppercase text-paper">{t('checkout.payTitle')}</p>
+              <p className="mt-3 text-sm text-bruma">{t('checkout.payHow')}</p>
+              <ol className="mt-2 list-decimal pl-5 space-y-1 text-sm text-paper">
+                {['checkout.pay1', 'checkout.pay2', 'checkout.pay3', 'checkout.pay4'].map((key) => (
+                  <li key={key}>{t(key)}</li>
+                ))}
+              </ol>
             </div>
-            {values.paymentMethod === 'BANK_TRANSFER' && (
-              <p className="mt-3 font-mono text-xs text-bruma">{t('checkout.transferNote')}</p>
-            )}
           </fieldset>
         </div>
 

@@ -13,6 +13,7 @@ export function orderWhatsappMessage(order) {
     '',
     `*Total: ${formatPrice(order.total)}*${order.shippingFee === 0 ? ' (+ domicilio a convenir)' : ''}`,
     `Pago: ${PAYMENT_METHODS[order.paymentMethod]}`,
+    order.paymentMethod === 'BANK_TRANSFER' ? 'Quedo atento a los datos para la transferencia.' : null,
     `Entrega: ${address}`,
     `A nombre de: ${order.customerName}`,
     order.notes ? `Notas: ${order.notes}` : null,

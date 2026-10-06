@@ -37,7 +37,7 @@ function orderPayload(items, overrides = {}) {
     phone: '+57 314 000 0000',
     address: 'Calle 1 # 2-3',
     city: 'Bogotá',
-    paymentMethod: 'CASH_ON_DELIVERY',
+    paymentMethod: 'BANK_TRANSFER',
     ageConfirmed: true,
     items,
     ...overrides,

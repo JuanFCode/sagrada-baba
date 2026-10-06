@@ -1,7 +1,9 @@
 const { z } = require('zod');
 
 const ORDER_STATUSES = ['PENDING', 'CONFIRMED', 'SHIPPED', 'DELIVERED', 'CANCELLED'];
-const PAYMENT_METHODS = ['CASH_ON_DELIVERY', 'BANK_TRANSFER'];
+// La tienda solo recibe transferencia (se paga antes del despacho). CASH_ON_DELIVERY
+// sigue en la base para pedidos antiguos, pero ya no se acepta en pedidos nuevos.
+const PAYMENT_METHODS = ['BANK_TRANSFER'];
 
 const MAX_QUANTITY_PER_ITEM = 20;
 const MAX_ITEMS_PER_ORDER = 30;
@@ -34,7 +36,7 @@ const createOrderSchema = z.object({
   city: requiredText('La ciudad', 80),
   neighborhood: optionalText(80),
   notes: optionalText(500),
-  paymentMethod: z.enum(PAYMENT_METHODS, { error: 'Forma de pago inválida.' }),
+  paymentMethod: z.enum(PAYMENT_METHODS, { error: 'Solo aceptamos transferencia bancaria.' }).default('BANK_TRANSFER'),
   ageConfirmed: z.literal(true, { error: 'Debes confirmar que eres mayor de 18 años.' }),
   items: z
     .array(

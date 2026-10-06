@@ -76,13 +76,12 @@ export default function InfoPage() {
                 title={t('info.pay.title')}
                 tile={
                   <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-sky-300 via-fuchsia-300 to-violet-400 p-6">
-                    <span className="font-space uppercase text-ink text-4xl md:text-5xl leading-none">{t('info.pay.cash')}</span>
-                    <span className="font-heavy font-black italic uppercase text-ink/70">{t('info.pay.or')}</span>
-                    <span className="font-space uppercase text-ink text-3xl md:text-4xl leading-none">{t('info.pay.transfer')}</span>
+                    <span className="font-space uppercase text-ink text-3xl md:text-4xl leading-none">{t('info.pay.tile1')}</span>
+                    <span className="font-space uppercase text-ink text-3xl md:text-4xl leading-none">{t('info.pay.tile2')}</span>
                   </div>
                 }
               >
-                {t('info.pay.text1')} <strong className="text-ink">{t('info.pay.strong')}</strong> {t('info.pay.text2')}
+                {t('info.pay.text')}
               </Feature>
               <Feature
                 offset="md:mt-12"

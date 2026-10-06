@@ -1,9 +1,9 @@
 // Debe coincidir con los enums de backend/prisma/schema.prisma
 
 export const ORDER_STATUS = {
-  PENDING: { label: 'Pendiente', className: 'text-resina border-resina/40' },
-  CONFIRMED: { label: 'Confirmado', className: 'text-glow border-glow/50' },
-  SHIPPED: { label: 'En camino', className: 'text-paper border-paper/40' },
+  PENDING: { label: 'Pendiente de pago', className: 'text-resina border-resina/40' },
+  CONFIRMED: { label: 'Pago confirmado', className: 'text-glow border-glow/50' },
+  SHIPPED: { label: 'Despachado', className: 'text-paper border-paper/40' },
   DELIVERED: { label: 'Entregado', className: 'text-sky-300 border-sky-300/40' },
   CANCELLED: { label: 'Cancelado', className: 'text-bruma border-bruma/30 line-through' },
 }
@@ -17,7 +17,8 @@ export const NEXT_STATUSES = {
   CANCELLED: [],
 }
 
+// La tienda solo recibe transferencia; CASH_ON_DELIVERY queda para pedidos antiguos.
 export const PAYMENT_METHODS = {
-  CASH_ON_DELIVERY: 'Efectivo contra entrega',
   BANK_TRANSFER: 'Transferencia bancaria',
+  CASH_ON_DELIVERY: 'Efectivo contra entrega',
 }

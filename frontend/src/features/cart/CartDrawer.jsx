@@ -60,8 +60,8 @@ export default function CartDrawer() {
             <ul className="flex-1 overflow-y-auto divide-y divide-paper/10">
               {items.map((item) => (
                 <li key={item.slug} className="flex gap-4 px-6 py-4">
-                  <div className="h-20 w-20 shrink-0 flex items-center justify-center overflow-hidden rounded-2xl bg-void">
-                    <ProductImage product={item} className="h-full w-full object-cover" emojiClassName="text-3xl" />
+                  <div className="bg-starfield h-20 w-20 shrink-0 flex items-center justify-center overflow-hidden rounded-2xl">
+                    <ProductImage product={item} className="h-full w-full object-contain p-1.5" emojiClassName="text-3xl" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-paper text-sm leading-tight">{item.name}</p>

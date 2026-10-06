@@ -89,7 +89,8 @@ async function create({ images, ...data }) {
       ...data,
       slug: await uniqueSlug(data.name),
       specs: serializeSpecs(data.specs),
-      images: images?.length ? galleryWrite(images) : undefined,
+      // Producto nuevo: no hay galería previa que borrar, solo se crea.
+      images: images?.length ? { create: galleryWrite(images).create } : undefined,
     },
     include: INCLUDE,
   });

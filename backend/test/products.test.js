@@ -1,6 +1,6 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { api, createUser, createProduct, orderPayload, cleanup, auth } = require('./helpers');
+const { RUN, api, createUser, createProduct, orderPayload, cleanup, auth } = require('./helpers');
 
 let admin;
 
@@ -25,6 +25,23 @@ test('productos inactivos no salen en el catálogo público', async () => {
 test('un token vencido no rompe el catálogo público', async () => {
   const res = await api().get('/api/products').set(auth('token-invalido'));
   assert.equal(res.status, 200);
+});
+
+test('admin crea un producto con galería de fotos', async () => {
+  const res = await api()
+    .post('/api/products')
+    .set(auth(admin.token))
+    .send({
+      name: `${RUN} galeria`,
+      price: 10000,
+      description: 'Producto de prueba',
+      category: 'vape-nic',
+      image: 'portada.webp',
+      images: ['foto-1.webp', 'foto-2.webp'],
+    });
+
+  assert.equal(res.status, 201);
+  assert.deepEqual(res.body.product.images, ['foto-1.webp', 'foto-2.webp']);
 });
 
 test('admin edita stock y estado activo', async () => {

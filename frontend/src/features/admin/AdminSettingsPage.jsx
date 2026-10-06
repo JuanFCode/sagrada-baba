@@ -38,7 +38,7 @@ function SettingsForm({ initial }) {
       <TextField
         label="Anuncio superior"
         name="announcement"
-        hint="Barra naranja arriba de toda la tienda. Vacío = oculta."
+        hint="Barra de color arriba de toda la tienda. Vacío = oculta."
         value={values.announcement}
         onChange={handleChange}
       />

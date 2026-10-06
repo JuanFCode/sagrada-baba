@@ -7,7 +7,9 @@ services:
     runtime: node
     plan: free
     rootDir: backend
-    buildCommand: npm install && npx prisma migrate deploy && npm run db:seed
+    # --include=dev: con NODE_ENV=production npm omite devDependencies y `prisma`
+    # (CLI) hace falta para generar el cliente, migrar y sembrar.
+    buildCommand: npm install --include=dev && npx prisma migrate deploy && npm run db:seed
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
@@ -15,9 +17,11 @@ services:
         value: production
       - key: TZ
         value: America/Bogota
-      # Imágenes del admin en un bucket S3 compatible (ver docs/DEPLOY.md)
+      # Imágenes del admin: "local" funciona sin configurar nada, pero el disco de
+      # Render se borra en cada deploy. Para producción cambiar a "s3" y llenar
+      # las S3_* (Supabase Storage o R2, ver docs/DEPLOY.md).
       - key: STORAGE_DRIVER
-        value: s3
+        value: local
       - key: PUBLIC_URL
         sync: false
       - key: S3_ENDPOINT

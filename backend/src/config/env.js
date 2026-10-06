@@ -1,6 +1,9 @@
 require('dotenv').config({ quiet: true });
 const { z } = require('zod');
 
+// Variables vacías en el panel del hosting cuentan como no definidas.
+const optionalUrl = z.preprocess((v) => (v === '' ? undefined : v), z.string().url().optional());
+
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().positive().default(4000),
@@ -9,15 +12,19 @@ const schema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('*'),
   // URL pública de este API (para armar URLs de imágenes con STORAGE_DRIVER=local)
-  PUBLIC_URL: z.string().url().default('http://localhost:4000'),
+  // En Render se toma sola de RENDER_EXTERNAL_URL si no se define.
+  PUBLIC_URL: z.preprocess(
+    (v) => (v === '' || v === undefined ? process.env.RENDER_EXTERNAL_URL : v),
+    z.string().url().default('http://localhost:4000')
+  ),
   // Dónde se guardan las imágenes subidas: carpeta local o bucket S3 compatible
   STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
-  S3_ENDPOINT: z.string().url().optional(),
+  S3_ENDPOINT: optionalUrl,
   S3_REGION: z.string().default('auto'),
   S3_BUCKET: z.string().optional(),
   S3_ACCESS_KEY_ID: z.string().optional(),
   S3_SECRET_ACCESS_KEY: z.string().optional(),
-  S3_PUBLIC_URL: z.string().url().optional(),
+  S3_PUBLIC_URL: optionalUrl,
 }).superRefine((value, ctx) => {
   if (value.STORAGE_DRIVER !== 's3') return;
   for (const key of ['S3_BUCKET', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY', 'S3_PUBLIC_URL']) {

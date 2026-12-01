@@ -4,6 +4,7 @@ import { useAsync } from '../../lib/useAsync'
 import StatusMessage from '../../components/ui/StatusMessage'
 import Reveal from '../../components/ui/Reveal'
 import ComingSoon from '../../components/ui/ComingSoon'
+import RiseWords from '../../components/ui/RiseWords'
 import { useCategories } from '../store/store.store'
 import { listProducts } from './products.api'
 import ProductGrid from './ProductGrid'
@@ -67,12 +68,27 @@ export default function Catalog() {
 
   const tabs = [{ slug: ALL, name: t('catalog.all') }, ...categories]
   const activeFilters = [query.trim(), brand, strain, sort !== 'default'].filter(Boolean).length
+  // Al cambiar de pestaña o filtro (no al escribir) la grilla entra de nuevo, escalonada.
+  const gridKey = [activeCategory, brand, strain, sort].join('|')
 
   return (
-    <section className="px-5 md:px-10 pt-32 md:pt-40 pb-20 md:pb-28">
-      <div className="max-w-7xl mx-auto">
-        <Reveal variant="blur" className="text-center">
-          <h1 className="font-space uppercase text-white text-4xl sm:text-5xl md:text-7xl leading-none">{t('catalog.title')}</h1>
+    <section className="bg-stars relative overflow-hidden px-5 md:px-10 pt-32 md:pt-40 pb-20 md:pb-28">
+      {/* Orbes de color que se deslizan a otro ritmo que la página */}
+      <div className="parallax [--px:-80px] pointer-events-none absolute -top-20 -left-40 h-[460px] w-[460px]">
+        <div className="orb-float h-full w-full rounded-full bg-cosmos/30 blur-[130px]" />
+      </div>
+      <div className="parallax [--px:-140px] pointer-events-none absolute top-[38%] -right-40 h-[420px] w-[420px]">
+        <div className="orb-float h-full w-full rounded-full bg-fuchsia-500/20 blur-[130px]" style={{ animationDelay: '-6s' }} />
+      </div>
+      <div className="parallax [--px:-60px] pointer-events-none absolute bottom-[8%] left-[15%] h-[380px] w-[380px]">
+        <div className="orb-float h-full w-full rounded-full bg-glow/20 blur-[120px]" style={{ animationDelay: '-3s' }} />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto">
+        <Reveal variant="blur" className="hero-in text-center">
+          <h1 className="font-space uppercase text-white text-4xl sm:text-5xl md:text-7xl leading-none">
+            <RiseWords text={t('catalog.title')} glow />
+          </h1>
           <span className="baba-line" aria-hidden="true">
             {[22, 61, 84].map((left, i) => (
               <span
@@ -85,17 +101,26 @@ export default function Catalog() {
         </Reveal>
 
         <Reveal delay={150} className="mt-12 md:mt-16 flex flex-col lg:flex-row lg:items-center gap-5">
-          <div className="flex flex-wrap gap-2 md:gap-3 flex-1">
-            {tabs.map((tab) => (
-              <button key={tab.slug} onClick={() => setActiveCategory(tab.slug)} className={`${pill} ${activeCategory === tab.slug ? pillOn : pillOff}`}>
-                {tx(tab, 'name')}
-              </button>
-            ))}
+          <div className="rise-stagger flex flex-wrap gap-2 md:gap-3 flex-1">
+            {tabs.map((tab) => {
+              const active = activeCategory === tab.slug
+              return (
+                <button key={tab.slug} onClick={() => setActiveCategory(tab.slug)} className={`${pill} ${active ? pillOn : pillOff}`}>
+                  {/* La etiqueta se monta de nuevo al activarse y rebota */}
+                  <span key={active ? 'on' : 'off'} className={active ? 'pill-pop inline-block' : undefined}>
+                    {tx(tab, 'name')}
+                  </span>
+                </button>
+              )
+            })}
           </div>
           <div className="flex items-center justify-between lg:justify-end gap-5 md:gap-6">
             {allProducts && (
               <p className="font-space uppercase text-white text-lg md:text-xl tracking-widest whitespace-nowrap" aria-live="polite">
-                {t(products.length === 1 ? 'catalog.result' : 'catalog.results', { count: products.length })}
+                {/* El contador rebota al cambiar */}
+                <span key={products.length} className="swap-in inline-block">
+                  {t(products.length === 1 ? 'catalog.result' : 'catalog.results', { count: products.length })}
+                </span>
               </p>
             )}
             <button
@@ -188,7 +213,7 @@ export default function Catalog() {
             ) : (
               <p className="text-bruma">{query ? t('catalog.noMatch', { query }) : t('catalog.noFilter')}</p>
             ))}
-          <ProductGrid products={products} />
+          <ProductGrid products={products} replayKey={gridKey} />
         </div>
       </div>
     </section>

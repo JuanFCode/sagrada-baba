@@ -8,7 +8,8 @@ import { useT } from '../../i18n/useT'
 
 // Tarjeta estilo "lineup" (sluggers.com): el producto (foto recortada, sin fondo)
 // flota sobre un cielo estrellado dentro de un marco redondeado; debajo, el tipo en
-// itálica y el nombre grande.
+// itálica y el nombre grande. La foto se mece con el scroll (.card-drift) y un destello
+// cruza el marco al pasar el mouse.
 export default function ProductCard({ product }) {
   const categories = useCategories()
   const add = useCartStore((state) => state.add)
@@ -29,13 +30,14 @@ export default function ProductCard({ product }) {
             {soldOut ? t('cart.soldOut') : `-${discount}%`}
           </span>
         )}
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="card-drift absolute inset-0 flex items-center justify-center">
           <ProductImage
             product={product}
             emojiClassName="text-7xl"
             className={`max-h-[72%] max-w-[78%] object-contain transition-transform duration-500 group-hover:scale-105 ${soldOut ? 'grayscale' : ''}`}
           />
         </div>
+        <span className="lineup-shine" aria-hidden="true" />
       </Link>
 
       <div className="mt-6 flex items-start justify-between gap-3">

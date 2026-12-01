@@ -96,7 +96,11 @@ Alternativa sin tarjeta: **Supabase Storage** (1 GB gratis):
 > `/api/health`, y luego borra el servicio anterior. Un `JWT_SECRET` nuevo obliga a
 > volver a iniciar sesión.
 
-Para que no se duerma: monitor en UptimeRobot a `/api/health` cada 10 min.
+Para que no se duerma: `.github/workflows/keep-alive.yml` hace ping a `/api/health`
+cada 5 min desde GitHub Actions (gratis en repo público). Respaldo opcional: monitor en
+UptimeRobot a `/api/health` cada 5 min. Un solo servicio 24/7 usa ~744 de las 750 horas
+gratis al mes de Render: no dejar otros servicios gratis despiertos en el mismo workspace.
+Sin cortes garantizados: plan Starter de Render (no se apaga).
 
 ## Paso 3 — Frontend React (Netlify)
 

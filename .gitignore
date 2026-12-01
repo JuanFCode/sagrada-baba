@@ -19,3 +19,6 @@ backend/generated/
 # Sistema / editor
 .DS_Store
 *.log
+
+# Estado local del CLI de Netlify
+.netlify/

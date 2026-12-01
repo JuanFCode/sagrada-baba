@@ -46,8 +46,8 @@ export default function CategoryPage() {
   return (
     <>
       <Header overlay />
-      <main className="bg-void">
-        <SceneBanner eyebrow={t('category.eyebrow')} title={tx(category, 'name')} image={category?.image ? imageUrl(category.image) : undefined}>
+      <main className="min-h-screen bg-black">
+        <SceneBanner dark eyebrow={t('category.eyebrow')} title={tx(category, 'name')} image={category?.image ? imageUrl(category.image) : undefined}>
           {category?.description && <p className="mt-4 max-w-xl text-white/85 text-lg font-semibold drop-shadow">{tx(category, 'description')}</p>}
         </SceneBanner>
 

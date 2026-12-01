@@ -4,9 +4,14 @@ Arquitectura en producción:
 
 | Pieza         | Servicio | Plan   | Estado actual                                   |
 |---------------|----------|--------|-------------------------------------------------|
-| Base de datos | Neon     | gratis | URL en `backend/.env.production`                |
-| API           | Render   | gratis | `https://sagrada-baba-api.onrender.com` (código anterior) |
-| Sitio         | Netlify  | gratis | `legacy/publicar/` (subida manual)              |
+| Base de datos | Neon     | gratis | Proyecto `sagrada-baba`, todas las migraciones aplicadas (2026-11-30) |
+| API           | Render   | gratis | `https://sagrada-baba-api-v2.onrender.com` (este repo, autodeploy en `main`) |
+| Sitio         | Netlify  | gratis | `https://sagradababa.netlify.app` (`frontend/dist`, subida manual con Netlify Drop) |
+
+> Migración hecha el 2026-11-30: Neon ya tiene el historial de Prisma (los pasos 1 y 2
+> de abajo ya están hechos). El servicio `sagrada-baba-api` (repo anterior) queda
+> obsoleto: no redesplegarlo (su build usa `prisma db push` con el esquema viejo) y borrarlo.
+> Como el servicio v2 se creó sin Blueprint, su build hace `cd backend && …` en vez de `rootDir`.
 
 ## Credenciales y configuración
 

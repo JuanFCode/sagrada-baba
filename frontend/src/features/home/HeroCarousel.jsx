@@ -43,12 +43,14 @@ function BannerMedia({ src, active, onDuration }) {
   )
 }
 
+// Con la escena del ritual, el botón late con un aura lila (ritual-cta).
 function CtaButton({ banner, delay }) {
   const { tx } = useT()
   if (!banner.ctaLabel || !banner.ctaUrl) return null
   const props = {
-    className:
-      'hero-pop inline-flex items-center justify-center rounded-full bg-gradient-to-r from-white via-sky-100 to-white px-10 md:px-14 py-4 md:py-5 font-heavy font-black uppercase text-lg md:text-2xl text-ink shadow-xl hover:scale-105 transition-transform',
+    className: `hero-pop relative inline-flex items-center justify-center rounded-full bg-gradient-to-r from-white via-sky-100 to-white px-10 md:px-14 py-4 md:py-5 font-heavy font-black uppercase text-lg md:text-2xl text-ink shadow-xl hover:scale-105 transition-transform ${
+      banner.showMascot ? 'ritual-cta' : ''
+    }`,
     style: { animationDelay: `${delay}ms` },
   }
   return /^https?:\/\//.test(banner.ctaUrl) ? (
@@ -78,19 +80,36 @@ function Arrow({ direction, onClick }) {
 }
 
 // Título que sube palabra por palabra (cada palabra en su propia "ventana").
-function AnimatedTitle({ text }) {
+// `glow`: la última palabra ("RITUAL") queda encendida con un destello lila que la recorre.
+function AnimatedTitle({ text, glow = false }) {
   const words = text.split(' ')
   return (
     <h1 className="mt-3 font-heavy font-black uppercase text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.95] tracking-tighter drop-shadow-[0_4px_20px_rgba(0,0,0,0.6)] max-w-5xl">
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {words.map((word, i) => (
-          <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom pb-[0.08em] mr-[0.22em] last:mr-0">
-            <span className="hero-word inline-block" style={{ animationDelay: `${200 + i * WORD_STAGGER_MS}ms` }}>
-              {word}
+        {words.map((word, i) => {
+          const glowing = glow && i === words.length - 1
+          const windowed = (
+            <span
+              key={`${word}-${i}`}
+              className={`inline-block overflow-hidden align-bottom pb-[0.08em] ${glowing ? 'relative' : 'mr-[0.22em] last:mr-0'}`}
+            >
+              <span className="hero-word inline-block" style={{ animationDelay: `${200 + i * WORD_STAGGER_MS}ms` }}>
+                {glowing ? <span className="ritual-glow-word">{word}</span> : word}
+              </span>
             </span>
-          </span>
-        ))}
+          )
+          if (!glowing) return windowed
+          // El halo va fuera de la "ventana" (overflow-hidden) para que el brillo no se recorte.
+          return (
+            <span key={`${word}-${i}`} className="relative inline-block align-bottom">
+              <span className="ritual-glow-halo" aria-hidden="true">
+                {word}
+              </span>
+              {windowed}
+            </span>
+          )
+        })}
       </span>
     </h1>
   )
@@ -144,17 +163,24 @@ export default function HeroCarousel({ banners }) {
             aria-hidden={!active}
             className={`absolute inset-0 transition-opacity duration-1000 ${active ? 'opacity-100 hero-in' : 'opacity-0 pointer-events-none'}`}
           >
-            {/* Fondo con parallax suave */}
-            <div className="absolute -inset-8 transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-16px))]">
-              <BannerMedia
-                src={imageUrl(banner.image)}
-                active={active}
-                onDuration={(ms) => setDurations((prev) => ({ ...prev, [banner.id]: ms }))}
-              />
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/30" />
+            {/* Fondo: con la escena del ritual es el espacio negro (lo pinta RitualSky);
+                si no, la imagen o video del banner con parallax suave. */}
+            {banner.showMascot ? (
+              <div className="absolute inset-0 bg-black" />
+            ) : (
+              <>
+                <div className="absolute -inset-8 transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-16px))]">
+                  <BannerMedia
+                    src={imageUrl(banner.image)}
+                    active={active}
+                    onDuration={(ms) => setDurations((prev) => ({ ...prev, [banner.id]: ms }))}
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/30" />
+              </>
+            )}
 
-            {banner.showMascot && <HeroCrew />}
+            {banner.showMascot && <HeroCrew active={active} />}
 
             <div className={`absolute inset-x-0 bottom-0 z-10 px-6 md:px-16 lg:px-24 pb-16 md:pb-20 flex flex-col gap-8 ${
                 // Con escena, el botón va bajo el título para dejar libre al personaje (derecha).
@@ -166,7 +192,7 @@ export default function HeroCarousel({ banners }) {
                     {tx(banner, 'subtitle')}
                   </span>
                 )}
-                <AnimatedTitle text={tx(banner, 'title')} />
+                <AnimatedTitle text={tx(banner, 'title')} glow={banner.showMascot} />
               </div>
               <div className="shrink-0">
                 <CtaButton banner={banner} delay={300 + titleWords * WORD_STAGGER_MS} />

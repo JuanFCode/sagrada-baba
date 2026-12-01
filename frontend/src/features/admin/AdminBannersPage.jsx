@@ -77,7 +77,7 @@ function BannerForm({ banner, onClose, onSaved }) {
         </div>
         <label className="flex items-center gap-3 text-paper cursor-pointer">
           <input type="checkbox" name="showMascot" checked={values.showMascot} onChange={handleChange} className="accent-glow h-4 w-4" />
-          Mostrar personajes animados (platillo volador + astronauta)
+          Escena del ritual: fondo de espacio animado, logo y personaje (la imagen queda solo como miniatura)
         </label>
         {error && <p className="text-brasa text-sm font-mono">{error}</p>}
         <div className="flex justify-end gap-3">

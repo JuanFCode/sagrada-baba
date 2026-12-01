@@ -2,23 +2,40 @@ import { imageUrl } from '../../lib/format'
 import Wordmark from '../../components/brand/Wordmark'
 import SceneFog from '../../components/brand/SceneFog'
 import { useSettings } from '../store/store.store'
+import RitualSky from './RitualSky'
+import SacredHalo from './SacredHalo'
+import BabaDrips from './BabaDrips'
 
 // Escena animada del hero (banners con `showMascot`), inspirada en el video de la marca:
-// el logo flota arriba, el personaje (Ajustes → Personaje del inicio) se balancea
-// fumando de la pipa y la niebla se arremolina por el suelo.
+// el cielo del ritual (constelación del signo de hoy, estrellas fugaces, polvo estelar),
+// el logo flota sobre su sello zodiacal soltando gotas de "baba sagrada", el personaje
+// (Ajustes → Personaje del inicio) se balancea fumando de la pipa —el humo suelta chispas
+// que suben al cosmos— y la niebla se arremolina por el suelo.
 // Cada capa tiene su propia intensidad de parallax (variables --mx/--my del hero).
 const PIPE_PUFFS = [0, 1, 2, 3, 4, 5]
+const PIPE_SPARKS = [
+  { x: 20, delay: 0.4, duration: 3.2 },
+  { x: 55, delay: 1.5, duration: 3.8 },
+  { x: 35, delay: 2.4, duration: 3 },
+  { x: 70, delay: 3.1, duration: 4.2 },
+]
 
-export default function HeroCrew() {
+export default function HeroCrew({ active = true }) {
   const { heroCharacterImage } = useSettings()
 
   return (
     <>
-      {/* Logo flotante */}
+      <RitualSky active={active} />
+
+      {/* Logo flotante sobre el sello zodiacal */}
       <div className="absolute inset-x-0 top-[13%] md:top-[11%] flex justify-center transition-transform duration-300 ease-out [transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-10px))]">
-        <div className="hero-drop w-[86vw] max-w-[620px] md:w-[46vw] md:max-w-[min(780px,90vh)]">
-          <div className="ritual-float">
-            <Wordmark className="w-full h-auto drop-shadow-[0_24px_30px_rgba(60,20,90,0.35)]" />
+        <div className="relative w-[86vw] max-w-[620px] md:w-[46vw] md:max-w-[min(780px,90vh)]">
+          <SacredHalo />
+          <div className="hero-drop relative">
+            <div className="ritual-float relative">
+              <BabaDrips />
+              <Wordmark className="relative w-full h-auto [filter:drop-shadow(0_24px_30px_rgba(60,20,90,0.35))_drop-shadow(0_0_28px_rgba(139,63,251,0.45))]" />
+            </div>
           </div>
         </div>
       </div>
@@ -32,6 +49,13 @@ export default function HeroCrew() {
                 {PIPE_PUFFS.map((i) => (
                   <span key={i} className="pipe-puff" style={{ animationDelay: `${i * 0.6}s` }} />
                 ))}
+                {PIPE_SPARKS.map((spark, i) => (
+                  <span
+                    key={`spark-${i}`}
+                    className="pipe-spark"
+                    style={{ left: `${spark.x}%`, animationDelay: `${spark.delay}s`, animationDuration: `${spark.duration}s` }}
+                  />
+                ))}
               </span>
               <img
                 src={imageUrl(heroCharacterImage)}
@@ -43,8 +67,8 @@ export default function HeroCrew() {
         </div>
       )}
 
-      {/* Niebla que se arremolina por el suelo */}
-      <SceneFog />
+      {/* Bruma lila que se arremolina por el suelo (nebulosa sobre el espacio negro) */}
+      <SceneFog cosmic />
     </>
   )
 }

@@ -322,6 +322,12 @@ body {
   animation: ritual-fog linear infinite alternate;
 }
 
+/* Sobre el espacio negro del hero la niebla blanca se vuelve nebulosa lila tenue */
+.ritual-fog-cosmic {
+  background: radial-gradient(ellipse at center, rgb(139 63 251 / 0.45), rgb(107 43 217 / 0.18) 45%, transparent 70%);
+  filter: blur(28px);
+}
+
 @keyframes ritual-fog {
   from {
     transform: translateX(-12%) scale(1, 0.9);
@@ -333,6 +339,307 @@ body {
   to {
     transform: translateX(14%) scale(1.15, 1.05);
     opacity: 0.4;
+  }
+}
+
+/* ---------- Narrativa del ritual (hero con escena) ---------- */
+
+/* Sello sagrado detrás del logo (features/home/SacredHalo.jsx) */
+.halo-aura {
+  background: radial-gradient(closest-side, rgb(139 63 251 / 0.42), rgb(107 43 217 / 0.16) 55%, transparent 78%);
+  animation: halo-breathe 6s ease-in-out infinite;
+}
+
+.halo-burst {
+  opacity: 0;
+  border: 2px solid rgb(201 167 255 / 0.9);
+  box-shadow:
+    0 0 40px rgb(139 63 251 / 0.8),
+    inset 0 0 30px rgb(139 63 251 / 0.6);
+}
+
+.hero-in .halo-burst {
+  animation: halo-burst 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.05s both;
+}
+
+.hero-in .halo-ring {
+  animation: halo-in 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s both;
+}
+
+.halo-spin,
+.halo-spin-reverse {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+  animation: halo-spin 140s linear infinite;
+}
+
+.halo-spin-reverse {
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes halo-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes halo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-25deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes halo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Baba sagrada: gotas que se estiran desde el logo y caen (features/home/BabaDrips.jsx).
+   Medidas en cqw = % del ancho del logo, así escalan con él. */
+.baba-drips {
+  container-type: inline-size;
+  filter: drop-shadow(0 0 6px rgb(181 123 255 / 0.75));
+}
+
+.baba-drip {
+  position: absolute;
+  width: 1.7cqw;
+  height: 0;
+  translate: -50% 0;
+}
+
+.baba-drip::before,
+.baba-drip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  opacity: 0;
+  animation-duration: var(--drip-duration, 8s);
+  animation-delay: var(--drip-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+/* Cuello de baba que se estira */
+.baba-drip::before {
+  width: 1.1cqw;
+  height: 4.2cqw;
+  margin-left: -0.55cqw;
+  border-radius: 0 0 999px 999px;
+  transform-origin: 50% 0;
+  background: linear-gradient(90deg, #6d22e0, #c48bff 40%, #8b3ffb);
+  animation-name: baba-neck;
+  animation-timing-function: ease-in-out;
+}
+
+/* Gota que se desprende */
+.baba-drip::after {
+  width: 1.7cqw;
+  height: 2.1cqw;
+  margin-left: -0.85cqw;
+  border-radius: 45% 45% 50% 50% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #f6edff 0 12%, #c48bff 35%, #8b3ffb 70%, #5b1fc0);
+  animation-name: baba-drop;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes baba-neck {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(0.8);
+    opacity: 1;
+  }
+  62% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.3);
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes baba-drop {
+  0% {
+    transform: translateY(-0.5cqw) scale(0.2);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(2.6cqw) scale(0.95, 1);
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(3.6cqw) scale(0.9, 1.15);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  72% {
+    transform: translateY(15cqw) scale(0.8, 1.25);
+    opacity: 0.9;
+  }
+  78%,
+  100% {
+    transform: translateY(20cqw) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Chispas que suben con el humo de la pipa hacia el cosmos */
+.pipe-spark {
+  position: absolute;
+  bottom: 12%;
+  width: 8%;
+  aspect-ratio: 1;
+  background: linear-gradient(#fff, #d8c2ff);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  animation: pipe-spark 3.4s ease-out infinite;
+}
+
+@keyframes pipe-spark {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-40%, -260%) scale(1) rotate(90deg);
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(20%, -520%) scale(0.5) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* "RITUAL" encendido: un destello lila recorre la palabra */
+.ritual-glow-word {
+  display: inline-block;
+  background: linear-gradient(100deg, #fff 0%, #fff 38%, #e9dcff 44%, #b57bff 50%, #e9dcff 56%, #fff 62%, #fff 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ritual-sheen 5.5s ease-in-out 1.6s infinite;
+}
+
+/* Halo morado detrás de "RITUAL": aparece cuando la palabra termina de subir y respira */
+.ritual-glow-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #8b3ffb;
+  filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-in .ritual-glow-halo {
+  animation:
+    ritual-halo-in 0.8s ease-out 1.1s both,
+    ritual-halo 3.5s ease-in-out 1.9s infinite alternate;
+}
+
+@keyframes ritual-halo-in {
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes ritual-halo {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes ritual-sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  35%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Botón del hero con aura que late (invita a entrar al ritual) */
+.ritual-cta {
+  box-shadow: 0 10px 40px rgb(139 63 251 / 0.45);
+}
+
+.ritual-cta::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgb(201 167 255 / 0.85);
+  pointer-events: none;
+  opacity: 0;
+  animation: ritual-cta-ring 2.8s ease-out 2s infinite;
+}
+
+@keyframes ritual-cta-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.18, 1.5);
+    opacity: 0;
   }
 }
 

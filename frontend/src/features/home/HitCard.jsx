@@ -13,7 +13,7 @@ export default function HitCard({ product, categoryName }) {
   const discount = discountPercent(product)
 
   return (
-    <article className="group relative h-full flex flex-col rounded-3xl bg-white p-3 md:p-4 shadow-[0_10px_30px_rgba(15,10,40,0.08)] hover:shadow-[0_18px_40px_rgba(107,43,217,0.22)] transition-shadow">
+    <article className="group relative h-full flex flex-col rounded-3xl bg-white p-3 md:p-4 shadow-[0_10px_30px_rgba(15,10,40,0.08)] hover:shadow-[0_22px_48px_rgba(107,43,217,0.28)] hover:-translate-y-1.5 transition-all duration-300">
       <Link to={`/producto/${product.slug}`} className="block">
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-ink">
           <ProductImage
@@ -43,7 +43,7 @@ export default function HitCard({ product, categoryName }) {
           onClick={() => add(product)}
           disabled={soldOut}
           aria-label={soldOut ? t('hit.soldOut') : t('card.addAria', { name: tx(product, 'name') })}
-          className="h-10 w-10 shrink-0 rounded-full bg-ink text-white font-heavy font-black text-xl flex items-center justify-center hover:bg-cosmos disabled:bg-zinc-300 transition-colors"
+          className="h-10 w-10 shrink-0 rounded-full bg-ink text-white font-heavy font-black text-xl flex items-center justify-center hover:bg-cosmos hover:rotate-90 active:scale-90 disabled:bg-zinc-300 transition-all duration-300"
         >
           {soldOut ? '×' : '+'}
         </button>

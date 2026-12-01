@@ -6,6 +6,7 @@ import { useSessionSync } from './features/auth/useSessionSync'
 import CartDrawer from './features/cart/CartDrawer'
 import AgeGate from './components/layout/AgeGate'
 import WhatsAppButton from './components/layout/WhatsAppButton'
+import ScrollToTop from './components/layout/ScrollToTop'
 import { useStore } from './features/store/store.store'
 import { useLangStore } from './i18n/lang.store'
 
@@ -46,6 +47,7 @@ export default function App() {
 
   return (
     <>
+      <ScrollToTop />
       <Suspense fallback={<div className="min-h-screen bg-void" />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

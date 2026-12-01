@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Aparece (sube + fade) la primera vez que entra en pantalla. `delay` en ms para escalonar.
-export default function Reveal({ as: Component = 'div', delay = 0, className = '', children, ...props }) {
+// Aparece la primera vez que entra en pantalla. `delay` en ms para escalonar.
+// `variant`: up (sube, por defecto) | zoom | left | right | blur | spin (ver .reveal en index.css).
+export default function Reveal({ as: Component = 'div', delay = 0, variant = 'up', className = '', children, ...props }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
 
@@ -25,6 +26,7 @@ export default function Reveal({ as: Component = 'div', delay = 0, className = '
     <Component
       ref={ref}
       className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+      data-variant={variant === 'up' ? undefined : variant}
       style={{ transitionDelay: `${delay}ms` }}
       {...props}
     >

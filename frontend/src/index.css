@@ -188,18 +188,41 @@ body {
   transform: translateY(36px);
   transition:
     opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.9s ease;
 }
 
-.reveal.is-visible {
+/* Variantes (prop `variant` de Reveal) */
+.reveal[data-variant='zoom'] {
+  transform: translateY(24px) scale(0.9);
+}
+.reveal[data-variant='left'] {
+  transform: translateX(-56px);
+}
+.reveal[data-variant='right'] {
+  transform: translateX(56px);
+}
+.reveal[data-variant='blur'] {
+  transform: translateY(18px);
+  filter: blur(14px);
+}
+.reveal[data-variant='spin'] {
+  transform: rotate(-35deg) scale(0.75);
+}
+
+.reveal.is-visible,
+.reveal.is-visible[data-variant] {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal[data-variant] {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 
@@ -650,5 +673,297 @@ body {
   }
   to {
     width: 100%;
+  }
+}
+
+/* ---------- Baba sagrada en las secciones del inicio (components/brand/SlimeEdge.jsx) ---------- */
+
+.slime-edge {
+  height: 120px;
+}
+
+/* Franja con chorreones: respira (se estira y encoge) como gelatina */
+.slime-band {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 96px;
+  background-repeat: repeat-x;
+  background-size: 420px 96px;
+  filter: drop-shadow(0 6px 10px rgb(107 43 217 / 0.35));
+  transform-origin: top;
+  animation: slime-wobble 6s ease-in-out infinite alternate;
+}
+
+@keyframes slime-wobble {
+  from {
+    transform: scaleY(0.95);
+  }
+  to {
+    transform: scaleY(1.06);
+  }
+}
+
+/* Gota que se estira desde la punta de un chorro, se desprende y cae (misma idea que
+   .baba-drip del logo, en px porque aquí no hay contenedor de referencia). */
+.slime-drop {
+  position: absolute;
+  width: 14px;
+  height: 0;
+  translate: -50% 0;
+}
+
+.slime-drop::before,
+.slime-drop::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  opacity: 0;
+  animation-duration: var(--drip-duration, 7s);
+  animation-delay: var(--drip-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-timing-function: ease-in-out;
+}
+
+.slime-drop::before {
+  width: 9px;
+  height: 26px;
+  margin-left: -4.5px;
+  border-radius: 0 0 999px 999px;
+  transform-origin: 50% 0;
+  background: linear-gradient(90deg, #7a2ff0, #c48bff 40%, #8b3ffb);
+  animation-name: slime-neck;
+}
+
+.slime-drop::after {
+  width: 14px;
+  height: 17px;
+  margin-left: -7px;
+  border-radius: 45% 45% 50% 50% / 55% 55% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #f6edff 0 12%, #c48bff 35%, #8b3ffb 70%, #5b1fc0);
+  box-shadow: 0 0 10px rgb(181 123 255 / 0.6);
+  animation-name: slime-fall;
+}
+
+/* Versión chica (gotas del subrayado de los títulos) */
+.slime-drop.is-sm::before {
+  width: 5px;
+  height: 14px;
+  margin-left: -2.5px;
+}
+
+.slime-drop.is-sm::after {
+  width: 9px;
+  height: 11px;
+  margin-left: -4.5px;
+}
+
+@keyframes slime-neck {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(0.8);
+    opacity: 1;
+  }
+  62% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.3);
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes slime-fall {
+  0% {
+    transform: translateY(-4px) scale(0.2);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(18px) scale(0.95, 1);
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(26px) scale(0.9, 1.15);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  74% {
+    transform: translateY(150px) scale(0.8, 1.25);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: translateY(190px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Subrayado de baba bajo los títulos del inicio: se dibuja al aparecer y gotea */
+.baba-line {
+  position: relative;
+  display: block;
+  margin: 18px auto 0;
+  width: min(240px, 55%);
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b1fc0, #8b3ffb 45%, #c48bff);
+  box-shadow: 0 0 18px rgb(139 63 251 / 0.55);
+  transform: scaleX(0);
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s;
+}
+
+.is-visible .baba-line {
+  transform: scaleX(1);
+}
+
+.baba-line .slime-drop {
+  top: 5px;
+}
+
+/* ---------- La línea sagrada: tarjetas de categoría ---------- */
+
+/* La escena de la portada flota suave (cada tarjeta desfasada con animation-delay) */
+.lineup-float {
+  animation: lineup-float 6s ease-in-out infinite;
+}
+
+@keyframes lineup-float {
+  0%,
+  100% {
+    transform: translateY(-1.4%) scale(1.05);
+  }
+  50% {
+    transform: translateY(1.4%) scale(1.05);
+  }
+}
+
+/* Destello que cruza la portada al pasar el mouse */
+.lineup-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+}
+
+.group:hover .lineup-shine {
+  transform: translateX(120%);
+}
+
+/* Orbes de color difuminados que se mueven lento detrás de las secciones */
+.orb-float {
+  animation: orb-float 14s ease-in-out infinite alternate;
+}
+
+@keyframes orb-float {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, -30px) scale(1.15);
+  }
+}
+
+/* ---------- Horóscopo ---------- */
+
+.spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+.spin-slow-reverse {
+  animation: spin-slow 90s linear infinite reverse;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sun-pulse {
+  animation: sun-pulse 4s ease-in-out infinite;
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 60px rgb(255 184 28 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 110px rgb(255 184 28 / 0.6);
+  }
+}
+
+/* Al cambiar de signo, el producto recomendado entra de nuevo */
+.swap-in {
+  animation: swap-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Newsletter: el degradado fluye ---------- */
+
+.flow-gradient {
+  background-size: 220% 220%;
+  animation: flow-gradient 12s ease-in-out infinite alternate;
+}
+
+@keyframes flow-gradient {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---------- Esqueletos de carga (reservan el alto mientras responde la API) ---------- */
+
+.skeleton,
+.skeleton-dark {
+  background-size: 300% 100%;
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+
+.skeleton {
+  background-image: linear-gradient(100deg, #e6e3f0 30%, #f7f5fc 50%, #e6e3f0 70%);
+}
+
+.skeleton-dark {
+  background-image: linear-gradient(100deg, rgb(255 255 255 / 0.06) 30%, rgb(255 255 255 / 0.14) 50%, rgb(255 255 255 / 0.06) 70%);
+}
+
+@keyframes skeleton {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
   }
 }

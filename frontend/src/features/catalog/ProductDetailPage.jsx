@@ -13,6 +13,7 @@ import { getProduct, listProducts } from './products.api'
 import PriceTag from './PriceTag'
 import { discountPercent } from './pricing'
 import ProductGallery from './ProductGallery'
+import Reveal from '../../components/ui/Reveal'
 import ProductGrid from './ProductGrid'
 import { useT } from '../../i18n/useT'
 
@@ -59,9 +60,11 @@ export default function ProductDetailPage() {
           {product && (
             <>
               <div className="grid md:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14">
-                <ProductGallery product={product} />
+                <Reveal variant="left">
+                  <ProductGallery product={product} />
+                </Reveal>
 
-                <div>
+                <Reveal variant="right" delay={150}>
                   <div className="flex flex-wrap items-center gap-2">
                     {product.tag && (
                       <span className="rounded-xl border-2 border-white px-4 py-1 font-heavy font-black italic uppercase text-lg md:text-xl text-white tracking-wide">
@@ -96,15 +99,17 @@ export default function ProductDetailPage() {
                   <p className="mt-8 max-w-xl whitespace-pre-line text-white/85 text-lg leading-relaxed">{tx(product, 'description')}</p>
 
                   {product.specs && <StatsTable specs={tx(product, 'specs')} />}
-                </div>
+                </Reveal>
               </div>
 
               {data.related.length > 0 && (
                 <section className="mt-24">
-                  <SectionTitle
-                    title={t('product.related')}
-                    linkTo={category ? `/categoria/${category.slug}` : undefined}
-                  />
+                  <Reveal variant="blur">
+                    <SectionTitle
+                      title={t('product.related')}
+                      linkTo={category ? `/categoria/${category.slug}` : undefined}
+                    />
+                  </Reveal>
                   <ProductGrid products={data.related} />
                 </section>
               )}

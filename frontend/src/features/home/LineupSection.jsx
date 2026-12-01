@@ -1,19 +1,17 @@
 import { Link } from 'react-router-dom'
 import { imageUrl } from '../../lib/format'
+import { coverFor } from '../../lib/categoryCovers'
 import Reveal from '../../components/ui/Reveal'
 import SlimeEdge from '../../components/brand/SlimeEdge'
 import HomeHeading from './HomeHeading'
 import { useT } from '../../i18n/useT'
 
-// Portadas compuestas para la línea (scripts/compose-category-covers.mjs). Una categoría
-// nueva creada desde el admin usa su propia foto, o el fondo cósmico si no tiene.
-const COVERS = new Set(['vape-nic', 'vape-thc', 'dest-thc', 'dest-nic', 'prerolls'])
-const coverFor = (category) =>
-  COVERS.has(category.slug) ? `categorias/${category.slug}.webp` : category.image || 'cosmos-hero.webp'
 
-// 2 por fila en móvil, 3 en tablet y 5 en escritorio; la última fila queda centrada.
-const ITEM = 'w-[calc(50%-0.5rem)] md:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)]'
-const SKELETON_COUNT = 5
+// 2 por fila en móvil y 3 en tablet; en escritorio 5 (hasta 5 categorías) o 4 (más de 5,
+// p. ej. 7 = 4 + 3). La última fila queda centrada.
+const ITEM_BASE = 'w-[calc(50%-0.5rem)] md:w-[calc(33.333%-1rem)]'
+const itemClass = (count) => `${ITEM_BASE} ${count > 5 ? 'xl:w-[calc(25%-1.125rem)]' : 'xl:w-[calc(20%-1.2rem)]'}`
+const SKELETON_COUNT = 7
 
 function LineupCard({ category, index }) {
   const { t, tx } = useT()
@@ -73,7 +71,7 @@ export default function LineupSection({ categories, loaded = true }) {
         <div className="flex flex-wrap justify-center gap-4 md:gap-6">
           {categories.length === 0
             ? Array.from({ length: SKELETON_COUNT }, (_, i) => (
-                <div key={i} className={`${ITEM} rounded-[28px] bg-white p-3 md:p-4`}>
+                <div key={i} className={`${itemClass(SKELETON_COUNT)} rounded-[28px] bg-white p-3 md:p-4`}>
                   <div className="skeleton aspect-square rounded-[22px]" />
                   <div className="skeleton mt-5 h-6 w-3/4 rounded-full" />
                   <div className="skeleton mt-3 h-10 rounded-xl" />
@@ -81,7 +79,7 @@ export default function LineupSection({ categories, loaded = true }) {
                 </div>
               ))
             : categories.map((category, i) => (
-                <Reveal key={category.slug} variant="zoom" delay={i * 110} className={ITEM}>
+                <Reveal key={category.slug} variant="zoom" delay={(i % 4) * 110} className={itemClass(categories.length)}>
                   <LineupCard category={category} index={i} />
                 </Reveal>
               ))}

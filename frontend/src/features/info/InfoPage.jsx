@@ -3,6 +3,7 @@ import { formatPrice, imageUrl } from '../../lib/format'
 import Header from '../../components/layout/Header'
 import Footer from '../../components/layout/Footer'
 import { useSettings } from '../store/store.store'
+import Reveal from '../../components/ui/Reveal'
 import { useT } from '../../i18n/useT'
 
 // Info (/info): políticas, horarios y condiciones. Diseño inspirado en
@@ -18,13 +19,13 @@ const SCHEDULE = [
 // Título con contorno de color (rosa/celeste) como los de la referencia.
 const glow = 'font-space uppercase text-ink [text-shadow:2px_2px_0_#f0abfc,-2px_-2px_0_#7dd3fc]'
 
-function Feature({ tile, title, children, offset = '' }) {
+function Feature({ tile, title, children, offset = '', delay = 0 }) {
   return (
-    <article className={`flex flex-col items-center text-center ${offset}`}>
-      <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-[0_24px_40px_rgba(20,10,40,0.25)]">{tile}</div>
+    <Reveal as="article" variant="zoom" delay={delay} className={`group flex flex-col items-center text-center ${offset}`}>
+      <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-[0_24px_40px_rgba(20,10,40,0.25)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-1">{tile}</div>
       <h3 className={`mt-6 text-2xl md:text-3xl ${glow}`}>{title}</h3>
       <p className="mt-3 max-w-xs text-ink/55 leading-relaxed">{children}</p>
-    </article>
+    </Reveal>
   )
 }
 
@@ -40,7 +41,7 @@ export default function InfoPage() {
         {/* Portada */}
         <section className="bg-starfield relative overflow-hidden px-5 md:px-10 pt-32 md:pt-40 pb-20 md:pb-24">
           <div className="max-w-7xl mx-auto grid md:grid-cols-[1.1fr_1fr] gap-12 items-center">
-            <div>
+            <Reveal variant="left">
               <p className="font-heavy font-extrabold uppercase tracking-[0.3em] text-sm text-white/60">{t('info.eyebrow')}</p>
               <h1 className="mt-3 font-space uppercase text-white text-5xl md:text-7xl leading-none">{t('info.title')}</h1>
               <p className="mt-4 font-space uppercase text-xl md:text-2xl bg-gradient-to-r from-sky-300 via-fuchsia-300 to-violet-300 bg-clip-text text-transparent">
@@ -49,8 +50,8 @@ export default function InfoPage() {
               <p className="mt-6 max-w-xl text-white/75 text-lg leading-relaxed">
                 {t('info.intro')}
               </p>
-            </div>
-            <figure className="relative">
+            </Reveal>
+            <Reveal as="figure" variant="right" delay={150} className="relative">
               <div className="rotate-2 overflow-hidden rounded-3xl border-2 border-white/80 shadow-2xl">
                 <div className="relative aspect-[4/3]">
                   <img src="/images/ritual-escena.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -58,9 +59,9 @@ export default function InfoPage() {
                 </div>
               </div>
               <figcaption className="mt-4 text-right font-heavy font-black italic uppercase text-sm text-white">{t('info.caption')}</figcaption>
-            </figure>
+            </Reveal>
           </div>
-          <div className="mt-10 flex justify-center text-fuchsia-300" aria-hidden="true">
+          <div className="mt-10 flex justify-center text-fuchsia-300 animate-bounce" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="m6 7 6 6 6-6M6 13l6 6 6-6" />
             </svg>
@@ -70,7 +71,9 @@ export default function InfoPage() {
         {/* Cómo funciona */}
         <section className="bg-white px-5 md:px-10 py-20 md:py-28">
           <div className="max-w-6xl mx-auto">
-            <h2 className={`text-center text-4xl md:text-6xl ${glow}`}>{t('info.how')}</h2>
+            <Reveal variant="blur">
+              <h2 className={`text-center text-4xl md:text-6xl ${glow}`}>{t('info.how')}</h2>
+            </Reveal>
             <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8 items-start">
               <Feature
                 title={t('info.pay.title')}
@@ -84,6 +87,7 @@ export default function InfoPage() {
                 {t('info.pay.text')}
               </Feature>
               <Feature
+                delay={140}
                 offset="md:mt-12"
                 title={t('info.delivery.title')}
                 tile={
@@ -101,6 +105,7 @@ export default function InfoPage() {
                 {t('info.delivery.text2')}
               </Feature>
               <Feature
+                delay={280}
                 offset="md:mt-24"
                 title={t('info.quality.title')}
                 tile={
@@ -117,7 +122,7 @@ export default function InfoPage() {
             </div>
 
             <div className="mt-24 grid gap-10 md:grid-cols-2 items-start">
-              <div>
+              <Reveal variant="left">
                 <h2 className={`text-3xl md:text-4xl ${glow}`}>{t('info.hours')}</h2>
                 <dl className="mt-6 overflow-hidden rounded-2xl border-2 border-ink">
                   {SCHEDULE.map(([days, hours]) => (
@@ -129,21 +134,21 @@ export default function InfoPage() {
                     </div>
                   ))}
                 </dl>
-              </div>
-              <div>
+              </Reveal>
+              <Reveal variant="right" delay={120}>
                 <h2 className={`text-3xl md:text-4xl ${glow}`}>{t('info.privacy.title')}</h2>
                 <p className="mt-6 text-lg text-ink/60 leading-relaxed">
                   {t('info.privacy.text1')} <strong className="text-ink">{t('info.privacy.strong')}</strong>
                   {t('info.privacy.text2')}
                 </p>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         {/* Cierre */}
-        <section className="bg-gradient-to-r from-sky-200 via-fuchsia-200 to-violet-300 px-5 md:px-10 py-16 md:py-20">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <section className="flow-gradient bg-gradient-to-r from-sky-200 via-fuchsia-200 to-violet-300 px-5 md:px-10 py-16 md:py-20">
+          <Reveal variant="zoom" className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-8">
             <div>
               <h2 className="font-space uppercase text-ink text-3xl md:text-5xl leading-none">{t('info.closing')}</h2>
               <p className="mt-3 font-heavy font-bold uppercase tracking-[0.25em] text-sm text-ink/70">{t('info.closingSub')}</p>
@@ -152,11 +157,11 @@ export default function InfoPage() {
               href={whatsappUrl(whatsappNumber, t('wa.question'))}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 rounded-full bg-ink px-8 py-4 text-center font-heavy font-extrabold uppercase text-white shadow-lg hover:bg-glow transition-colors"
+              className="ritual-cta relative shrink-0 rounded-full bg-ink px-8 py-4 text-center font-heavy font-extrabold uppercase text-white shadow-lg hover:bg-glow hover:scale-105 transition-all"
             >
               {t('wa.cta')}
             </a>
-          </div>
+          </Reveal>
         </section>
       </main>
       <Footer />

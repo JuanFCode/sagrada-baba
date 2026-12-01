@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useAsync } from '../../lib/useAsync'
 import StatusMessage from '../../components/ui/StatusMessage'
+import Reveal from '../../components/ui/Reveal'
+import ComingSoon from '../../components/ui/ComingSoon'
 import { useCategories } from '../store/store.store'
 import { listProducts } from './products.api'
 import ProductGrid from './ProductGrid'
@@ -69,11 +71,20 @@ export default function Catalog() {
   return (
     <section className="px-5 md:px-10 pt-32 md:pt-40 pb-20 md:pb-28">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-center font-space uppercase text-white text-4xl sm:text-5xl md:text-7xl leading-none">
-          {t('catalog.title')}
-        </h1>
+        <Reveal variant="blur" className="text-center">
+          <h1 className="font-space uppercase text-white text-4xl sm:text-5xl md:text-7xl leading-none">{t('catalog.title')}</h1>
+          <span className="baba-line" aria-hidden="true">
+            {[22, 61, 84].map((left, i) => (
+              <span
+                key={left}
+                className="slime-drop is-sm"
+                style={{ left: `${left}%`, '--drip-delay': `${1 + i * 2.2}s`, '--drip-duration': `${6.5 + i}s` }}
+              />
+            ))}
+          </span>
+        </Reveal>
 
-        <div className="mt-12 md:mt-16 flex flex-col lg:flex-row lg:items-center gap-5">
+        <Reveal delay={150} className="mt-12 md:mt-16 flex flex-col lg:flex-row lg:items-center gap-5">
           <div className="flex flex-wrap gap-2 md:gap-3 flex-1">
             {tabs.map((tab) => (
               <button key={tab.slug} onClick={() => setActiveCategory(tab.slug)} className={`${pill} ${activeCategory === tab.slug ? pillOn : pillOff}`}>
@@ -95,10 +106,10 @@ export default function Catalog() {
               {t('catalog.filters')}{activeFilters > 0 && ` (${activeFilters})`}
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {filtersOpen && (
-          <div className="mt-6 grid gap-5 rounded-3xl border border-white/20 bg-white/5 p-5 md:p-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div className="swap-in mt-6 grid gap-5 rounded-3xl border border-white/20 bg-white/5 p-5 md:p-6 md:grid-cols-[1fr_auto] md:items-end">
             <div className="flex flex-col gap-4">
               <input
                 ref={searchRef}
@@ -171,9 +182,12 @@ export default function Catalog() {
 
         <div className="mt-10 md:mt-14">
           <StatusMessage loading={loading} error={error} onRetry={reload} loadingText={t('catalog.loading')} />
-          {allProducts && products.length === 0 && (
-            <p className="text-bruma">{query ? t('catalog.noMatch', { query }) : t('catalog.noFilter')}</p>
-          )}
+          {allProducts && products.length === 0 &&
+            (activeCategory !== ALL && activeFilters === 0 ? (
+              <ComingSoon category={categories.find((c) => c.slug === activeCategory)} />
+            ) : (
+              <p className="text-bruma">{query ? t('catalog.noMatch', { query }) : t('catalog.noFilter')}</p>
+            ))}
           <ProductGrid products={products} />
         </div>
       </div>

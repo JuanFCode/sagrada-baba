@@ -6,6 +6,8 @@ import Header from '../../components/layout/Header'
 import Footer from '../../components/layout/Footer'
 import SceneBanner from '../../components/layout/SceneBanner'
 import StatusMessage from '../../components/ui/StatusMessage'
+import Reveal from '../../components/ui/Reveal'
+import ComingSoon from '../../components/ui/ComingSoon'
 import { useCategories, useStore } from '../store/store.store'
 import { listProducts } from './products.api'
 import ProductGrid from './ProductGrid'
@@ -52,7 +54,7 @@ export default function CategoryPage() {
         </SceneBanner>
 
         <section className="max-w-7xl mx-auto px-5 md:px-10 pt-6 pb-16">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <Reveal className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <div className="flex flex-wrap gap-2">
               {brands.length > 1 &&
                 ['', ...brands].map((b) => (
@@ -81,10 +83,10 @@ export default function CategoryPage() {
                 ))}
               </select>
             </label>
-          </div>
+          </Reveal>
 
           <StatusMessage loading={loading} error={error} onRetry={reload} loadingText={t('category.loading')} />
-          {products && visible.length === 0 && <p className="text-bruma">{t('category.empty')}</p>}
+          {products && visible.length === 0 && (brand ? <p className="text-bruma">{t('category.empty')}</p> : <ComingSoon category={category} />)}
           <ProductGrid products={visible} />
         </section>
       </main>

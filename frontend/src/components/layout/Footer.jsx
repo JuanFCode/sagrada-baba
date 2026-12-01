@@ -4,6 +4,8 @@ import { useAuthStore } from '../../features/auth/auth.store'
 import { useCategories, useSettings } from '../../features/store/store.store'
 import NewsletterForm from '../../features/home/NewsletterForm'
 import Logo from './Logo'
+import SlimeEdge from '../brand/SlimeEdge'
+import Reveal from '../ui/Reveal'
 import { useT } from '../../i18n/useT'
 
 function Column({ title, children }) {
@@ -30,8 +32,11 @@ export default function Footer() {
   ].filter(([, url]) => url)
 
   return (
-    <footer className="bg-ink px-6 md:px-10 pt-20 pb-10">
-      <div className="max-w-7xl mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
+    <footer className="relative overflow-hidden bg-ink px-6 md:px-10 pt-36 md:pt-40 pb-10">
+      {/* La baba del logo cae sobre el footer */}
+      <SlimeEdge />
+      <div className="orb-float pointer-events-none absolute -bottom-32 -right-24 h-[380px] w-[380px] rounded-full bg-cosmos/25 blur-[120px]" />
+      <Reveal className="stagger relative max-w-7xl mx-auto grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
         <div>
           <Logo size="lg" />
           <p className="mt-6 text-sm text-white/60 max-w-xs">
@@ -97,9 +102,9 @@ export default function Footer() {
           <p className="text-sm text-white/60 mb-4">{t('footer.joinText')}</p>
           <NewsletterForm />
         </div>
-      </div>
+      </Reveal>
 
-      <div className="max-w-7xl mx-auto mt-16 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-3 justify-between text-xs text-white/40">
+      <div className="relative max-w-7xl mx-auto mt-16 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-3 justify-between text-xs text-white/40">
         <p>© {new Date().getFullYear()} Sagrada Baba. {t('footer.rights')}</p>
         <p>{t('footer.legal')}</p>
       </div>

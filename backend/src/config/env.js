@@ -11,14 +11,14 @@ const schema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET debe tener al menos 32 caracteres'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('*'),
-  // URL pública de este API (para armar URLs de imágenes con STORAGE_DRIVER=local)
+  // URL pública de este API (para armar URLs de imágenes con STORAGE_DRIVER=local o db)
   // En Render se toma sola de RENDER_EXTERNAL_URL si no se define.
   PUBLIC_URL: z.preprocess(
     (v) => (v === '' || v === undefined ? process.env.RENDER_EXTERNAL_URL : v),
     z.string().url().default('http://localhost:4000')
   ),
-  // Dónde se guardan las imágenes subidas: carpeta local o bucket S3 compatible
-  STORAGE_DRIVER: z.enum(['local', 's3']).default('local'),
+  // Dónde se guardan las imágenes subidas: carpeta local, la base (db) o bucket S3 compatible
+  STORAGE_DRIVER: z.enum(['local', 'db', 's3']).default('local'),
   S3_ENDPOINT: optionalUrl,
   S3_REGION: z.string().default('auto'),
   S3_BUCKET: z.string().optional(),

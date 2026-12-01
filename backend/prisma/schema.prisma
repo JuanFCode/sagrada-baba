@@ -101,6 +101,15 @@ model Setting {
   value String
 }
 
+/// Archivos subidos desde el admin con STORAGE_DRIVER=db (el disco de Render se borra en
+/// cada deploy). Se sirven en /uploads/<key>.
+model StoredFile {
+  key         String   @id
+  contentType String
+  data        Bytes
+  createdAt   DateTime @default(now())
+}
+
 model Subscriber {
   email     String   @id
   createdAt DateTime @default(now())

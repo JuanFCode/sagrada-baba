@@ -10,6 +10,7 @@ const settingsRoutes = require('./modules/settings/settings.routes');
 const subscribersRoutes = require('./modules/subscribers/subscribers.routes');
 const uploadsRoutes = require('./modules/uploads/uploads.routes');
 const { UPLOADS_DIR } = require('./lib/storage/local');
+const storedFiles = require('./lib/storage/db');
 const { notFound, errorHandler } = require('./middleware/error-handler');
 
 const app = express();
@@ -33,9 +34,18 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/subscribers', subscribersRoutes);
 app.use('/api/uploads', uploadsRoutes);
 
-// Imágenes subidas con STORAGE_DRIVER=local (en producción se usa un bucket).
+// Imágenes subidas desde el admin: del disco (STORAGE_DRIVER=local) o de la base (db).
+// Con s3 las sirve el bucket.
 if (env.STORAGE_DRIVER === 'local') {
   app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '30d', immutable: true }));
+}
+if (env.STORAGE_DRIVER === 'db') {
+  app.get('/uploads/*key', async (req, res, next) => {
+    const file = await storedFiles.read(req.params.key.join('/'));
+    if (!file) return next();
+    res.set({ 'Content-Type': file.contentType, 'Cache-Control': 'public, max-age=31536000, immutable' });
+    res.send(Buffer.from(file.data));
+  });
 }
 
 app.use(notFound);
